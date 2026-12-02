@@ -34,13 +34,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"Does artled need an image generator?","acceptedAnswer":{"@type":"Answer","text":"No. All four styles are art-led. With a generator such as Higgsfield, the agent writes the prompts and asks before spending credits. Without one it uses your own images or a clearly labelled slot, and the rest of the rules still apply."}},
- {"@type":"Question","name":"Which agents does it work with?","acceptedAnswer":{"@type":"Answer","text":"Claude Code as a skill or plugin, Cursor as a rule, Codex and any agent that reads AGENTS.md, Gemini CLI, Windsurf, Cline and GitHub Copilot."}},
- {"@type":"Question","name":"Does it work with React, Tailwind or Next.js?","acceptedAnswer":{"@type":"Answer","text":"Yes. The rules are about decisions, not a framework. The starter is plain HTML and CSS, and the tokens files translate directly to Tailwind theme values or CSS variables."}},
- {"@type":"Question","name":"How do I force one style on every prompt?","acceptedAnswer":{"@type":"Answer","text":"Add the line 'artled style: woodblock' (or another style) to CLAUDE.md, AGENTS.md or your Cursor rule, or set ARTLED_STYLE and add the included hook in Claude Code. A style named in a prompt still wins for that prompt."}},
- {"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, MIT licensed. Paid image generation is optional and always needs your approval first."}}
-]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does artled need an image generator?", "acceptedAnswer": {"@type": "Answer", "text": "No. All four styles are art-led. With a generator such as Higgsfield, the agent writes the prompts and asks before spending credits. Without one it uses your own images or a clearly labelled slot, and the rest of the rules still apply."}}, {"@type": "Question", "name": "Does it work with React, Tailwind or Next.js?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The rules are about decisions, not a framework. Each style's tokens file maps straight onto Tailwind theme values or CSS variables."}}, {"@type": "Question", "name": "Can it fix a site I already have?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ask for an audit, or run /artled:audit. It lists numbered findings with the rule behind each and changes nothing until you pick."}}, {"@type": "Question", "name": "How is this different from other anti-slop skills?", "acceptedAnswer": {"@type": "Answer", "text": "Four complete art-led styles, product UI rules for apps and dashboards, honest-data rules, a measured contrast check for text over images, and a Gate report before delivery."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, MIT licensed. Paid image generation is optional and needs your approval before any spend."}}]}
 </script>
 <script src="assets/audit.js?v=2" defer></script>
 <script src="assets/site.js?v=3" defer></script>
@@ -139,7 +133,7 @@
         <a class="shot" href="examples/poster/after/"><img src="media/shots/poster-site.webp?v=2" width="1440" height="900" loading="lazy" alt="Ampline, a fictional home-energy app in the Poster style: an Art Deco poster of wind turbines and pylons under gold sunrise rays."></a>
         <div class="style-info">
           <h3>Poster</h3>
-          <p class="lead">A 1930s Art Deco travel poster. Flat bold shapes, gold rays on midnight, the product's world as a destination.</p>
+          <p class="lead">A 1930s Art Deco travel poster. Flat bold shapes, gold rays on midnight, and the product's world painted as a place to travel to.</p>
           <dl class="facts"><dt>Best for</dt><dd>Energy, travel, mobility, hardware, events, dashboards with a live number</dd><dt>Dials</dt><dd class="mono">Energy 3 · Rhythm 3 · Motion 1</dd><dt>Own rules</dt><dd>PO1 to PO6: headlines avoid the rays, gold only for what matters</dd></dl>
           <div class="prompt"><span class="k">Prompt</span><code id="pr-poster">/artled:poster a site and dashboard for my home energy app</code><button class="icon-btn copy" type="button" data-copy="#pr-poster" aria-label="Copy the Poster prompt"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
           <div class="actions-left"><a class="btn btn-amber btn-sm" href="examples/poster/after/">Open the live site</a><a class="btn btn-ghost btn-sm" href="examples/poster/after/app.html">Open the dashboard</a></div>
@@ -190,7 +184,7 @@
     <div class="wrap">
       <div class="head rise">
         <span class="kicker"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i> Choosing a style</span>
-        <h2 id="choose-h">Say it once, or lock it in.</h2>
+        <h2 id="choose-h">Four ways to set a style.</h2>
       </div>
       <ol class="levels">
         <li class="card rise"><span class="lv">1</span><div><h3>In the prompt</h3><p>Name the style anywhere in your request. It wins for that request.</p><pre><code>make my bakery site in the gouache style
@@ -200,7 +194,7 @@
         <li class="card rise"><span class="lv">4</span><div><h3>Forced by a hook</h3><p>In Claude Code, a prompt hook adds the style to every message, even in sessions that forget.</p><pre><code>ARTLED_STYLE=woodblock   # then add skills/artled/hooks/force-style.sh
                        # as a UserPromptSubmit hook</code></pre></div></li>
       </ol>
-      <p class="rise muted">No style set? artled reads the brief and picks one, says why, and switches with one word.</p>
+      <p class="rise muted">No style set? artled reads the brief, picks one and explains the choice; a single word switches it.</p>
     </div>
   </section>
 
@@ -309,8 +303,8 @@
         <details><summary>Does artled need an image generator?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>No. All four styles are art-led. With a generator such as Higgsfield, the agent writes the prompts and asks before spending credits. Without one it uses your own images or a clearly labelled slot, and the rest of the rules still apply.</p></div></details>
         <details><summary>Does it work with React, Tailwind or Next.js?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes. The rules are about decisions, not a framework. Each style's tokens file maps straight onto Tailwind theme values or CSS variables.</p></div></details>
         <details><summary>Can it fix a site I already have?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes. Ask for an audit, or run <code>/artled:audit</code>. It lists numbered findings with the rule behind each and changes nothing until you pick.</p></div></details>
-        <details><summary>How is this different from other anti-slop skills?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Four complete art-led styles instead of one taste, product UI rules for apps and dashboards, honest-data rules, a measured contrast check for text over images, and a Gate report before delivery.</p></div></details>
-        <details><summary>Is it free?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes, MIT licensed. Paid image generation is optional and always needs your approval first.</p></div></details>
+        <details><summary>How is this different from other anti-slop skills?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Four complete art-led styles, product UI rules for apps and dashboards, honest-data rules, a measured contrast check for text over images, and a Gate report before delivery.</p></div></details>
+        <details><summary>Is it free?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes, MIT licensed. Paid image generation is optional and needs your approval before any spend.</p></div></details>
       </div>
     </div>
   </section>
@@ -319,7 +313,7 @@
     <div class="art" aria-hidden="true"><img src="media/hero-1600.webp?v=1" width="2560" height="1097" loading="lazy" alt=""></div>
     <div class="inner rise">
       <h2 id="final-h">Give your agent taste and rules.</h2>
-      <p>Install it in one line. Ask for a page. Read the Gate report.</p>
+      <p>Install it in one line, ask for a page, and read the Gate report.</p>
       <div class="actions">
         <a class="btn btn-amber" href="https://github.com/CircuitSavage/artled-anti-slop"><i class="ph ph-star" aria-hidden="true"></i>Star on GitHub</a>
         <a class="btn btn-ghost" href="#install">Install artled</a>

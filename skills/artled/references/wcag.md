@@ -1,4 +1,4 @@
-# WCAG 2.2 Quick Reference
+# WCAG 2.2 quick reference
 
 > Reference for artled. Adapted from the MIT-licensed web-quality-skills by Addy Osmani (https://github.com/addyosmani/web-quality-skills); see LICENSE-web-quality-skills in the skill folder.
 

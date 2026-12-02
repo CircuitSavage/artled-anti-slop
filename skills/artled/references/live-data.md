@@ -23,13 +23,13 @@ A page that shows something real right now beats a page that describes it. Pick 
 
 ## Every live element ships
 
-- **Loading**: says what is loading ("Connecting to the marine forecast…").
-- **Empty**: says why it is empty and what will fill it.
-- **Error**: says what failed, with a "Try again" button. A failed request is never shown as "no data".
-- **Retry**: one automatic retry for transient errors; then the error state.
-- **Pause**: a visible pause control if it moves for more than five seconds; stop polling when the
-  section is off screen.
-- **Live indicator**: a dot whose colour reflects the real connection state.
+Loading state says what is loading ("Connecting to the marine forecast…"). Empty state says why it
+is empty and what will fill it. Error state says what failed, with a "Try again" button; a failed
+request is never shown as "no data".
+
+Retries and pausing belong to the element too. One automatic retry for transient errors, then the
+error state. A visible pause control if it moves for more than five seconds, and polling stops when
+the section is off screen. A live dot shows the real connection state by its colour.
 
 ## Lazy loading
 

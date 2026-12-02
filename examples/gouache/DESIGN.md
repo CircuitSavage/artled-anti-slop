@@ -4,11 +4,7 @@
 
 ## 1. Product
 
-- **What it is:** an app that tells each person in a household which plant to water and when.
-- **For:** families and shared houses where several people water the same plants.
-- **The moment:** the visitor sees the glasshouse painting, reads the watering rule in the hero bar, and gets a real date from the calculator in seconds.
-- **Primary action:** work out a plant with the "When should I water?" tool, then open the app.
-- **Avoid looking like:** the generic AI landing page (purple gradient hero, invented stats, testimonial wall) and the rejected clay-object style.
+An app that tells each person in a household which plant to water and when, for families and shared houses where several people water the same plants. The visitor sees the glasshouse painting, reads the watering rule in the hero bar, and gets a real date from the calculator in seconds. The primary action is working out a plant with the "When should I water?" tool, then opening the app. It must not look like the generic AI landing page (purple gradient hero, invented stats, testimonial wall) or the rejected clay-object style.
 
 ## 2. Concept
 
@@ -85,8 +81,8 @@ Site: full-bleed 100svh hero, the 21:9 painting with a 9:16 crop on portrait scr
 
 | Animation | Purpose | Reduced motion |
 |---|---|---|
-| Sunbeam shimmer: one 6% light sweep on hero load | Says "morning" | Off, hidden |
-| Cards lift 2px on hover | Shows they are interactive | Off |
+| Sunbeam shimmer: one 6% light sweep on hero load | Morning light, once | Off, hidden |
+| Cards lift 2px on hover | Marks them interactive | Off |
 | Drop fills and progress change over 300ms ease | Shows the change | Instant fill |
 | Art parallax, max 24px | The painting sits behind the words | Off |
 | Section rise 16px on entry (view timeline) | Pace on a long page | Static |
@@ -114,7 +110,7 @@ Purple-to-blue gradients; white text on bright fills; two paintings competing on
 
 ## 11. Claims
 
-Every number on the site is computed on the page: watering intervals come from the visible rule (base days per type, pot factor, light factor, optional live temperature), dates from the visitor's clock. The only external figure is today's temperature from Open-Meteo (CC BY 4.0), fetched when a city is chosen, credited on screen when it loads, with loading, error and retry states. Sample plants, family members and the sample panel are labelled "Sample data" or "Sample plant". No user counts, plant survival rates, prices or testimonials exist anywhere.
+Every number on the site is computed on the page: watering intervals come from the visible rule (base days per type, pot factor, light factor, optional live temperature), dates from the visitor's clock. The only external figure is today's temperature from Open-Meteo (CC BY 4.0), fetched when a city is chosen, credited on screen when it loads, with loading, error and retry states. Sample plants, family members and the sample panel are labelled "Sample data" or "Sample plant". No user counts, plant survival rates, prices or testimonials appear anywhere.
 
 ## 12. Decisions
 
@@ -124,7 +120,7 @@ Every number on the site is computed on the page: watering intervals come from t
 | Light theme for the site | GO2: Gouache is the daylight style; the app still ships both (U9) | 2026-12-01 |
 | Cream scrims instead of dark ones behind hero text | GO1: bark text over bright paintings needs the darkest pixel lifted, not darkened | 2026-12-01 |
 | Leaf as the primary button, not terracotta | Leaf carries cream text at 6.14:1; terracotta is the warm secondary fill and kicker colour | 2026-12-01 |
-| Headline left-aligned on the bright glass half | The hero painting keeps its calm side on the left; the child and pots stay visible right | 2026-12-01 |
+| Headline left-aligned on the bright glass half | The hero painting keeps its calm side on the left; the child and pots stay visible on the right | 2026-12-01 |
 | Dark app theme in deep glasshouse greens, not browns | The rejected build was brown; greens keep the dark mode in this style's palette | 2026-12-01 |
 | Six plant types with visible base days | The rule must be checkable, and the six cover the demo's sample plants | 2026-12-01 |
 | City picker instead of geolocation | No permission prompt, honest opt-in, one fetch | 2026-12-01 |

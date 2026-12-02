@@ -16,21 +16,23 @@ Art-led pages fail when the words are long. The art does the feeling; the words 
 
 ## Patterns that work
 
-- **Name the change, not the feature.** "Bread, at first light." "The swell, read for you."
-- **Pair a myth line with a fact line.** Headline poetic, sub literal.
-- **Section heads as short claims.** "Watch it think." "Every decision, on one screen." "Bring your own edge."
-- **Admit the weak spot in the FAQ.** "Can it lose money? Yes." Trust comes from the honest answer.
+Name the change, not the feature: "Bread, at first light." "The swell, read for you." Pair a myth
+line with a fact line: headline poetic, sub literal. Section heads work as short claims ("Watch it
+think." "Every decision, on one screen."). Admit the weak spot in the FAQ: "Can it lose money?
+Yes." Trust comes from the honest answer.
 
 ## Never
 
-- Implementation detail in marketing copy (Python, self-hosted, React, serverless) unless the buyer is
-  a developer and it is the reason to buy. Put it in docs and the FAQ.
-- Prices outside the pricing page.
-- Hype and filler: revolutionary, seamless, cutting-edge, AI-powered, unlock, elevate, next-level,
-  game-changer, "in today's fast-paced world".
-- Em dashes. Use a full stop, comma, colon or parentheses.
-- Invented numbers, user counts, ratings, testimonials, or "trusted by" claims.
-- Promises of results ("guaranteed", "passive income", "10x").
+Implementation detail in marketing copy (Python, self-hosted, React, serverless) unless the buyer is
+a developer and it is the reason to buy. Put it in docs and the FAQ. No prices outside the pricing
+page. No invented numbers, user counts, ratings, testimonials, or "trusted by" claims. No promises
+of results ("guaranteed", "passive income", "10x"). No em dashes; use a full stop, comma, colon or
+parentheses.
+
+<!-- artled-audit-ignore-start: the words below are the banned examples -->
+Hype and filler are out too: revolutionary, seamless, cutting-edge, AI-powered, unlock, elevate,
+next-level, game-changer, "in today's fast-paced world".
+<!-- artled-audit-ignore-end -->
 
 ## Rewrite test
 

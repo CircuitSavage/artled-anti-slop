@@ -6,18 +6,18 @@ style: <painted | woodblock | gouache | poster>
 
 ## 1. Product
 
-- **What it is:** <one plain sentence>
-- **For:** <one audience>
-- **The moment:** <what the visitor feels and decides in ten seconds>
-- **Primary action:** <one action>
-- **Avoid looking like:** <the category default>
+- What it is: <one plain sentence>
+- For: <one audience>
+- The moment: <what the visitor feels and decides in ten seconds>
+- Primary action: <one action>
+- Avoid looking like: <the category default>
 
 ## 2. Concept
 
-**One line:** <subject + place + time of day + how the product's idea is visible>
-**Name of the direction:** "<two to four words>"
-**Three adjectives:** <a>, <b>, <c>
-**Voice:** <one sentence>. Never: <words this brand never uses>.
+One line: <subject + place + time of day + how the product's idea is visible>
+Name of the direction: "<two to four words>"
+Three adjectives: <a>, <b>, <c>
+Voice: <one sentence>. Never: <words this brand never uses>.
 
 ## 3. Axes (1 to 3)
 

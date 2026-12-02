@@ -1,26 +1,26 @@
 # Gouache
 
-A sunlit storybook spread. Opaque matte paint, soft edges, warm morning light falling through glass. The
-only light theme among the art-led styles: the page feels like a bright room, and the painting is the
-window into the product's world.
+A sunlit storybook spread. Opaque matte paint, soft edges, warm morning light falling through glass.
+It is the only light theme among the art-led styles: the page feels like a bright room, and the
+painting is the window into the product's world.
 
-**Use for:** family and home apps, food, gardening, education, wellbeing, pets, local shops, anything warm
+Use for family and home apps, food, gardening, education, wellbeing, pets, local shops, anything warm
 and everyday.
-**Avoid for:** finance, security, developer tools, and anything that must feel serious or nocturnal.
-**Dials:** ENERGY 2 / RHYTHM 3 / MOTION 2.
+Avoid for finance, security, developer tools, and anything that must feel serious or nocturnal.
+Dials: ENERGY 2 / RHYTHM 3 / MOTION 2.
 
 ## Identity element: the painted scene
 
 An everyday moment in the product's world, painted in daylight, with people only from behind.
 
-> Pip & Pot, plant care for families: a child in a yellow raincoat waters a long shelf of pots in a sunlit
-> glasshouse while a cat sleeps on a stool.
+> Pip & Pot, plant care for families: a child in a yellow raincoat waters a long shelf of pots in a
+> sunlit glasshouse while a cat sleeps on a stool.
 
 ## Structure
 
 Same art-led structure as Painted (`../painted/STYLE.md`, Website and App layout), in a light key:
 
-- The hero painting is bright; the headline sits on its calmest light area in **bark** text, with a soft
+- The hero painting is bright; the headline sits on its calmest light area in bark text, with a soft
   light scrim (cream at 55 to 75%) instead of a dark one.
 - The glass bar is light glass: cream at 72% with a 1px bark line at 12%.
 - Cards are warm white panels with a 24px radius and a soft shadow (P8 dose for this style: cards on
@@ -43,9 +43,9 @@ See `tokens.css`.
 
 ## Type
 
-A warm, slightly rounded serif or a friendly grotesk for headlines (Fraunces at soft settings, Recoleta
-alternatives such as Young Serif, or Nunito at 800), and a readable body face (Nunito, Source Sans 3).
-Hero h1 `clamp(2.6rem, 6.6vw, 6rem)`, weight 700.
+A warm, slightly rounded serif or a friendly grotesk for headlines (Fraunces at soft settings,
+Recoleta alternatives such as Young Serif, or Nunito at 800), and a readable body face (Nunito, Source
+Sans 3). Hero h1 `clamp(2.6rem, 6.6vw, 6rem)`, weight 700.
 
 ## Motion
 
@@ -68,22 +68,33 @@ Slot: <hero 21:9 | hero 9:16 | band 21:9>
 
 ## Style rules (GO1 to GO6)
 
-**GO1 Light scrims measure too.** Bark text over a bright painting is measured on the glyphs like dark
-styles (PA1); a light scrim must lift the darkest pixel under the text enough to pass.
+### GO1 Light scrims measure too
 
-**GO2 Daylight only.** The site is light; dark exists for the app only (U9).
+Bark text over a bright painting is measured on the glyphs like dark styles (PA1); a light scrim must
+lift the darkest pixel under the text enough to pass.
 
-**GO3 Bright fills carry dark text.** Never white text on butter or terracotta.
+### GO2 Daylight only
 
-**GO4 Warmth without vagueness.** Friendly copy stays specific: "Water the fern on Thursday", never
-"Let's grow together".
+The site is light; dark exists for the app only (U9).
 
-**GO5 People from behind.** Generated children or adults never face the camera and never appear as users,
-reviewers or staff (H20).
+### GO3 Bright fills carry dark text
 
-**GO6 One painting per screen.** Never two paintings competing on the same screen.
+Never white text on butter or terracotta.
+
+### GO4 Warmth without vagueness
+
+Friendly copy stays specific: "Water the fern on Thursday", never "Let's grow together".
+
+### GO5 People from behind
+
+Generated children or adults never face the camera and never appear as users, reviewers or staff
+(H20).
+
+### GO6 One painting per screen
+
+Never two paintings competing on the same screen.
 
 ## Never
 
-Clip-art plants; emoji as icons; exclamation marks everywhere; grey-on-cream body text; pastel rainbow
-gradients; cartoon mascots with faces.
+Clip-art plants; emoji as icons; exclamation marks everywhere; grey-on-cream body text; pastel
+rainbow gradients; cartoon mascots with faces.

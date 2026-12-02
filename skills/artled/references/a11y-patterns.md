@@ -1,10 +1,8 @@
-# Accessibility Code Patterns
+# Accessibility code patterns
 
 > Reference for artled. Adapted from the MIT-licensed web-quality-skills by Addy Osmani (https://github.com/addyosmani/web-quality-skills); see LICENSE-web-quality-skills in the skill folder.
 
 Practical, copy-paste-ready patterns for common accessibility requirements. Each pattern is self-contained and linked from the main [SKILL.md](../SKILL.md).
-
----
 
 ## Pointer cursor base layer
 
@@ -62,9 +60,7 @@ const release = trapFocus(dialog, () => dialog.close());
 dialog.addEventListener('close', release, { once: true });
 ```
 
-The native `<dialog>` element handles focus trapping automatically, prefer it when browser support allows.
-
----
+The native `<dialog>` element handles focus trapping automatically, so prefer it when browser support allows.
 
 ## Skip link
 
@@ -95,8 +91,6 @@ Allows keyboard users to bypass repetitive navigation and jump straight to main 
   top: 0;
 }
 ```
-
----
 
 ## Error handling
 
@@ -135,8 +129,6 @@ form.addEventListener('submit', (e) => {
 
 This handler reports what the validation already marked: set `aria-invalid="true"` and the field's error text before submit runs.
 
----
-
 ## Form labels
 
 Every input needs an associated label, either explicit (`for`/`id`) or implicit (wrapping `<label>`).
@@ -165,8 +157,6 @@ Every input needs an associated label, either explicit (`for`/`id`) or implicit 
 </p>
 ```
 
----
-
 ## Dragging movements
 
 Any action triggered by dragging must offer a single-pointer alternative (WCAG 2.5.7).
@@ -193,9 +183,7 @@ Any action triggered by dragging must offer a single-pointer alternative (WCAG 2
 </ul>
 ```
 
-Also applies to sliders, map panning, colour pickers, and similar drag-based widgets, always provide an equivalent click/tap or keyboard path.
-
----
+The same requirement covers sliders, map panning, colour pickers and similar drag-based widgets: always provide an equivalent click/tap or keyboard path.
 
 ## ARIA tabs
 
@@ -217,8 +205,6 @@ Tabs require `role="tablist"`, `role="tab"`, and `role="tabpanel"` with proper `
 ```
 
 Arrow keys should move focus between tabs; the active tab receives `tabindex="0"` while inactive tabs use `tabindex="-1"`.
-
----
 
 ## Live regions and notifications
 

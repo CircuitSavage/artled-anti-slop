@@ -51,7 +51,8 @@ Scrim: a radial darkening behind the headline plus a fade to the page background
 
 ## Glass bar
 
-The single most interesting real thing. Segments with a mono label and value, then one cream pill.
+The bar holds the page's one most interesting real thing: segments with a mono label and value, then
+one cream pill.
 
 ```html
 <div class="livebar" aria-live="polite">
@@ -121,9 +122,10 @@ two pills (primary cream, secondary ghost).
 ## Pricing page
 
 Its own art header ("One price. Yours to keep."). Tiers as rounded cards in a 3-column grid that
-stacks under 1100px; the recommended tier gets an accent border and a faint accent gradient at the
-top, never a "Most popular" badge. Feature lists with check and minus icons. A comparison table and a
-pricing-only FAQ. Never invent payment methods, refund terms or per-seat rules the owner did not set.
+stacks under 1100px. The recommended tier gets an accent border and a faint accent gradient at the
+top, never a "Most popular" badge. Feature lists use check and minus icons, plus a comparison table
+and a pricing-only FAQ. Never invent payment methods, refund terms or per-seat rules the owner did
+not set.
 
 ## Footer
 

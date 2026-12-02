@@ -4,11 +4,7 @@
 
 ## 1. Product
 
-- **What it is:** a surf forecast for one bay, Ericeira in Portugal, built on live Open-Meteo marine and wind data
-- **For:** surfers who surf this one bay and want the day's windows, not a continent of numbers
-- **The moment:** the visitor sees the live swell in the hero bar and believes the rest of the page is also real
-- **Primary action:** open the app and read today's windows
-- **Avoid looking like:** the generic surf-app template: purple gradient, sparkle icons, invented "10,000+ surfers" stats
+A surf forecast for one bay, Ericeira in Portugal, built on live Open-Meteo marine and wind data, for surfers who surf this one bay and want the day's windows, not a continent of numbers. The primary action is opening the app and reading today's windows. The page works if the visitor sees the live swell in the hero bar and believes the rest of the page is also real. It must not look like the generic surf-app template: purple gradient, sparkle icons, invented "10,000+ surfers" stats.
 
 ## 2. Concept
 
@@ -34,7 +30,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
 
 ## 4. Type
 
-- Display and UI: Plus Jakarta Sans, geometric display sans with tight tracking, because its round terminals sit calmly under a painterly sky. Hero h1 `clamp(2.9rem, 7.2vw, 6.8rem)`, weight 700, tracking -0.045em, line height 0.98.
+- Display and UI: Plus Jakarta Sans, geometric display sans with tight tracking, because its round terminals sit well under a painterly sky. Hero h1 `clamp(2.9rem, 7.2vw, 6.8rem)`, weight 700, tracking -0.045em, line height 0.98.
 - Numbers: JetBrains Mono, tabular figures, for every measurement on both pages.
 - Body 1.0625rem, line height 1.6.
 
@@ -69,9 +65,9 @@ Max width 1200px (1360px for the header). Centred hero; live instrument as a 1.5
 |---|---|---|
 | Art parallax, max 24px | Depth: the painting sits behind the words | Off |
 | Sections rise 16px on entry | Pace on a long page | Static |
-| Signature draw of the 48h swell line | Ties the painting to something true | Drawn instantly |
-| Live values flash 600ms on change | Says "this just changed" | Value updates without the flash |
-| Skeleton shimmer while loading | Says what is loading and where it will land | Static skeletons |
+| Signature draw of the 48h swell line | Ties the painting to something true | Drawn without the animation |
+| Live values flash 600ms on change | Signals a fresh value | Value updates without the flash |
+| Skeleton shimmer while loading | Signals what is loading and where it will land | Static skeletons |
 
 ## 9. Media
 
@@ -93,7 +89,7 @@ Purple-to-blue gradients; sparkle, robot and lightning icons; Inter or system UI
 
 ## 11. Claims
 
-Every number on both pages is one of three things: live from the Open-Meteo Marine and Forecast APIs (height, period, direction, wind, the chart, the windows), a fixed parameter of the stated scoring rule (bands, threshold), or a clearly labelled sample (the three session-log rows). The only non-data numbers in copy are the rule's own parameters, which are product decisions, not measurements. No other claim is made.
+Every number on both pages is one of three things: live from the Open-Meteo Marine and Forecast APIs (height, period, direction, wind, the chart, the windows), a fixed parameter of the stated scoring rule (bands, threshold), or a clearly labelled sample (the three session-log rows). The only non-data numbers in copy are the rule's own parameters, which are product decisions, not measurements.
 
 ## 12. Decisions
 
@@ -104,5 +100,5 @@ Every number on both pages is one of three things: live from the Open-Meteo Mari
 | Text #FCE8C8 instead of pure white | The painting's brightest light is warm; keeps the page inside the art's gamut | 2026-12-01 |
 | Teal reserved for live-dot, logo and sample label | Data role only, so "live" and "sample" read as states, not decoration (Q7) | 2026-12-01 |
 | Light theme exists only in the app | Q6: the site's identity is a dawn painting on a deep ground; U9 requires both themes in the app people work in | 2026-12-01 |
-| Score rule fixed and stated in the UI | The best-hours claim must be checkable; a stated rule is a claim you can disagree with (C5) | 2026-12-01 |
+| Score rule fixed and stated in the UI | The best-hours claim must be checkable; a stated rule can be disagreed with (C5) | 2026-12-01 |
 | Session log ships as labelled fixed samples | No backend exists; honesty.md allows healthy showcase data with a visible label (H23) | 2026-12-01 |

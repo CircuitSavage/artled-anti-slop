@@ -11,7 +11,7 @@ admin panel next to a painted marketing site reads as two products.
   rounded inputs, rounded drawers and dialogs.
 - Same icon set.
 
-## The bridge: painted page banners
+## Painted page banners
 
 Every app screen opens with a banner made from the site's art set:
 
@@ -34,16 +34,14 @@ Because the banner keeps its own dark scrim, it works in both themes.
 
 Only the top bar is glass. Sidebars and cards are solid. This is what keeps the app calm.
 
-## Function first
+## The app works
 
-The app is a real application, not a picture of one:
-
-- Every screen has loading, empty and error states.
-- Controls do things: pause and resume, a kill switch behind a confirmation dialog, settings forms with
-  validation that never get wiped by auto-refresh, drawers that close on Escape.
-- A permanent mode badge (for example PAPER / LIVE, TEST / PROD).
-- For the website, a demo backend that implements the same API in the browser with public data, so
-  the embedded app works without a server.
+The app is a real application, not a picture of one. Every screen has loading, empty and error
+states. Controls do things: pause and resume, a kill switch behind a confirmation dialog, settings
+forms with validation that never get wiped by auto-refresh, drawers that close on Escape. A mode
+badge stays visible (for example PAPER / LIVE, TEST / PROD). For the website, a demo backend
+implements the same API in the browser with public data, so the embedded app works without a
+server.
 
 ## Logo in the app
 

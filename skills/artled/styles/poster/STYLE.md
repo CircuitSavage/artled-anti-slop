@@ -1,12 +1,13 @@
 # Poster
 
-A 1930s Art Deco travel poster. Flat bold shapes, crisp geometric edges, radiating sunrise rays, stepped
-clouds, gold on midnight. Confident and graphic: the product's world painted as a destination.
+A 1930s Art Deco travel poster. Flat bold shapes, crisp geometric edges, radiating sunrise rays,
+stepped clouds, gold on midnight. Confident and graphic: the product's world painted as a
+destination.
 
-**Use for:** energy, mobility, travel, infrastructure, hardware, events, finance products that want
+Use for energy, mobility, travel, infrastructure, hardware, events, finance products that want
 confidence, anything about places, journeys or power.
-**Avoid for:** quiet reading tools (Woodblock) and family warmth (Gouache).
-**Dials:** ENERGY 3 / RHYTHM 3 / MOTION 1.
+Avoid for quiet reading tools (Woodblock) and family warmth (Gouache).
+Dials: ENERGY 3 / RHYTHM 3 / MOTION 1.
 
 ## Identity element: the poster
 
@@ -17,12 +18,13 @@ The product's world as a destination, with its idea built into the landscape.
 
 ## Structure
 
-Same art-led structure as Painted (`../painted/STYLE.md`, Website and App layout), with a graphic finish:
+Same art-led structure as Painted (`../painted/STYLE.md`, Website and App layout), with a graphic
+finish:
 
 - The hero is dark midnight with gold rays; the headline sits where the rays are thinnest, often left
   of centre, and the scrim is measured (PA1) because rays are bright.
-- Shapes are geometric: cards have 6px radius with a 1px gold line at 25%; buttons are rectangles with
-  slightly rounded corners (6px), not pills.
+- Shapes are geometric: cards have 6px radius with a 1px gold line at 25%; buttons are rectangles
+  with slightly rounded corners (6px), not pills.
 - Section dividers may use a stepped Deco band (three stacked lines). Numbers are set large in the
   display face.
 - Apps follow the U rules with both themes; the light theme is cream poster paper.
@@ -46,8 +48,8 @@ See `tokens.css`.
 A geometric Deco display face with tall capitals for headlines (Poiret One is too thin; prefer
 Josefin Sans at 600 to 700, Big Shoulders Display, or League Spartan), a clean grotesk for body (Inter
 alternatives: Public Sans, IBM Plex Sans), mono for data. Headlines in sentence case, never all caps
-across a whole sentence; a short all-caps kicker is allowed if letter-spaced and tiny (P3 purpose: Deco
-lettering).
+across a whole sentence; a short all-caps kicker is allowed if letter-spaced and tiny (P3 purpose:
+Deco lettering).
 
 ## Motion
 
@@ -70,19 +72,31 @@ Slot: <hero 21:9 | hero 9:16 | band 21:9>
 
 ## Style rules (PO1 to PO6)
 
-**PO1 Headlines avoid the rays.** Place text where the rays are thinnest; measure the lightest pixel under
-the glyphs, gold rays included.
+### PO1 Headlines avoid the rays
 
-**PO2 No fake lettering.** Posters traditionally carry titles; ours never bake text into the art. The
-HTML headline is the title.
+Place text where the rays are thinnest; measure the lightest pixel under the glyphs, gold rays
+included.
 
-**PO3 Gold is earned.** Gold marks the primary action and the live number. Body text is cream.
+### PO2 No fake lettering
 
-**PO4 Geometry is consistent.** One corner radius family (6px) and one line weight (1px) everywhere.
+Posters traditionally carry titles; ours never bake text into the art. The HTML headline is the
+title.
 
-**PO5 Big numbers keep context.** A large display number still shows its unit and period (U11).
+### PO3 Gold is earned
 
-**PO6 One sunrise.** One ray motif per page; never rays behind every card.
+Gold marks the primary action and the live number. Body text is cream.
+
+### PO4 Geometry is consistent
+
+One corner radius family (6px) and one line weight (1px) everywhere.
+
+### PO5 Big numbers keep context
+
+A large display number still shows its unit and period (U11).
+
+### PO6 One sunrise
+
+One ray motif per page; never rays behind every card.
 
 ## Never
 

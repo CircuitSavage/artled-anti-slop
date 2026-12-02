@@ -4,11 +4,7 @@
 
 ## 1. Product
 
-- **What it is:** A site and app that tell GB households when grid electricity is cleanest, so big appliance runs can be moved into those windows.
-- **For:** People in Great Britain who run a dishwasher, washing machine or EV charge and want to cut their carbon without thinking.
-- **The moment:** "It is 143 gCO2/kWh right now and the cleanest window is 03:00 to 05:00" is on screen in ten seconds, under a gold-rayed sunrise. Hero headline: "The cleanest hours, tonight."
-- **Primary action:** Open the app and check tonight's cleaner window.
-- **Avoid looking like:** The green-energy category default (leaf sprigs, sage-and-cream, guilt copy) and the plain dashboard the owner rejected.
+A site and app that tell GB households when grid electricity is cleanest, so big appliance runs can be moved into those windows, for people in Great Britain who run a dishwasher, washing machine or EV charge and want to cut their carbon without thinking. "It is 143 gCO2/kWh right now and the cleanest window is 03:00 to 05:00" is on screen in ten seconds, under a gold-rayed sunrise. Hero headline: "The cleanest hours, tonight." The primary action is opening the app and checking tonight's cleaner window. It must not look like the green-energy category default (leaf sprigs, sage-and-cream, guilt copy) or the plain dashboard the owner rejected.
 
 ## 2. Concept
 
@@ -84,10 +80,10 @@ App: glass top bar (theme toggle, account placeholder labelled), poster banner c
 | Animation | Purpose | Reduced motion |
 |---|---|---|
 | Rays rotate 2 degrees once on load (900ms) | A sunrise, then stillness (PO6: the one ray moment) | Off; art static |
-| Live values flash 600ms in the direction colour | Says "this changed" and which way | Value updates without the flash |
+| Live values flash 600ms in the direction colour | Signals a fresh value and its direction | Value updates without the flash |
 | Chart line draws once (400ms) | Orientation on first load | Drawn instantly |
 | Sections rise 12px on entry | Pace on a long page | Static |
-| Skeleton sweep while loading | Says what is loading and where it lands | Static skeletons |
+| Skeleton sweep while loading | Signals what is loading and where it lands | Static skeletons |
 | Header glass after 40px scroll | Readability once you leave the hero | Instant |
 
 Nothing loops. No parallax (the poster is flat and graphic; parallax would fight the lithograph).

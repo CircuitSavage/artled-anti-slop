@@ -1,4 +1,4 @@
-# Web Baseline
+# Web baseline
 
 > Reference for artled. Adapted from the MIT-licensed web-quality-skills by Addy Osmani (https://github.com/addyosmani/web-quality-skills); see LICENSE-web-quality-skills in the skill folder.
 

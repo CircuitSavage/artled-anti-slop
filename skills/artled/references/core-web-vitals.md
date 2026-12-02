@@ -23,11 +23,9 @@ If only source code is available, identify likely causes but do not claim that L
 | **INP** | Interactivity | ≤ 200ms | 200ms to 500ms | > 500ms |
 | **CLS** | Visual Stability | ≤ 0.1 | 0.1 to 0.25 | > 0.25 |
 
-Google measures at the **75th percentile**: 75% of page visits must meet "Good" thresholds.
+Google measures at the 75th percentile: 75% of page visits must meet "Good" thresholds.
 
 These are the numbers H19 keeps out of the Hard Gate. They describe real visits, so compare a page against them only with a real measurement in hand, and report "not measured" otherwise (H15).
-
----
 
 ## LCP: Largest Contentful Paint
 
@@ -39,12 +37,12 @@ LCP measures when the largest visible content element renders. Usually this is:
 
 ### Common LCP issues
 
-**1. Slow server response (TTFB > 800ms)**
+#### Slow server response (TTFB > 800ms)
 ```
 Fix: CDN, caching, optimized backend, edge rendering
 ```
 
-**2. Render-blocking resources**
+#### Render-blocking resources
 ```html
 <!-- ❌ Blocks rendering -->
 <link rel="stylesheet" href="/all-styles.css">
@@ -55,7 +53,7 @@ Fix: CDN, caching, optimized backend, edge rendering
       onload="this.onload=null;this.rel='stylesheet'">
 ```
 
-**3. Slow resource load times**
+#### Slow resource load times
 ```html
 <!-- ❌ LCP image is discovered only after a stylesheet loads -->
 <div class="hero"></div>
@@ -67,7 +65,7 @@ Fix: CDN, caching, optimized backend, edge rendering
 
 Prefer a discoverable `<img>` with `fetchpriority="high"`. Add the preload only when the trace shows that the resource would otherwise be discovered late; duplicate or speculative preloads can compete for bandwidth.
 
-**4. Client-side rendering delays**
+#### Client-side rendering delays
 ```javascript
 // ❌ Content loads after JavaScript
 useEffect(() => {
@@ -82,7 +80,7 @@ export async function getServerSideProps() {
 }
 ```
 
-**5. Make navigations instant with the Speculation Rules API**
+#### Make navigations instant with the Speculation Rules API
 
 For sites with predictable same-origin journeys, prerendering a likely next page can make a successful subsequent navigation much faster. Treat this as a measured navigation optimization, not a substitute for fixing the current page's LCP.
 
@@ -108,10 +106,7 @@ Current Chrome behavior is specific enough to guide the choice:
 
 Start conservatively and measure prediction hit rate, transferred bytes, server load, and navigation improvement before expanding the rules. Recheck [Chrome's maintained eagerness documentation](https://developer.chrome.com/docs/web-platform/prerender-pages#eagerness) before hardcoding timing-sensitive behavior.
 
-Caveats:
-- **Bandwidth/CPU cost.** Each prerender is roughly a full page load. Scope `where` carefully (`href_matches` patterns, exclude logout/checkout) and avoid `immediate` outside small sites.
-- **Side effects fire early.** Analytics, ads, and any code that runs on load will fire when the prerender starts, not when the user navigates. Gate side effects on the [`prerenderingchange` event](https://developer.chrome.com/docs/web-platform/prerender-pages#detect_when_a_page_is_prerendered_or_used_for_a_full_navigation) or `document.prerendering`.
-- **Chromium-only.** Safari and Firefox ignore the script, it's a progressive enhancement, never a regression.
+Three caveats apply. Each prerender is roughly a full page load, so scope `where` carefully (`href_matches` patterns, exclude logout/checkout) and avoid `immediate` outside small sites. Side effects fire early: analytics, ads, and any code that runs on load will fire when the prerender starts, not when the user navigates, so gate them on the [`prerenderingchange` event](https://developer.chrome.com/docs/web-platform/prerender-pages#detect_when_a_page_is_prerendered_or_used_for_a_full_navigation) or `document.prerendering`. And the API is Chromium-only: Safari and Firefox ignore the script, so it stays a progressive enhancement, never a regression.
 
 ### LCP optimization checklist
 
@@ -140,23 +135,17 @@ new PerformanceObserver((list) => {
 }).observe({ type: 'largest-contentful-paint', buffered: true });
 ```
 
----
-
 ## INP: Interaction to Next Paint
 
 INP measures responsiveness across clicks, taps, and key presses during a visit. Diagnose its input delay, processing time, and presentation delay separately; a slow interaction may involve main-thread contention before the handler, expensive application work, or delayed rendering after it.
 
 When field INP is poor or a trace identifies a slow interaction, read [web.dev on optimizing INP](https://web.dev/articles/optimize-inp) for trace interpretation, yielding patterns, and third-party and rendering causes.
 
----
-
 ## CLS: Cumulative Layout Shift
 
 CLS measures unexpected layout shifts across a page visit. Use field attribution or a trace to identify the shifted node and the trigger; do not assume the visible victim caused the shift.
 
 When field CLS is poor or a trace reports shifts, read [web.dev on optimizing CLS](https://web.dev/articles/optimize-cls) for reserved-space patterns, dynamic content, and font and animation fixes.
-
----
 
 ## Measurement sources
 
@@ -171,8 +160,6 @@ When field CLS is poor or a trace reports shifts, read [web.dev on optimizing CL
 Do not route performance through Chrome DevTools MCP's `lighthouse_audit`; that capability intentionally covers non-performance Lighthouse categories. Do not compare a single lab value directly with a field p75 as if they were equivalent samples.
 
 When adding or reviewing production collection, read [the `web-vitals` library documentation](https://github.com/GoogleChrome/web-vitals). Prefer the `web-vitals` library because raw browser APIs do not by themselves implement every Core Web Vital's lifecycle and reporting rules.
-
----
 
 ## References
 

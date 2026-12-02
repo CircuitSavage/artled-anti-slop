@@ -68,7 +68,7 @@ every 30 minutes. Polling pauses while the tab is hidden.
 forecast. Half-hour periods are grouped into consecutive runs of four and averaged.
 Stated next to the number everywhere it appears.
 
-**Grams saved:** (intensity at the usual start time − the window's average intensity) ×
+**Grams saved:** (intensity at the usual start time - the window's average intensity) x
 kWh per run. Intensity is the actual where published, the forecast otherwise. If the
 grid is already clean, the saving is zero and the planner says so. The appliance kWh
 figures are sample data, labelled where they appear.
@@ -93,6 +93,6 @@ figures are sample data, labelled where they appear.
   split, asymmetric Deco cards, art band with embedded app, specs table, FAQ details,
   final art band.
 
-The full contrast table (tokens and index bands on every surface, both themes), the
-scrim measurements and every design decision are recorded in `DESIGN.md`. The art set,
-model and job ids are in `media/CREDITS.md`.
+`DESIGN.md` holds the full contrast table (tokens and index bands on every surface, both themes), the
+scrim measurements and the decisions behind it. The art set, model and job ids are in
+`media/CREDITS.md`.

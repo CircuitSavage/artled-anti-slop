@@ -34,7 +34,7 @@ The pages are fully static and client-side; no build step, no network calls afte
 | Full-bleed ukiyo-e print hero with a huge paper-coloured headline in the calm indigo sky, a measured scrim, a glass bar holding the live word count, and a 9:16 print for portrait screens with the text placed in the sky | WB3, PA1, PA2, C6, P7 |
 | Animated rain on the hero with a pause control and off under reduced motion | WB5, H18 |
 | The "Read your draft" working tool as the instrument card: words, reading time at a stated 238 wpm, sentences, average and longest sentence, paragraphs, and pattern flags, with empty, filled and flagged states | C2, C5, H3, H8, H9 |
-| Pattern flags built from the artled-copy rules (em dash detected via its escape sequence in JS, never a literal character; buzzwords; "In today's fast-paced world"; "It's not just X, it's Y"; "AI-powered") | H1, Q4 |
+| Pattern flags built from the artled-copy rules (em dash detected via its escape sequence in JS, never a literal character; buzzwords; the fast-paced-world opener; the not-just-X-but-Y contrast; "AI-powered") | H1, Q4 |
 | Ideas in asymmetric keyline panels (7 + 5, then 5 + 7) with the registration shadow, distinct content, one icon per idea | WB4, P10, Q1 |
 | The room print returning as an art band with a paper panel of the app's features and a sample of the editor settings, and again as the final band with one vermilion CTA | WB2, Q1, Q3 |
 | A real FAQ about how this demo works: where the numbers come from, exports, offline behaviour, draft privacy, print origins | H10, H17 |
@@ -42,8 +42,7 @@ The pages are fully static and client-side; no build step, no network calls afte
 | Honesty: the fictional-product line near the hero, under the app banner and in the footer; no invented users, quotes or statistics | H15, H17, H24 |
 | Hygiene: versioned asset URLs (`?v=2`), fonts and Phosphor from the shared folder, every generated print listed with its job ID in `media/CREDITS.md` | Q14, H20 |
 
-`DESIGN.md` records the direction, the measured contrast ratios for every text pair in both themes,
-and the decisions behind it.
+`DESIGN.md` records the direction, the measured contrast ratios for every text pair in both themes, and the decisions behind it.
 
 ## Checks
 

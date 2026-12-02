@@ -7,6 +7,8 @@ the original copyright notices to travel with substantial portions. They are in 
 |---|---|---|
 | antislop by Miqdad Badjuber (github.com/miqdadbadjuber/anti-slop), release 3.2.32 | MIT, `LICENSES/antislop-MIT.txt` | The base of the hard, purpose and quality rules, the craft principles, the liveliness dials, the slop pattern list, the copy patterns behind `artled-copy`, and the contrast checker; all rewritten, renumbered and extended |
 | web-quality-skills by Addy Osmani | MIT, `LICENSES/web-quality-skills-MIT.txt` | `references/a11y-patterns.md`, `wcag.md`, `core-web-vitals.md`, `web-baseline.md` (as adapted in antislop) |
+| stop-slop by Hardik Pandya (github.com/hardikpandya/stop-slop) | MIT, `LICENSES/stop-slop-MIT.txt` | Writing patterns adapted into `skills/artled-copy` (rules T21 to T30) |
+| no-ai-slop by Peter Yang (github.com/petergyang/no-ai-slop) | MIT, `LICENSES/no-ai-slop-MIT.txt` | Writing patterns adapted into `skills/artled-copy` (rules T21 to T30) |
 
 ## What artled adds
 
@@ -20,10 +22,10 @@ the original copyright notices to travel with substantial portions. They are in 
 
 ## Examples
 
-All four example products (Tidewell in Painted, Quire in Woodblock, Pip & Pot in Gouache, Ampline in Poster) are fictional. Their art was generated
-for this repository with GPT Image 2.6 via Higgsfield; each `media/CREDITS.md` lists the job IDs. Live
-data comes from Open-Meteo (CC BY 4.0) and the Carbon Intensity API by the National Energy System
-Operator (CC BY 4.0).
+All four example products (Tidewell in Painted, Quire in Woodblock, Pip & Pot in Gouache, Ampline in
+Poster) are fictional. Their art was generated for this repository with GPT Image 2.6 via Higgsfield;
+each `media/CREDITS.md` lists the job IDs. Live data comes from Open-Meteo (CC BY 4.0) and the Carbon
+Intensity API by the National Energy System Operator (CC BY 4.0).
 
 ## Fonts and icons in the examples
 

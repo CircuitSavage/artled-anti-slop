@@ -6,22 +6,22 @@ description: Design websites, landing pages, dashboards and app UIs that do not 
 # artled
 
 Most people prompt in one line: "make a site for my bakery", "build a dashboard for my energy app".
-Without guidance an agent answers with the same template: a purple gradient, three feature cards, an
-invented "10,000+ happy users" and a testimonial from someone who does not exist. artled replaces that
-habit with a workflow, four distinct visual styles and a rulebook that every result has to pass.
+Without guidance the agent answers with the same template: a purple gradient, three feature cards,
+an invented "10,000+ happy users" and a testimonial from someone who does not exist. artled replaces
+that habit with a workflow, four distinct visual styles and a rulebook every result has to pass.
 
-Read this file, then `RULES.md`, then the style file you pick. Load `references/` only when a step needs
-it. Every word on the page follows the `artled-copy` skill.
+Read this file, then `RULES.md`, then the style file you pick. Load `references/` only when a step
+needs it. Every word on the page follows the `artled-copy` skill.
 
 Before the first edit, say once: `artled active: <style>, rules during, gate at the end.`
 For an existing site the user wants reviewed rather than rebuilt, use audit mode (RULES.md).
 
 ## The four styles
 
-Every style is art-led and shares one structure: a full-bleed artwork of what the product means, one
-huge headline in the calmest part of it, one glass bar with something real, cards in the art's colours,
-the art returning in bands, and a final call to action on art. Apps and dashboards in every style follow
-the product UI rules (U1 to U12) and open on a banner cut from the same art set.
+All four share one structure: a full-bleed artwork of what the product means, one huge headline in the
+calmest part of it, one glass bar with something real, cards in the art's colours, the art returning
+in bands, and a final call to action on art. Apps and dashboards in every style follow the product UI
+rules (U1 to U12) and open on a banner cut from the same art set.
 
 | Style | Medium | Theme | Best for | Default dials E/R/M |
 |---|---|---|---|---|
@@ -34,17 +34,17 @@ the product UI rules (U1 to U12) and open on a banner cut from the same art set.
 
 Take the first of these that applies, and say which one decided it:
 
-1. **This prompt.** The user names a style: "painted", "woodblock", "gouache", "poster", in any form
-   ("in the Painted style", "style: poster", "/artled:woodblock", "make it gouache"). This always wins,
-   for this request only.
-2. **This project.** The project's DESIGN.md has a line `style: <name>`. Use it for every page and app in
+1. This prompt. The user names a style: "painted", "woodblock", "gouache", "poster", in any form
+   ("in the Painted style", "style: poster", "/artled:woodblock", "make it gouache"). This wins, for
+   this request only.
+2. This project. The project's DESIGN.md has a line `style: <name>`. Use it for every page and app in
    the project.
-3. **Always.** The agent's instruction file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursor/rules`,
+3. Always. The agent's instruction file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursor/rules`,
    `.github/copilot-instructions.md`) has a line `artled style: <name>`, or a hook injected
    `[artled] style: <name>` into the prompt. Use it unless step 1 overrides it.
-4. **Inferred.** Match the audience and feeling: a story, a launch or a place at night, **Painted**;
-   words, calm and craft, **Woodblock**; home, family and daylight warmth, **Gouache**; energy, travel,
-   journeys and confidence, **Poster**. An app or dashboard takes the same style as its site.
+4. Inferred. Match the audience and feeling: a story, a launch or a place at night means Painted;
+   words, calm and craft, Woodblock; home, family and daylight warmth, Gouache; energy, travel,
+   journeys and confidence, Poster. An app or dashboard takes the same style as its site.
 
 Say the pick and the one-line reason before building ("Style: Gouache, from DESIGN.md"). The user can
 switch with one word. One style per product: mixing two styles on one page is a defect.
@@ -52,17 +52,17 @@ switch with one word. One style per product: mixing two styles on one page is a 
 
 ## Workflow
 
-Run these in order. Each produces a file or a decision. Do not skip to code.
+Run these in order. Each step produces a file or a decision. Do not skip to code.
 
 ### 1. Read the brief, infer the rest
-Write five lines and infer what is missing, saying each inference so the user can correct it:
-what it is, who it is for, the moment (what the visitor feels and decides in ten seconds), the one
-action, and the category default to avoid. Ask at most one question, and only when the answer changes
-the identity element (for example the product's name or meaning is unknown).
+Write five lines and infer what is missing, saying each inference so the user can correct it: what it
+is, who it is for, the moment (what the visitor feels and decides in ten seconds), the one action,
+and the category default to avoid. Ask at most one question, and only when the answer changes the
+identity element, for example when the product's name or meaning is unknown.
 
 ### 2. Find the idea
-Every style needs one scene specific to this product, set in that style's medium. Look at the
-**name** first, then the **job**, then the **feeling** the user wants. Write it in one line.
+Every style needs one scene specific to this product, set in that style's medium. Look at the name
+first, then the job, then the feeling the user wants. Write it in one line.
 `references/art-direction.md` has patterns.
 
 ### 3. Write DESIGN.md
@@ -72,8 +72,8 @@ starting point, adjusted to the idea. Set the dials. Write the "never" list. Run
 
 ### 4. Write the build prompt
 Fill `templates/BUILD-PROMPT.template.md`: every page and section with the question it answers, the
-exact copy, the motion list with each animation's purpose, and what "done" means. Show the user a short
-version, then build. This is the cheap place to change direction.
+exact copy, the motion list with each animation's purpose, and what "done" means. Show the user a
+short version, then build. This is the cheap place to change direction.
 
 ### 5. Make the art
 Read `references/media-pipeline.md` and the style's Media Lock. Quote the cost and get an explicit OK
@@ -83,15 +83,15 @@ and list every asset in a credits file.
 
 ### 6. Build
 Start from the style's `tokens.css` and the shared starter in `templates/starter/`. Use
-`references/components.md` for section recipes. Keep each section's composition different from the one
-before it (RHYTHM). App screens follow the U rules and `references/app-harmony.md`.
+`references/components.md` for section recipes. Keep each section's composition different from the
+one before it (RHYTHM). App screens follow the U rules and `references/app-harmony.md`.
 
 ### 7. Copy
 Follow `artled-copy` and Q10. Headline 3 to 6 words. One-sentence sub. Buttons name the action.
 
 ### 8. Motion
-Follow `references/motion.md` and the style's motion list. Every animation has a one-line purpose and
-stops under `prefers-reduced-motion`.
+Follow `references/motion.md` and the style's motion list. Every animation has a one-line purpose
+and stops under `prefers-reduced-motion`.
 
 ### 9. Something real
 At least one element is real: live data from a public API, a working calculator, a real search or a
@@ -108,7 +108,8 @@ delivered.
 ## Files
 
 - `RULES.md`: the rulebook and the Gate
-- `styles/<style>/STYLE.md`: identity, tokens, type, components, motion, Media Lock, S rules, never list
+- `styles/<style>/STYLE.md`: identity, tokens, type, components, motion, Media Lock, S rules, never
+  list
 - `styles/<style>/tokens.css`: drop-in CSS custom properties for the style
 - `references/`: art direction, media pipeline, components, motion, live data, app harmony, honesty,
   checklist, accessibility, WCAG, Core Web Vitals, production baseline

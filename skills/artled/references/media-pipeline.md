@@ -36,9 +36,9 @@ icons, which gives real SVG you can recolour with CSS variables.
 
 ## 3. Inspect before use
 
-Open every output at full size. Reject or crop for: text or letter-like marks, faces turned to
-camera, wrong finger counts, melted objects, a teal-orange or neon grade, glow and particles, a busy
-area where the headline must sit.
+Open every output at full size. Reject or crop when it shows text or letter-like marks, faces turned
+to camera, wrong finger counts, melted objects, a teal-orange or neon grade, glow and particles, or
+a busy area where the headline must sit.
 
 ## 4. Export
 

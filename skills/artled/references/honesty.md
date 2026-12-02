@@ -1,22 +1,23 @@
 # Honesty
 
-Beautiful and honest are not in tension. The art carries the emotion, so the facts never need
-inflating.
+The art carries the emotion, so the facts never need inflating. Nothing on a marketing page gets
+invented.
 
 ## Marketing pages
 
-- No invented numbers: user counts, uptime, ratings, revenue, "10,000+ teams".
-- No invented people: testimonials, avatars, team photos, quotes.
-- No invented logos: "trusted by" bars need real customers who agreed.
-- No performance promises. If the product makes money or saves time, show it live or link real proof.
-- If real data does not exist yet, leave the slot out or show an honest empty state that says what
-  will fill it.
+No invented numbers, which covers user counts, uptime, ratings, revenue and "10,000+ teams". No
+invented people, so no testimonials, avatars, team photos or quotes. No invented logos: a "trusted
+by" bar needs real customers who agreed. No performance promises either; if the product makes money
+or saves time, show it live or link real proof.
+
+If real data does not exist yet, leave the slot out or show an honest empty state that says what
+will fill it.
 
 ## Showcase and demo data
 
-Showcase sites and demos may show a healthy, populated product. That is normal and fine with one rule:
-**a visible one-line label on the screen** ("Showcase: the history is sample data for illustration.
-Live prices are real."). Keep the sample believable: modest growth, real-looking drawdowns, no
+Showcase sites and demos may show a healthy, populated product. That is normal and fine with one
+rule: a visible one-line label on the screen ("Showcase: the history is sample data for illustration.
+Live prices are real."). Keep the sample believable. Modest growth, real-looking drawdowns, no
 four-figure percentages, because exaggerated samples read as a scam even when labelled.
 
 Generate sample data from a fixed seed so every visitor sees the same history, and keep any truly live

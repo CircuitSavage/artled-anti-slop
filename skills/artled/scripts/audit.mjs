@@ -48,6 +48,21 @@ for (const file of walk(root)) {
   // H1: em dashes anywhere in shipped text.
   L.forEach((l, i) => { if (l.includes("—")) add("H1", "HIGH", file, i + 1, "em dash"); });
 
+  // artled-copy prose checks for Markdown and visible HTML text. Code fences are skipped.
+  if (ext === ".md" || ext === ".html") {
+    let inFence = false;
+    const prose = ext === ".html" ? lines(textOf(src)) : L;
+    prose.forEach((raw, i) => {
+      if (/^\s*```/.test(raw)) { inFence = !inFence; return; }
+      if (inFence) return;
+      const l = raw.replace(/<[^>]+>/g, " ");
+      if (ext === ".md" && /^\s*[-*]\s+\*\*[^*]{1,40}(:\*\*|\*\*\s*:)/.test(raw)) add("T28", "LOW", file, i + 1, "bold-label list item");
+      if (/\bnot (just|only|merely) [^.!?\n]{1,60}?[,;]\s*(it'?s|it is|this is|they'?re|they are|but)\b/i.test(l)) add("T5", "MEDIUM", file, i + 1, "\"not just X, it's Y\" contrast");
+      if (/\b(let that sink in|read that again|here'?s the thing|let'?s dive in|without further ado|in today'?s fast[- ]paced)\b/i.test(l)) add("T8", "MEDIUM", file, i + 1, "staged phrase: " + l.match(/\b(let that sink in|read that again|here'?s the thing|let'?s dive in|without further ado|in today'?s fast[- ]paced)\b/i)[0]);
+      if (ext === ".md" && /^#{1,6}\s.*[\u{1F300}-\u{1FAFF}☀-➿→]/u.test(raw)) add("T29", "LOW", file, i + 1, "emoji or arrow in a heading");
+    });
+  }
+
   if (ext === ".html") {
     const body = textOf(src);
     lines(body).forEach((l, i) => {

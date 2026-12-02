@@ -30,7 +30,7 @@ The after pages are built to pass the artled Gate. The rules that shape them mos
 - Q3, Q10: CTAs name the action; copy lengths per the locks.
 - Q13, U1 to U12: the app shares the site's tokens, type and icons; tables are tabular with units in the header; the dialog traps focus.
 
-The full contrast table, the palette derivation from the paintings and every design decision are recorded in `DESIGN.md`. The art set, model and job ids are listed in `media/CREDITS.md`.
+`DESIGN.md` holds the full contrast table, the palette derivation from the paintings and the decisions behind it. The art set, model and job ids are listed in `media/CREDITS.md`.
 
 ## How to open it
 

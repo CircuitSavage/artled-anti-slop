@@ -1,29 +1,29 @@
 # Woodblock
 
 An Edo-period woodblock print. Flat fields of indigo, bold ink keylines, rain drawn as slanted lines,
-paper grain everywhere. The hero is a print of the product's meaning; the page below is the paper it was
-printed on. Calm, crafted and quietly dramatic.
+paper grain everywhere. The hero is a print of the product's meaning; the page below is the paper it
+was printed on. Calm, crafted, quietly dramatic.
 
-**Use for:** writing and reading tools, journaling, calm productivity, tea, travel, culture, studios,
+Use for writing and reading tools, journaling, calm productivity, tea, travel, culture, studios,
 anything that should feel considered and slow.
-**Avoid for:** loud launches and products for children (use Gouache), or night and energy themes (Poster).
-**Dials:** ENERGY 2 / RHYTHM 3 / MOTION 1.
+Avoid for loud launches and products for children (use Gouache), or night and energy themes (Poster).
+Dials: ENERGY 2 / RHYTHM 3 / MOTION 1.
 
 ## Identity element: the print
 
-Find the scene like Painted does, then set it as a print: a river, a bridge, weather, a small lit window.
-The product's idea appears as an object in the scene.
+Find the scene like Painted does, then set it as a print: a river, a bridge, weather, a small lit
+window. The product's idea appears as an object in the scene.
 
-> Quire, a writing app: rain over a river at evening; loose sheets lift from a writer's lit window and
-> turn into cranes flying over the bridge.
+> Quire, a writing app: rain over a river at evening; loose sheets lift from a writer's lit window
+> and turn into cranes flying over the bridge.
 
 ## Structure
 
-Same art-led structure as Painted (`../painted/STYLE.md`, Website and App layout): full-bleed print hero,
-one big headline in the sky, one glass bar with something real, cards in the print's colours, a second
-print as a band, a final band. Differences:
+Same art-led structure as Painted (`../painted/STYLE.md`, Website and App layout): full-bleed print
+hero, one big headline in the sky, one glass bar with something real, cards in the print's colours, a
+second print as a band, a final band. Differences:
 
-- The page body is **paper**, light. The hero's lower edge fades into the paper colour, like a print's
+- The page body is paper, light. The hero's lower edge fades into the paper colour, like a print's
   margin.
 - Cards are paper panels with a 1px indigo keyline and a 4px offset "registration" shadow in indigo at
   15% (a nod to printing, P8 dose: cards only).
@@ -44,10 +44,10 @@ See `tokens.css`. Measured with `scripts/contrast-check.py`:
 
 ## Type
 
-A calm humanist serif or a crisp grotesk with character for headlines (Shippori Mincho, Zen Old Mincho,
-Fraunces at low contrast, or Sora), a readable text face (Source Serif 4 or Inter-alternatives such as
-Public Sans), and a mono only for numbers. Hero h1 `clamp(2.6rem, 6.4vw, 6rem)`, weight 600, tracking
-`-0.02em`. Headlines over the indigo sky are paper coloured.
+A calm humanist serif or a crisp grotesk with character for headlines (Shippori Mincho, Zen Old
+Mincho, Fraunces at low contrast, or Sora), a readable text face (Source Serif 4 or Inter-alternatives
+such as Public Sans), and a mono only for numbers. Hero h1 `clamp(2.6rem, 6.4vw, 6rem)`, weight 600,
+tracking `-0.02em`. Headlines over the indigo sky are paper coloured.
 
 ## Motion
 
@@ -72,21 +72,32 @@ Slot: <hero 21:9 | hero 9:16 | band 21:9>
 
 ## Style rules (WB1 to WB6)
 
-**WB1 No fake script.** No calligraphy, seals or pseudo-Japanese characters in art or UI. Decoration that
-looks like writing but says nothing is a fabrication.
+### WB1 No fake script
 
-**WB2 One vermilion.** Vermilion marks one thing per screen (the primary action or the live value).
+No calligraphy, seals or pseudo-Japanese characters in art or UI. Decoration that looks like writing
+but says nothing is a fabrication.
 
-**WB3 Paper matches.** The page background is sampled from the print's paper so the hero fade is seamless.
+### WB2 One vermilion
 
-**WB4 Keylines, not shadows.** Separation comes from 1px indigo keylines; the registration offset shadow is
-the only shadow.
+Vermilion marks one thing per screen (the primary action or the live value).
 
-**WB5 Weather is pausable.** Any animated rain, snow or mist has a pause control and stops under reduced
-motion.
+### WB3 Paper matches
 
-**WB6 Respect the source.** The style borrows a printmaking technique; it never uses religious symbols,
-flags or costume as decoration.
+The page background is sampled from the print's paper, so the hero fades into the page with no
+visible edge.
+
+### WB4 Keylines, not shadows
+
+Separation comes from 1px indigo keylines; the registration offset shadow is the only shadow.
+
+### WB5 Weather is pausable
+
+Any animated rain, snow or mist has a pause control and stops under reduced motion.
+
+### WB6 Respect the source
+
+The style borrows a printmaking technique; it never uses religious symbols, flags or costume as
+decoration.
 
 ## Never
 
