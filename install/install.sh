@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 # artled installer for macOS and Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- <target> [--style <name>]
-#   ./install/install.sh <target> [--style <name>]      (from a clone)
+#   curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- <target> [options]
+#   ./install/install.sh <target> [options]      (from a clone)
 #
 # Targets:
 #   claude          personal Claude Code skills (~/.claude/skills), every project
@@ -13,15 +13,21 @@
 #   windsurf        ./.artled + .windsurf/rules/artled.md
 #   cline           ./.artled + .clinerules/artled.md
 #   copilot         ./.artled + block in .github/copilot-instructions.md
-# --style locks a style for every prompt: painted, woodblock, gouache, poster or auto (default).
+# Options:
+#   --style <name>  lock a style for every prompt: painted, woodblock, gouache, poster or auto (default)
+#   --global        codex and gemini only: install for your user (~/.codex/AGENTS.md, ~/.gemini/GEMINI.md)
+#   --always        apply the skills on every request: writes the rules block for claude targets and
+#                   sets alwaysApply for cursor
 set -eu
 
 REPO="CircuitSavage/artled-anti-slop"
 target="${1:-}"; [ -n "$target" ] && shift || true
-style="auto"
+style="auto"; global=0; always=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --style) style="${2:-auto}"; shift 2 ;;
+    --global) global=1; shift ;;
+    --always) always=1; shift ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -44,6 +50,7 @@ block() {
 ## artled (design, copy and code rules)
 For any website, landing page, pricing page, dashboard, app screen or user-facing copy, follow
 $ref_main and its RULES.md, and write every word by $ref_copy. Write and review code by $ref_code.
+Apply these rules on every matching request, without waiting to be asked.
 artled style: $style
 (Change the style to painted, woodblock, gouache, poster or auto. A style named in a prompt still
 wins for that prompt.)
@@ -68,22 +75,31 @@ copy_skills() {
   echo "  copied skills to $dest"
 }
 
-ref_main="\`.artled/artled/SKILL.md\`"; ref_copy="\`.artled/artled-copy/SKILL.md\`"; ref_code="\`.artled/artled-code/SKILL.md\`"
+base=".artled"
+if [ "$global" = 1 ]; then
+  case "$target" in codex|agents|gemini) base="$HOME/.artled" ;; *) echo "--global works with codex and gemini; claude is already global, and other agents keep rules per project" >&2; exit 2 ;; esac
+fi
+ref_main="\`$base/artled/SKILL.md\`"; ref_copy="\`$base/artled-copy/SKILL.md\`"; ref_code="\`$base/artled-code/SKILL.md\`"
 case "$target" in claude|claude-project) ref_main="the artled skill"; ref_copy="the artled-copy skill"; ref_code="the artled-code skill" ;; esac
 echo "Installing artled ($target, style: $style)"
 case "$target" in
   claude)
     copy_skills "$HOME/.claude/skills"
-    [ "$style" != auto ] && append_block "$HOME/.claude/CLAUDE.md" ;;
+    if [ "$style" != auto ] || [ "$always" = 1 ]; then append_block "$HOME/.claude/CLAUDE.md"; fi ;;
   claude-project)
     copy_skills ".claude/skills"
-    [ "$style" != auto ] && append_block "CLAUDE.md" ;;
+    if [ "$style" != auto ] || [ "$always" = 1 ]; then append_block "CLAUDE.md"; fi ;;
   cursor)
     copy_skills ".artled"; mkdir -p .cursor/rules
-    sed "s/^artled style: auto$/artled style: $style/" "$src/adapters/cursor/artled.mdc" > .cursor/rules/artled.mdc
+    aa=false; [ "$always" = 1 ] && aa=true
+    sed -e "s/^artled style: auto$/artled style: $style/" -e "s/^alwaysApply: false$/alwaysApply: $aa/" "$src/adapters/cursor/artled.mdc" > .cursor/rules/artled.mdc
     echo "  wrote .cursor/rules/artled.mdc" ;;
-  codex|agents) copy_skills ".artled"; append_block "AGENTS.md" ;;
-  gemini)       copy_skills ".artled"; append_block "GEMINI.md" ;;
+  codex|agents)
+    copy_skills "$base"
+    if [ "$global" = 1 ]; then append_block "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"; else append_block "AGENTS.md"; fi ;;
+  gemini)
+    copy_skills "$base"
+    if [ "$global" = 1 ]; then append_block "$HOME/.gemini/GEMINI.md"; else append_block "GEMINI.md"; fi ;;
   windsurf)     copy_skills ".artled"; append_block ".windsurf/rules/artled.md" ;;
   cline)        copy_skills ".artled"; append_block ".clinerules/artled.md" ;;
   copilot)      copy_skills ".artled"; append_block ".github/copilot-instructions.md" ;;

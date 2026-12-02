@@ -8,6 +8,7 @@
   <a href="https://circuitsavage.github.io/artled-anti-slop/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#whats-inside">What's inside</a> ·
+  <a href="#turn-it-on-everywhere">Everywhere</a> ·
   <a href="#examples">Examples</a> ·
   <a href="#styles">Styles</a> ·
   <a href="skills/artled/RULES.md">Rules</a>
@@ -59,6 +60,73 @@ clean up the comments in src/ and check the code for AI tells
 
 For a page, the agent writes a `DESIGN.md`, makes the art (it asks before spending money on an image generator), builds the page, and ends with a short report of what it checked.
 
+## Turn it on everywhere
+
+### Install for every project
+
+```bash
+npx skills add CircuitSavage/artled-anti-slop -g
+```
+
+`-g` installs for your user instead of one project. Claude Code reads the skills from `~/.claude/skills`, and Cursor, Codex and Gemini CLI from `~/.agents/skills`. The Claude Code plugin is already installed for your user.
+
+### Make the agent use it every time
+
+Agents load a skill when they think the task needs it, so they sometimes skip it. Pick one of these to make it always apply.
+
+#### Claude Code: rules file
+
+Adds a short block to `~/.claude/CLAUDE.md` that tells the agent to use all three skills on every matching request:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- claude --always
+```
+
+#### Claude Code: hook
+
+The strongest option. A line naming the three skills is added to every prompt you send. Put this in `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "sh ~/.claude/skills/artled/hooks/force-style.sh" }] }
+    ]
+  }
+}
+```
+
+To lock a style as well, change the command to `ARTLED_STYLE=poster sh ~/.claude/skills/artled/hooks/force-style.sh`. If `sh` is not available on Windows, use `powershell -NoProfile -File C:/Users/YOU/.claude/skills/artled/hooks/force-style.ps1` with your own user name.
+
+#### Codex and Gemini CLI
+
+Writes the block to your user file (`~/.codex/AGENTS.md` or `~/.gemini/GEMINI.md`), which the agent reads on every request:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- codex --global
+curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- gemini --global
+```
+
+#### Cursor
+
+For one project, the installer with `--always` sets the rule to apply on every request:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- cursor --always
+```
+
+For all projects, open Cursor Settings, then Rules, and add this as a User Rule:
+
+```text
+Use the artled skill for every page, UI and dashboard, artled-copy for every piece of text, and artled-code for all code I ask you to write or review.
+```
+
+#### Windows
+
+The same options exist in `install.ps1`: `-Target claude -Always`, `-Target codex -Global`, `-Target cursor -Always`.
+
+Add `--style woodblock` (or `-Style woodblock`) to any of these to lock a style too.
+
 ## Examples
 
 The left column shows what agents tend to build from a one-line prompt. The right column is the same product built with artled. The four products are made up for this repo; their live data is real.
@@ -99,7 +167,7 @@ Try them live on the [website](https://circuitsavage.github.io/artled-anti-slop/
 |---|---|
 | One request | `in the gouache style`, or `/artled:gouache` |
 | One project | `style: woodblock` at the top of `DESIGN.md` |
-| Every request | `artled style: painted` in `CLAUDE.md` or `AGENTS.md` |
+| Every request | `artled style: painted` in `CLAUDE.md` or `AGENTS.md`, or `--style painted` when installing |
 
 With no style set, the agent picks one and tells you why.
 
