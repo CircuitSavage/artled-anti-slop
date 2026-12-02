@@ -5,7 +5,7 @@
     {
       "name": "artled",
       "source": "./",
-      "description": "Anti-slop design skill. Four art-led styles, a rulebook with a delivery gate, and copy rules that keep text from reading as AI-written."
+      "description": "Anti-slop rules for design, writing and code: four art-led styles, a humanizer for text, and code rules."
     }
   ]
 }

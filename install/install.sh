@@ -41,9 +41,9 @@ fi
 block() {
   cat <<EOF
 <!-- artled:start -->
-## artled (design and copy rules)
+## artled (design, copy and code rules)
 For any website, landing page, pricing page, dashboard, app screen or user-facing copy, follow
-$ref_main and its RULES.md, and write every word by $ref_copy.
+$ref_main and its RULES.md, and write every word by $ref_copy. Write and review code by $ref_code.
 artled style: $style
 (Change the style to painted, woodblock, gouache, poster or auto. A style named in a prompt still
 wins for that prompt.)
@@ -63,13 +63,13 @@ append_block() {
 
 copy_skills() {
   dest="$1"; mkdir -p "$dest"
-  rm -rf "$dest/artled" "$dest/artled-copy"
-  cp -R "$src/skills/artled" "$src/skills/artled-copy" "$dest/"
+  rm -rf "$dest/artled" "$dest/artled-copy" "$dest/artled-code"
+  cp -R "$src/skills/artled" "$src/skills/artled-copy" "$src/skills/artled-code" "$dest/"
   echo "  copied skills to $dest"
 }
 
-ref_main="\`.artled/artled/SKILL.md\`"; ref_copy="\`.artled/artled-copy/SKILL.md\`"
-case "$target" in claude|claude-project) ref_main="the artled skill"; ref_copy="the artled-copy skill" ;; esac
+ref_main="\`.artled/artled/SKILL.md\`"; ref_copy="\`.artled/artled-copy/SKILL.md\`"; ref_code="\`.artled/artled-code/SKILL.md\`"
+case "$target" in claude|claude-project) ref_main="the artled skill"; ref_copy="the artled-copy skill"; ref_code="the artled-code skill" ;; esac
 echo "Installing artled ($target, style: $style)"
 case "$target" in
   claude)

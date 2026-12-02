@@ -113,7 +113,7 @@
     return Math.max(0, Math.round((intensityNow - windowAvg) * kwh));
   }
 
-  /* --- Formatting --- */
+  /* Formatting */
   function fmtHM(d) {
     return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }

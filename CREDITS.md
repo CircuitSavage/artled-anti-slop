@@ -5,7 +5,7 @@ the original copyright notices to travel with substantial portions. They are in 
 
 | Source | Licence | Used for |
 |---|---|---|
-| antislop by Miqdad Badjuber (github.com/miqdadbadjuber/anti-slop), release 3.2.32 | MIT, `LICENSES/antislop-MIT.txt` | The base of the hard, purpose and quality rules, the craft principles, the liveliness dials, the slop pattern list, the copy patterns behind `artled-copy`, and the contrast checker; all rewritten, renumbered and extended |
+| antislop by Miqdad Badjuber (github.com/miqdadbadjuber/anti-slop), release 3.2.32 | MIT, `LICENSES/antislop-MIT.txt` | The base of the hard, purpose and quality rules, the craft principles, the liveliness dials, the slop pattern list, the copy patterns behind `artled-copy`, the comment rules behind `artled-code` (K1 to K6), and the contrast checker; all rewritten, renumbered and extended |
 | web-quality-skills by Addy Osmani | MIT, `LICENSES/web-quality-skills-MIT.txt` | `references/a11y-patterns.md`, `wcag.md`, `core-web-vitals.md`, `web-baseline.md` (as adapted in antislop) |
 | stop-slop by Hardik Pandya (github.com/hardikpandya/stop-slop) | MIT, `LICENSES/stop-slop-MIT.txt` | Writing patterns adapted into `skills/artled-copy` (rules T21 to T30) |
 | no-ai-slop by Peter Yang (github.com/petergyang/no-ai-slop) | MIT, `LICENSES/no-ai-slop-MIT.txt` | Writing patterns adapted into `skills/artled-copy` (rules T21 to T30) |

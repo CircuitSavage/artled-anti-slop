@@ -136,7 +136,7 @@ button:disabled, button[aria-disabled="true"] { cursor: not-allowed; }
 @keyframes flashup { 0%, 60% { color: var(--up); } 100% { color: inherit; } }
 @keyframes flashdown { 0%, 60% { color: var(--down); } 100% { color: inherit; } }
 
-/* ---------- Hero: the poster, headline in the calm sky left of the rays (PO1) ---------- */
+/* Hero: the poster, headline in the calm sky left of the rays (PO1) */
 .hero { position: relative; min-height: 100svh; display: grid; align-content: center; overflow: hidden; isolation: isolate; padding: 120px 24px 96px; }
 .hero .art { position: absolute; inset: 0 0 auto; height: max(100%, 43vw); z-index: -2; -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent); mask-image: linear-gradient(180deg, #000 74%, transparent); }
 @media (min-aspect-ratio: 16/11) { .hero .art { height: 43vw; } }
@@ -189,7 +189,7 @@ section { position: relative; padding: 112px 0; }
 .artband .btn-ghost, .hero .btn-ghost { background: rgba(19, 22, 28, .72); border-color: rgba(232, 184, 74, .45); color: #F4E9D0; }
 .artband .btn-ghost:hover, .hero .btn-ghost:hover { background: rgba(19, 22, 28, .86); }
 
-/* ---------- Live forecast instrument ---------- */
+/* Live forecast instrument */
 .inst { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .board { padding: 24px; display: grid; gap: 18px; align-content: start; }
 .board-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -213,7 +213,7 @@ section { position: relative; padding: 112px 0; }
 /* Site chart (48h forecast) sits on the surface; colours from app.css chart rules. */
 #chart, .app-chart { width: 100%; height: auto; display: block; }
 
-/* ---------- Ideas: asymmetric Deco cards (RHYTHM 3, P10) ---------- */
+/* Ideas: asymmetric Deco cards (RHYTHM 3, P10) */
 .concepts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
 .concept { padding: 28px; display: grid; gap: 14px; align-content: start; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); position: relative; overflow: hidden; }
 .concept::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--line-2); }
@@ -223,7 +223,7 @@ section { position: relative; padding: 112px 0; }
 .concept.w7 { grid-column: span 7; } .concept.w5 { grid-column: span 5; }
 .concept.w7:first-child { background: linear-gradient(150deg, rgba(232, 184, 74, .07), var(--surface) 46%); }
 
-/* ---------- Art band: estate art, glass frame with the live app ---------- */
+/* Art band: estate art, glass frame with the live app */
 .artband { position: relative; isolation: isolate; overflow: hidden; padding: 128px 0; }
 .artband .art { position: absolute; inset: 0; z-index: -2; }
 .artband .art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
@@ -247,7 +247,7 @@ section { position: relative; padding: 112px 0; }
 .glass-list b { display: block; font: 600 .98rem var(--sans); color: #F4E9D0; }
 .glass-list span { color: #B9B2A2; font-size: .92rem; }
 
-/* ---------- Specs table ---------- */
+/* Specs table */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 table.specs { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
 .specs th, .specs td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--ink-line); vertical-align: top; }
@@ -256,7 +256,7 @@ table.specs { width: 100%; border-collapse: collapse; font-size: .92rem; min-wid
 .specs tr:last-child td { border-bottom: 0; }
 .specs td .mono { font-size: .85rem; }
 
-/* ---------- FAQ ---------- */
+/* FAQ */
 .faq { max-width: 860px; margin: 0 auto; }
 .faq details { border-bottom: 1px solid var(--ink-line); }
 .faq summary { list-style: none; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font: 600 1.05rem var(--sans); padding: 14px 0; }
@@ -265,7 +265,7 @@ table.specs { width: 100%; border-collapse: collapse; font-size: .92rem; min-wid
 .faq details[open] summary .ph { transform: rotate(45deg); }
 .faq .a { padding: 0 0 24px; color: var(--muted); max-width: 70ch; }
 
-/* ---------- Final band ---------- */
+/* Final band */
 .final { min-height: 72svh; display: grid; align-items: center; padding: 120px 24px; }
 .final::after { background: linear-gradient(90deg, rgba(19, 22, 28, .94) 0%, rgba(19, 22, 28, .66) 52%, rgba(19, 22, 28, .30) 100%),
                            linear-gradient(180deg, var(--bg) 0%, rgba(19, 22, 28, .28) 18%, rgba(19, 22, 28, .28) 82%, var(--bg) 100%); }
@@ -273,7 +273,7 @@ table.specs { width: 100%; border-collapse: collapse; font-size: .92rem; min-wid
 .final h2 { font-size: clamp(2.3rem, 5vw, 4.4rem); color: #F4E9D0; }
 .final p { color: #F4E9D0; font-size: 1.18rem; max-width: 44ch; text-wrap: balance; }
 
-/* ---------- Footer ---------- */
+/* Footer */
 .foot { border-top: 1px solid var(--line); padding: 56px 0 40px; }
 .foot > .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
 .foot h4 { margin: 0 0 12px; font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
@@ -283,7 +283,7 @@ table.specs { width: 100%; border-collapse: collapse; font-size: .92rem; min-wid
 .foot .small { color: var(--muted); margin-top: 12px; max-width: 46ch; }
 .foot a { color: var(--link); }
 
-/* ---------- Motion: each has a purpose in DESIGN.md. Reduced motion removes all. ---------- */
+/* Motion: each has a purpose in DESIGN.md. Reduced motion removes all. */
 /* PO6, one sunrise: the poster itself settles 2 degrees on load. The art img is oversized
    (height 100% of a full-height box) so a 2-degree rotation cannot expose container edges. */
 @keyframes sunrise { from { transform: rotate(2deg); } to { transform: rotate(0deg); } }
@@ -297,7 +297,7 @@ table.specs { width: 100%; border-collapse: collapse; font-size: .92rem; min-wid
   @keyframes sweep { to { transform: translateX(100%); } }
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 @media (max-width: 1100px) {
   .inst { grid-template-columns: 1fr; }
   .concept.w7, .concept.w5 { grid-column: 1 / -1; }

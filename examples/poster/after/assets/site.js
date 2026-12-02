@@ -41,7 +41,7 @@
     else el.textContent = txt;
   }
 
-  /* ---------- Live data: hero glass bar + forecast card ---------- */
+  /* Live data: hero glass bar + forecast card */
   var board = $("#board");
   if (!$("#livebar") && !board) return;
 

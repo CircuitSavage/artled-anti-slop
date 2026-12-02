@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>artled: anti-slop design skill for Claude Code, Cursor and Codex</title>
-<meta name="description" content="Stop shipping AI slop. artled gives your coding agent four art-led design styles (Painted, Woodblock, Gouache, Poster), a rulebook with a delivery gate, and anti-AI-writing copy rules. Free and open source.">
+<meta name="description" content="Stop shipping AI slop. artled gives your coding agent four art-led design styles (Painted, Woodblock, Gouache, Poster) with a delivery gate, a humanizer for text, and rules that remove AI tells from code. Free and open source.">
 <meta name="keywords" content="anti slop, ai slop, claude code skill, frontend design skill, cursor rules, AGENTS.md, DESIGN.md, ui design, landing page design, dashboard design, wcag contrast">
 <link rel="canonical" href="https://circuitsavage.github.io/artled-anti-slop/">
 <meta name="theme-color" content="#101418">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="artled">
 <meta property="og:url" content="https://circuitsavage.github.io/artled-anti-slop/">
 <meta property="og:title" content="artled: stop shipping AI slop">
-<meta property="og:description" content="Four design styles, one rulebook, honest copy. An open-source design skill for Claude Code, Cursor, Codex and any AGENTS.md agent.">
+<meta property="og:description" content="Anti-slop rules for design, writing and code. Open source, for Claude Code, Cursor, Codex and any AGENTS.md agent.">
 <meta property="og:image" content="https://circuitsavage.github.io/artled-anti-slop/media/og-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,15 +26,15 @@
 <link rel="preload" href="examples/_shared/fonts/plus-jakarta-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="media/hero-1600.webp?v=1" imagesrcset="media/hero-960.webp?v=1 960w, media/hero-1600.webp?v=1 1600w, media/hero-2560.webp?v=1 2560w" imagesizes="100vw" media="(min-width: 701px) and (orientation: landscape), (min-width: 1101px)">
 <link rel="stylesheet" href="examples/_shared/vendor/phosphor.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"SoftwareSourceCode","@id":"https://circuitsavage.github.io/artled-anti-slop/#code","name":"artled","alternateName":"artled-anti-slop","description":"An anti-slop design skill for AI coding agents: four design styles, a rulebook with a delivery gate, and anti-AI-writing copy rules.","codeRepository":"https://github.com/CircuitSavage/artled-anti-slop","programmingLanguage":["Markdown","JavaScript","CSS"],"license":"https://opensource.org/licenses/MIT","keywords":"anti-slop, ai slop, claude code skills, frontend design skill, cursor rules, AGENTS.md, DESIGN.md","url":"https://circuitsavage.github.io/artled-anti-slop/"},
+ {"@type":"SoftwareSourceCode","@id":"https://circuitsavage.github.io/artled-anti-slop/#code","name":"artled","alternateName":"artled-anti-slop","description":"Anti-slop rules for AI coding agents: four art-led design styles with a delivery gate, a humanizer for text, and rules that remove AI tells from code.","codeRepository":"https://github.com/CircuitSavage/artled-anti-slop","programmingLanguage":["Markdown","JavaScript","CSS"],"license":"https://opensource.org/licenses/MIT","keywords":"anti-slop, ai slop, claude code skills, frontend design skill, cursor rules, AGENTS.md, DESIGN.md","url":"https://circuitsavage.github.io/artled-anti-slop/"},
  {"@type":"WebSite","@id":"https://circuitsavage.github.io/artled-anti-slop/#site","name":"artled","url":"https://circuitsavage.github.io/artled-anti-slop/"}
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does artled need an image generator?", "acceptedAnswer": {"@type": "Answer", "text": "No. All four styles are art-led. With a generator such as Higgsfield, the agent writes the prompts and asks before spending credits. Without one it uses your own images or a clearly labelled slot, and the rest of the rules still apply."}}, {"@type": "Question", "name": "Does it work with React, Tailwind or Next.js?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The rules are about decisions, not a framework. Each style's tokens file maps straight onto Tailwind theme values or CSS variables."}}, {"@type": "Question", "name": "Can it fix a site I already have?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ask for an audit, or run /artled:audit. It lists numbered findings with the rule behind each and changes nothing until you pick."}}, {"@type": "Question", "name": "How is this different from other anti-slop skills?", "acceptedAnswer": {"@type": "Answer", "text": "Four complete art-led styles, product UI rules for apps and dashboards, honest-data rules, a measured contrast check for text over images, and a Gate report before delivery."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, MIT licensed. Paid image generation is optional and needs your approval before any spend."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does artled need an image generator?", "acceptedAnswer": {"@type": "Answer", "text": "It works without one, but the styles are built around paintings, so connecting Higgsfield is recommended. The agent then writes the prompts and asks before spending credits. Without it, the agent uses your own images or a clearly labelled slot."}}, {"@type": "Question", "name": "Does it work with React, Tailwind or Next.js?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The rules are about decisions, not a framework. Each style's tokens file maps straight onto Tailwind theme values or CSS variables."}}, {"@type": "Question", "name": "Can it fix a site I already have?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ask for an audit, or run /artled:audit. It lists numbered findings with the rule behind each and changes nothing until you pick."}}, {"@type": "Question", "name": "How is this different from other anti-slop skills?", "acceptedAnswer": {"@type": "Answer", "text": "Four complete art-led styles, product UI rules for apps and dashboards, honest-data rules, a measured contrast check for text over images, and a Gate report before delivery."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, MIT licensed. Paid image generation is optional and needs your approval before any spend."}}]}
 </script>
 <script src="assets/audit.js?v=2" defer></script>
 <script src="assets/site.js?v=3" defer></script>
@@ -234,7 +234,7 @@
         <div class="head">
           <span class="kicker"><i class="ph ph-pen-nib" aria-hidden="true"></i> artled-copy</span>
           <h2 id="copy-h">Words that sound written.</h2>
-          <p>Twenty text rules for every page, README and email: no em dashes, no buzzwords, no invented proof.</p>
+          <p>A humanizer with thirty rules for pages, READMEs, emails and posts: no em dashes, no buzzwords, no invented proof. Its partner, artled-code, takes the same tells out of code, from narrating comments to swallowed errors and emoji logs.</p>
         </div>
         <!-- artled-audit-ignore-start: struck-through examples of slop, on purpose -->
         <ul class="pairs">
@@ -291,6 +291,9 @@
           <p>Use the target for your tool: <code>windsurf</code>, <code>cline</code> or <code>copilot</code>. On Windows, use <code>install.ps1</code> with the same targets.</p>
           <div class="cmdline"><code id="c6">curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- windsurf</code><button class="icon-btn copy" type="button" data-copy="#c6" aria-label="Copy the Windsurf install command"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
         </div>
+        <p class="hf">For the art, connect Higgsfield. In Claude Code:</p>
+        <div class="cmdline"><code id="c7">claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp</code><button class="icon-btn copy" type="button" data-copy="#c7" aria-label="Copy the Higgsfield command"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+        <p class="hf muted">Other agents: add <code>https://mcp.higgsfield.ai/mcp</code> as a remote MCP server. The agent always quotes the credit cost and waits for your OK.</p>
         <p class="copied" role="status" aria-live="polite" id="copied"></p>
       </div>
     </div>
@@ -300,7 +303,7 @@
     <div class="wrap">
       <div class="head center rise"><h2 id="faq-h">Questions people ask.</h2></div>
       <div class="faq rise">
-        <details><summary>Does artled need an image generator?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>No. All four styles are art-led. With a generator such as Higgsfield, the agent writes the prompts and asks before spending credits. Without one it uses your own images or a clearly labelled slot, and the rest of the rules still apply.</p></div></details>
+        <details><summary>Does artled need an image generator?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>It works without one, but the styles are built around paintings, so connecting Higgsfield is recommended. The agent then writes the prompts and asks before spending credits. Without it, the agent uses your own images or a clearly labelled slot.</p></div></details>
         <details><summary>Does it work with React, Tailwind or Next.js?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes. The rules are about decisions, not a framework. Each style's tokens file maps straight onto Tailwind theme values or CSS variables.</p></div></details>
         <details><summary>Can it fix a site I already have?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes. Ask for an audit, or run <code>/artled:audit</code>. It lists numbered findings with the rule behind each and changes nothing until you pick.</p></div></details>
         <details><summary>How is this different from other anti-slop skills?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Four complete art-led styles, product UI rules for apps and dashboards, honest-data rules, a measured contrast check for text over images, and a Gate report before delivery.</p></div></details>

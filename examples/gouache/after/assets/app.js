@@ -7,7 +7,7 @@
 
   var STORAGE_KEY = "pipandpot-demo-v1";
 
-  /* ---------- Sample data (labelled on screen, H23) ---------- */
+  /* Sample data (labelled on screen, H23) */
 
   function seedPlants() {
     var today = new Date();
@@ -40,7 +40,7 @@
     cactus: "band-terracotta"
   };
 
-  /* ---------- State ---------- */
+  /* State */
 
   var state = { plants: seedPlants(), theme: "light" };
 
@@ -74,7 +74,7 @@
     return { cls: "ok", icon: "ph-check", word: "OK for " + (c.due === 1 ? "1 more day" : c.due + " more days") };
   }
 
-  /* ---------- Rendering ---------- */
+  /* Rendering */
 
   var els = {
     todayList: document.getElementById("today-list"),
@@ -192,7 +192,7 @@
     renderFamily();
   }
 
-  /* ---------- Water / undo (U5, U7) ---------- */
+  /* Water / undo (U5, U7) */
 
   var undoTimers = {};
 
@@ -242,7 +242,7 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
   }
 
-  /* ---------- Detail view with drop progress ---------- */
+  /* Detail view with drop progress */
 
   function renderDetail(id) {
     var p = state.plants.find(function (x) { return x.id === id; });
@@ -302,7 +302,7 @@
     list.hidden = false;
   }
 
-  /* ---------- Tabs (U1: current tab marked, title matches) ---------- */
+  /* Tabs (U1: current tab marked, title matches) */
 
   var tabs = document.querySelectorAll(".tabbar a");
   var screens = document.querySelectorAll(".screen");
@@ -337,7 +337,7 @@
     if (["today", "plants", "family", "settings"].indexOf(name) !== -1) showScreen(name);
   });
 
-  /* ---------- Add plant dialog (U12: focus in, trap, return) ---------- */
+  /* Add plant dialog (U12: focus in, trap, return) */
 
   var addDialog = document.getElementById("add-dialog");
   var addBtns = ["add-plant-btn", "add-plant-btn-today", "add-plant-btn-empty"]
@@ -423,7 +423,7 @@
     });
   }
 
-  /* ---------- Delegated clicks: water, undo, open detail, back ---------- */
+  /* Delegated clicks: water, undo, open detail, back */
 
   document.addEventListener("click", function (e) {
     var water = e.target.closest("[data-water]");
@@ -436,7 +436,7 @@
     if (back) { e.preventDefault(); closeDetail(); showScreen("plants"); var firstTab = document.querySelector('.tabbar a[href="#plants"]'); if (firstTab) firstTab.focus(); return; }
   });
 
-  /* ---------- Settings: theme (U9), reset ---------- */
+  /* Settings: theme (U9), reset */
 
   var themeToggle = document.getElementById("theme-toggle");
   var resetBtn = document.getElementById("reset-demo");
@@ -463,13 +463,13 @@
     });
   }
 
-  /* ---------- Embed mode (the site's phone frame) ---------- */
+  /* Embed mode (the site's phone frame) */
 
   if (new URLSearchParams(location.search).get("embed") === "1") {
     document.body.classList.add("embed");
   }
 
-  /* ---------- Boot ---------- */
+  /* Boot */
 
   loadState();
   applyTheme(state.theme);

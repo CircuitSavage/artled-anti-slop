@@ -6,7 +6,7 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- Hero bar: the compact form of the rule ---------- */
+  /* Hero bar: the compact form of the rule */
 
   var heroPlant = "fern", heroPot = "medium", heroLight = "bright";
   function renderHeroBar() {
@@ -32,7 +32,7 @@
     }
   }
 
-  /* ---------- Header glass after scroll ---------- */
+  /* Header glass after scroll */
 
   var nav = document.getElementById("nav");
   if (nav) {
@@ -40,7 +40,7 @@
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
-  /* ---------- Mobile menu: Escape closes and focus returns to the button ---------- */
+  /* Mobile menu: Escape closes and focus returns to the button */
 
   var menuBtn = document.getElementById("menu-btn");
   var menuLinks = document.getElementById("nav-links");
@@ -58,7 +58,7 @@
     });
   }
 
-  /* ---------- Parallax: the painting sits behind the words. Off under reduced motion. ---------- */
+  /* Parallax: the painting sits behind the words. Off under reduced motion. */
 
   var arts = [].slice.call(document.querySelectorAll("[data-parallax] img")), ticking = false;
   function drift() {
@@ -76,7 +76,7 @@
     drift();
   }
 
-  /* ---------- The full calculator ---------- */
+  /* The full calculator */
 
   var form = document.getElementById("water-form");
   if (!form) return;

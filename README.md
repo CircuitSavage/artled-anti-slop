@@ -2,11 +2,12 @@
 
 <h1 align="center">artled</h1>
 
-<p align="center">A design skill for AI coding agents.<br>It makes the agent build your page around a painting of what the product does, then check its work before you see it.</p>
+<p align="center">Anti-slop rules for AI coding agents, covering design, writing and code.<br>Pages built around a painting instead of a template, text that reads like a person wrote it, and code without the AI tells.</p>
 
 <p align="center">
   <a href="https://circuitsavage.github.io/artled-anti-slop/">Website</a> ·
   <a href="#install">Install</a> ·
+  <a href="#whats-inside">What's inside</a> ·
   <a href="#examples">Examples</a> ·
   <a href="#styles">Styles</a> ·
   <a href="skills/artled/RULES.md">Rules</a>
@@ -22,15 +23,41 @@ npx skills add CircuitSavage/artled-anti-slop
 
 Other agents and the Claude Code plugin are further down, under [More install options](#more-install-options).
 
+## What's inside
+
+| Skill | What it does |
+|---|---|
+| [artled](skills/artled/SKILL.md) | Designs sites, apps and dashboards in one of four art-led styles, then checks contrast, phone layouts and every number before handing over |
+| [artled-copy](skills/artled-copy/SKILL.md) | A humanizer. Rewrites any text so it stops reading as AI-written: page copy, READMEs, emails, docs, posts |
+| [artled-code](skills/artled-code/SKILL.md) | Removes AI tells from code: comments that narrate, swallowed errors, placeholder bodies, one-caller abstractions, emoji logs, tests that test nothing |
+
+Each skill works on its own. Install once and the agent picks the right one for the task.
+
+## Connect Higgsfield
+
+The design styles are built around paintings, so artled works best with an image generator. With the [Higgsfield](https://higgsfield.ai) MCP server connected, the agent writes the image prompts, tells you the credit cost and waits for your OK before generating anything.
+
+Claude Code:
+
+```bash
+claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp
+```
+
+Cursor, Codex and other agents: add `https://mcp.higgsfield.ai/mcp` as a remote (HTTP) MCP server in the agent's MCP settings, then sign in to your Higgsfield account when asked.
+
+Without a generator, the agent uses your own images or leaves a labelled slot for the art. The writing and code rules don't need it.
+
 ## Use it
 
 Ask for a page the way you normally would. Add a style name if you want one.
 
 ```text
 make a landing page for my surf forecast app in the painted style
+humanize this README
+clean up the comments in src/ and check the code for AI tells
 ```
 
-The agent writes a `DESIGN.md`, makes the art (it asks before spending money on an image generator), builds the page, and ends with a short report of what it checked.
+For a page, the agent writes a `DESIGN.md`, makes the art (it asks before spending money on an image generator), builds the page, and ends with a short report of what it checked.
 
 ## Examples
 
@@ -86,7 +113,7 @@ Before it hands over a page, the agent:
 - traces every number to a live source or a visible "sample data" label
 - removes em dashes, buzzwords and made-up reviews from the copy
 
-The full list is in [RULES.md](skills/artled/RULES.md). The writing rules also work alone, for any text, from [skills/artled-copy](skills/artled-copy/SKILL.md).
+The full list is in [RULES.md](skills/artled/RULES.md).
 
 ## Commands
 
@@ -137,7 +164,8 @@ powershell -ExecutionPolicy Bypass -File install-artled.ps1 -Target cursor
 
 ```text
 skills/artled/         the skill, its rules and the four styles
-skills/artled-copy/    the writing rules
+skills/artled-copy/    the writing rules (humanizer)
+skills/artled-code/    the code rules
 examples/              the four example products, before and after
 site/                  the website
 install/               install scripts

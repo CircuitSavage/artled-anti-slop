@@ -20,7 +20,7 @@
   }
   function setUnits(u) {
     units = u;
-    try { localStorage.setItem("tidewell-units", u); } catch (e) {}
+    try { localStorage.setItem("tidewell-units", u); } catch (e) { /* storage blocked: keep the default */ }
     renderAll();
   }
 
@@ -38,7 +38,7 @@
       var label = themeBtn.querySelector("span");
       if (label) label.textContent = t === "light" ? "Dark" : "Light";
     }
-    try { localStorage.setItem("tidewell-theme", t); } catch (e) {}
+    try { localStorage.setItem("tidewell-theme", t); } catch (e) { /* storage blocked: keep the default */ }
   }
   applyTheme(theme);
   if (themeBtn) themeBtn.addEventListener("click", function () { applyTheme(theme === "light" ? "dark" : "light"); });
@@ -96,7 +96,7 @@
     el.appendChild(d); el.appendChild(document.createTextNode(txt));
   }
 
-  /* ---------- Data model ---------- */
+  /* Data model */
   var data = null;   /* { current, hours: [{t, h, p, dir, swell, wind, wdir}] } */
 
   function hourAt(i, arr) { return arr ? arr[i] : null; }
@@ -166,7 +166,7 @@
     }
   }
 
-  /* ---------- Chart: 48h swell height from the live feed ---------- */
+  /* Chart: 48h swell height from the live feed */
   function drawChart(lineId, areaId, hours) {
     var line = $(lineId), area = $(areaId);
     if (!line || !hours.length) return;
@@ -194,8 +194,7 @@
     }
   }
 
-  /* ---------- Best-hours rule (stated in the UI) ----------
-     Score each daylight hour 0 to 100: height near 1.4 to 2.5 m (30), period 10 s or more (25),
+  /* Best-hours rule (stated in the UI)     Score each daylight hour 0 to 100: height near 1.4 to 2.5 m (30), period 10 s or more (25),
      wind under 20 km/h (25), onshore-ness against the bay facing NW (20). Above 75 = best. */
   var BAY_FACE = 315; /* the bay opens to the NW */
   function scoreHour(h) {
@@ -211,7 +210,7 @@
   }
   function daylight(h) { var hr = parseInt(h.t.slice(11, 13), 10); return hr >= 7 && hr <= 18; }
 
-  /* ---------- Rendering ---------- */
+  /* Rendering */
   function currentBits() {
     var c = data && data.current ? data.current : null;
     var w = data && data.windNow ? data.windNow : null;
@@ -368,7 +367,7 @@
     retry3 && retry3.addEventListener("click", appRetry);
   }
 
-  /* ---------- Settings dialog: U12 focus management ---------- */
+  /* Settings dialog: U12 focus management */
   var settingsBtn = $("settings-btn"), dialog = $("settings"), backdrop = $("settings-backdrop");
   if (settingsBtn && dialog) {
     var lastFocus = null, closeBtn = $("settings-close"), doneBtn = $("settings-done");

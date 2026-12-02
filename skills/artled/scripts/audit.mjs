@@ -3,7 +3,7 @@
 
    node scripts/audit.mjs <site-folder> [--json]
 
-   Scans .html, .css, .js and .md files (skipping node_modules, vendor and raw media folders) for rule
+   Scans .html, .css, .md and script files (.js, .mjs, .ts, .tsx, .jsx) (skipping node_modules, vendor and raw media folders) for rule
    violations a script can see. Exit code 1 when any HIGH finding exists. A clean run is necessary, not
    sufficient: the browser click-through still decides the Gate.
    Deliberate examples of slop can be wrapped in artled-audit-ignore-start / artled-audit-ignore-end comments. */
@@ -13,6 +13,7 @@ import { join, relative, extname } from "node:path";
 const root = process.argv[2] || ".";
 const asJson = process.argv.includes("--json");
 const SKIP = new Set(["node_modules", "vendor", "raw", ".git", ".playwright-mcp", "dist-cache"]);
+const CODE = new Set([".js", ".mjs", ".ts", ".tsx", ".jsx", ".css"]);
 const findings = [];
 const add = (rule, level, file, line, msg) => findings.push({ rule, level, file: relative(root, file), line, msg });
 
@@ -22,7 +23,7 @@ function walk(dir, out = []) {
     const p = join(dir, name);
     const st = statSync(p);
     if (st.isDirectory()) walk(p, out);
-    else if ([".html", ".css", ".js", ".md"].includes(extname(name))) out.push(p);
+    else if ([".html", ".css", ".md", ...CODE].includes(extname(name))) out.push(p);
   }
   return out;
 }
@@ -46,7 +47,7 @@ for (const file of walk(root)) {
   const L = lines(src);
 
   // H1: em dashes anywhere in shipped text.
-  L.forEach((l, i) => { if (l.includes("—")) add("H1", "HIGH", file, i + 1, "em dash"); });
+  L.forEach((l, i) => { if (l.includes("\u2014")) add("H1", "HIGH", file, i + 1, "em dash"); });
 
   // artled-copy prose checks for Markdown and visible HTML text. Code fences are skipped.
   if (ext === ".md" || ext === ".html") {
@@ -121,6 +122,18 @@ for (const file of walk(root)) {
 
     // Q14: unversioned local assets.
     for (const m of src.matchAll(/(?:href|src)="((?!https?:)[^"?#]+\.(css|js))"/g)) add("Q14", "LOW", file, src.slice(0, m.index).split("\n").length, `unversioned asset ${m[1]} (add ?v=n)`);
+  }
+
+  // artled-code checks for scripts and styles.
+  if (CODE.has(ext)) {
+    L.forEach((l, i) => {
+      const comment = l.match(/(?:^|\s)(?:\/\/|\/\*|\*|#)\s?(.*)$/);
+      if (/^\s*(\/\/|\/\*|#)\s*[=\-*#~]{8,}/.test(l)) add("K3", "LOW", file, i + 1, "decorative banner comment");
+      else if (comment && /[\u{1F300}-\u{1FAFF}✅❌✨]/u.test(comment[1])) add("K3", "LOW", file, i + 1, "emoji in a comment");
+      if (/^\s*(\/\/|#)\s*step \d+\s*[:.)-]/i.test(l)) add("K2", "LOW", file, i + 1, "step-by-step narration comment");
+      if (/console\.(log|info|warn|error)\([^)]*[\u{1F300}-\u{1FAFF}✅❌✨]/u.test(l)) add("K12", "LOW", file, i + 1, "emoji in a log message");
+    });
+    for (const m of src.matchAll(/catch\s*(\([^)]*\))?\s*\{\s*\}/g)) add("K7", "MEDIUM", file, src.slice(0, m.index).split("\n").length, "empty catch block swallows the error");
   }
 
   if (ext === ".css") {

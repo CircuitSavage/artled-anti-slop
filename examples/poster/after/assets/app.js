@@ -7,7 +7,7 @@
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SVGNS = "http://www.w3.org/2000/svg";
 
-  /* ---------- theme (U9, dark default) ---------- */
+  /* theme (U9, dark default) */
   var tbtn = $("#theme-btn");
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
@@ -22,7 +22,7 @@
     tbtn.addEventListener("click", function () {
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
-      try { localStorage.setItem("amp-theme", next); } catch (e) {}
+      try { localStorage.setItem("amp-theme", next); } catch (e) { /* storage blocked: keep the default */ }
     });
   }
 
@@ -36,7 +36,7 @@
     });
   }
 
-  /* ---------- views (U1) ---------- */
+  /* views (U1) */
   var views = $$(".view");
   var sideLinks = $$("#side-list a");
   function showView(name) {
@@ -53,7 +53,7 @@
     a.addEventListener("click", function (e) { e.preventDefault(); showView(a.getAttribute("data-view")); });
   });
 
-  /* ---------- live data ---------- */
+  /* live data */
   var cache = { periods: null, current: null, gen: null };
   var prevIntensity = null;
 
@@ -95,7 +95,7 @@
   $$("[data-action=retry-gen]").forEach(function (b) { b.addEventListener("click", function () { Amp.generation().then(renderGen).catch(genError); }); });
   $$("[data-action=retry-hours]").forEach(function (b) { b.addEventListener("click", mainLoad); });
 
-  /* ---------- main metric (U11, PO5: the live number is gold) ---------- */
+  /* main metric (U11, PO5: the live number is gold) */
   function renderMetricError() {
     var mr = $("#metric-ready"); if (mr) mr.hidden = true;
     var e = $("#metric-error"); if (e) e.hidden = false;
@@ -133,8 +133,7 @@
     }
   }
 
-  /* ---------- forecast chart (U6) ----------
-     SVG: y axis with clean numbers, gridlines, half-hour points coloured by index band, a "now"
+  /* forecast chart (U6)     SVG: y axis with clean numbers, gridlines, half-hour points coloured by index band, a "now"
      marker, hover and focus tooltips with time and value. The table below is the accessible twin. */
   var CH = { W: 920, H: 300, L: 52, R: 16, T: 18, B: 34 };
 
@@ -360,7 +359,7 @@
     });
   });
 
-  /* ---------- generation mix (ranked bars, no pie) ---------- */
+  /* generation mix (ranked bars, no pie) */
   function genError() {
     var e = $("[data-gen=error]"); if (e) e.hidden = false;
     var l = $("[data-gen=loading]"); if (l) l.hidden = true;
@@ -391,17 +390,16 @@
     cache.gen = g;
   }
 
-  /* ---------- appliances planner (sample data, H23) ----------
-     Sample kWh figures for typical GB household appliances; labelled wherever shown. */
+  /* appliances planner (sample data, H23)     Sample kWh figures for typical GB household appliances; labelled wherever shown. */
   var DEFAULT_APPLIANCES = [
     { name: "Washing machine", kwh: 1.4, icon: "washing-machine" },
     { name: "Dishwasher", kwh: 1.1, icon: "washing-machine" },
     { name: "EV charge", kwh: 7.5, icon: "car-battery" }
   ];
   var appliances;
-  try { appliances = JSON.parse(localStorage.getItem("amp-appliances") || "null"); } catch (e) {}
+  try { appliances = JSON.parse(localStorage.getItem("amp-appliances") || "null"); } catch (e) { /* storage blocked: keep the default */ }
   if (!appliances) appliances = DEFAULT_APPLIANCES.map(function (a, i) { a.id = "s" + i; return a; });
-  function saveAppliances() { try { localStorage.setItem("amp-appliances", JSON.stringify(appliances)); } catch (e) {} }
+  function saveAppliances() { try { localStorage.setItem("amp-appliances", JSON.stringify(appliances)); } catch (e) { /* storage blocked: keep the default */ } }
 
   var lastDeleted = null, toastTimer = null;
   var toast = $("#toast");
@@ -549,7 +547,7 @@
     if (!(v >= 0.1 && v <= 30)) $("#f-kwh").classList.add("invalid"); else $("#f-kwh").classList.remove("invalid");
   });
 
-  /* ---------- next-hours table (U3) ---------- */
+  /* next-hours table (U3) */
   var sortKey = "time", sortDir = 1;
   function paintSortHeaders() {
     $$("th[aria-sort]").forEach(function (th) {
@@ -610,8 +608,7 @@
     });
   });
 
-  /* ---------- settings (local only) ----------
-     The 24-hour clock switch is real: it reformats every time on the screen. */
+  /* settings (local only)     The 24-hour clock switch is real: it reformats every time on the screen. */
   var use24 = true;
   function fmtT(d) { return use24 ? Amp.fmtHM(d) : Amp.fmtClock12(d); }
   function repaintTimes() {
@@ -620,20 +617,20 @@
   }
   var s24 = $("#set-24h");
   if (s24) {
-    try { s24.checked = localStorage.getItem("amp-24h") !== "0"; use24 = s24.checked; } catch (e) {}
+    try { s24.checked = localStorage.getItem("amp-24h") !== "0"; use24 = s24.checked; } catch (e) { /* storage blocked: keep the default */ }
     s24.addEventListener("change", function () {
       use24 = s24.checked;
-      try { localStorage.setItem("amp-24h", use24 ? "1" : "0"); } catch (e) {}
+      try { localStorage.setItem("amp-24h", use24 ? "1" : "0"); } catch (e) { /* storage blocked: keep the default */ }
       repaintTimes();
     });
   }
   var sN = $("#set-notify");
   if (sN) {
-    try { sN.checked = localStorage.getItem("amp-notify") === "1"; } catch (e) {}
-    sN.addEventListener("change", function () { try { localStorage.setItem("amp-notify", sN.checked ? "1" : "0"); } catch (e) {} });
+    try { sN.checked = localStorage.getItem("amp-notify") === "1"; } catch (e) { /* storage blocked: keep the default */ }
+    sN.addEventListener("change", function () { try { localStorage.setItem("amp-notify", sN.checked ? "1" : "0"); } catch (e) { /* storage blocked: keep the default */ } });
   }
 
-  /* ---------- boot ---------- */
+  /* boot */
   mainLoad();
   var visible = true;
   document.addEventListener("visibilitychange", function () { visible = !document.hidden; });

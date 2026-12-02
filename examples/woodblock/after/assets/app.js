@@ -55,7 +55,7 @@
     storageWorks: true
   };
 
-  /* ---------- storage, always guarded ---------- */
+  /* storage, always guarded */
 
   function loadDocs() {
     try {
@@ -84,7 +84,7 @@
     } catch (e) { state.storageWorks = false; }
   }
 
-  /* ---------- panels (U1): the rail marks the current section ---------- */
+  /* panels (U1): the rail marks the current section */
 
   function initPanels() {
     var links = [].slice.call(document.querySelectorAll(".rail a[data-panel]"));
@@ -115,7 +115,7 @@
     else show("drafts");
   }
 
-  /* ---------- document table (U3) ---------- */
+  /* document table (U3) */
 
   function renderDocs() {
     var list = document.getElementById("doc-list");
@@ -156,7 +156,7 @@
     });
   }
 
-  /* ---------- editor ---------- */
+  /* editor */
 
   var titleEl, bodyEl, metaEl, statsEl;
 
@@ -277,7 +277,7 @@
     return s.length > n ? s.slice(0, n - 1) + String.fromCharCode(0x2026) : s;
   }
 
-  /* ---------- delete: name confirmation plus undo (U5) ---------- */
+  /* delete: name confirmation plus undo (U5) */
 
   function askDelete(id, opener) {
     var d = state.docs.filter(function (x) { return x.id === id; })[0];
@@ -342,7 +342,7 @@
     btn.focus();
   }
 
-  /* ---------- toast ---------- */
+  /* toast */
 
   var toastEl, toastTimer;
   function toast(msg) {
