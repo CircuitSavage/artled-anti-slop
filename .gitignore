@@ -6,3 +6,4 @@ node_modules/
 Thumbs.db
 .playwright-mcp/
 _site/
+readme-preview.html

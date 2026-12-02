@@ -1,71 +1,104 @@
-<img src="assets/readme/banner.jpg" width="100%" alt="A painter's easel on a cliff at dusk. The river painted on the canvas runs on into the real river below.">
+<img src="assets/readme/banner.jpg?v=2" width="100%" alt="A painter's easel on a cliff at dusk. The river painted on the canvas runs on into the real river below.">
 
-# artled
+<h1 align="center">artled</h1>
 
-Ask a coding agent for a landing page and you usually get the same one: a purple gradient, three
-feature cards and a quote from someone who does not exist. artled is a skill that makes the agent
-paint what your product means first, build the page around that painting, and check its own work
-before you see it.
+<p align="center">A design skill for AI coding agents.<br>It makes the agent build your page around a painting of what the product does, then check its work before you see it.</p>
+
+<p align="center">
+  <a href="https://circuitsavage.github.io/artled-anti-slop/">Website</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="#styles">Styles</a> ·
+  <a href="skills/artled/RULES.md">Rules</a>
+</p>
 
 <img src="assets/readme/styles.jpg" width="100%" alt="The four styles: Painted, Woodblock, Gouache and Poster">
+
+## Install
 
 ```bash
 npx skills add CircuitSavage/artled-anti-slop
 ```
 
-Then ask for a page, and name a style if you have one in mind:
+Other agents and the Claude Code plugin are further down, under [More install options](#more-install-options).
+
+## Use it
+
+Ask for a page the way you normally would. Add a style name if you want one.
 
 ```text
 make a landing page for my surf forecast app in the painted style
 ```
 
-## Before and after
+The agent writes a `DESIGN.md`, makes the art (it asks before spending money on an image generator), builds the page, and ends with a short report of what it checked.
 
-Each pair is the same product from the same prompt. The left side recreates the usual agent output;
-the right side was built with artled. The products are made up, but their live data is real.
+## Examples
 
-| | |
+The left column shows what agents tend to build from a one-line prompt. The right column is the same product built with artled. The four products are made up for this repo; their live data is real.
+
+| Before | After |
 |:---:|:---:|
-| <img src="assets/readme/painted-site-before.jpg" width="400" alt="Tidewell as a generic AI template"> | <img src="assets/readme/painted-site.jpg" width="400" alt="Tidewell built with artled in the Painted style"> |
-| <img src="assets/readme/woodblock-site-before.jpg" width="400" alt="Quire as a generic AI template"> | <img src="assets/readme/woodblock-site.jpg" width="400" alt="Quire built with artled in the Woodblock style"> |
-| <img src="assets/readme/gouache-site-before.jpg" width="400" alt="Pip and Pot as a generic AI template"> | <img src="assets/readme/gouache-site.jpg" width="400" alt="Pip and Pot built with artled in the Gouache style"> |
-| <img src="assets/readme/poster-site-before.jpg" width="400" alt="Ampline as a generic AI template"> | <img src="assets/readme/poster-site.jpg" width="400" alt="Ampline built with artled in the Poster style"> |
+| <img src="assets/readme/painted-site-before.jpg" width="400" alt="Tidewell as a generic AI template"> | <img src="assets/readme/painted-site.jpg" width="400" alt="Tidewell in the Painted style"> |
+| <img src="assets/readme/woodblock-site-before.jpg" width="400" alt="Quire as a generic AI template"> | <img src="assets/readme/woodblock-site.jpg" width="400" alt="Quire in the Woodblock style"> |
+| <img src="assets/readme/gouache-site-before.jpg" width="400" alt="Pip and Pot as a generic AI template"> | <img src="assets/readme/gouache-site.jpg" width="400" alt="Pip and Pot in the Gouache style"> |
+| <img src="assets/readme/poster-site-before.jpg" width="400" alt="Ampline as a generic AI template"> | <img src="assets/readme/poster-site.jpg" width="400" alt="Ampline in the Poster style"> |
 
 <details>
-<summary>The apps and dashboards</summary>
+<summary>Apps and dashboards</summary>
 
-| | |
+| Before | After |
 |:---:|:---:|
-| <img src="assets/readme/poster-app-before.jpg" width="400" alt="Ampline dashboard as a generic AI template"> | <img src="assets/readme/poster-app.jpg" width="400" alt="Ampline dashboard built with artled"> |
-| <img src="assets/readme/painted-app-before.jpg" width="400" alt="Tidewell app as a generic AI template"> | <img src="assets/readme/painted-app.jpg" width="400" alt="Tidewell app built with artled"> |
-| <img src="assets/readme/woodblock-app-before.jpg" width="400" alt="Quire app as a generic AI template"> | <img src="assets/readme/woodblock-app.jpg" width="400" alt="Quire app built with artled"> |
-| <img src="assets/readme/gouache-app-before.jpg" width="400" alt="Pip and Pot app as a generic AI template"> | <img src="assets/readme/gouache-app.jpg" width="400" alt="Pip and Pot app built with artled"> |
+| <img src="assets/readme/poster-app-before.jpg" width="400" alt="Ampline dashboard as a generic AI template"> | <img src="assets/readme/poster-app.jpg" width="400" alt="Ampline dashboard with artled"> |
+| <img src="assets/readme/painted-app-before.jpg" width="400" alt="Tidewell app as a generic AI template"> | <img src="assets/readme/painted-app.jpg" width="400" alt="Tidewell app with artled"> |
+| <img src="assets/readme/woodblock-app-before.jpg" width="400" alt="Quire app as a generic AI template"> | <img src="assets/readme/woodblock-app.jpg" width="400" alt="Quire app with artled"> |
+| <img src="assets/readme/gouache-app-before.jpg" width="400" alt="Pip and Pot app as a generic AI template"> | <img src="assets/readme/gouache-app.jpg" width="400" alt="Pip and Pot app with artled"> |
 
 </details>
 
-You can drag between them on the [showcase site](https://circuitsavage.github.io/artled-anti-slop/#compare).
+Try them live on the [website](https://circuitsavage.github.io/artled-anti-slop/#compare), where you can drag between the two versions.
 
 ## Styles
 
-**Painted** is an anime matte painting behind dark glass, for launches and consumer products.
-**Woodblock** is an Edo print on warm paper, for writing tools and anything calm.
-**Gouache** is a sunlit storybook page, for family, home and food.
-**Poster** is a 1930s travel poster in gold and midnight, for energy, travel and hardware.
+| Style | What it looks like | Good for |
+|---|---|---|
+| Painted | Anime matte painting behind dark glass | Launches and consumer apps |
+| Woodblock | Edo-period print on warm paper | Writing tools and calm products |
+| Gouache | Sunlit storybook painting, light theme | Family, home and food |
+| Poster | 1930s travel poster in gold and midnight | Energy, travel and hardware |
 
-Name one in your prompt, put `style: woodblock` at the top of a project's `DESIGN.md`, or add
-`artled style: painted` to `CLAUDE.md` or `AGENTS.md` to use it every time. With nothing set,
-artled picks one and says why.
+### Choosing a style
+
+| To set it for | Write |
+|---|---|
+| One request | `in the gouache style`, or `/artled:gouache` |
+| One project | `style: woodblock` at the top of `DESIGN.md` |
+| Every request | `artled style: painted` in `CLAUDE.md` or `AGENTS.md` |
+
+With no style set, the agent picks one and tells you why.
 
 ## What the agent checks
 
-Before it hands anything over, the agent measures contrast on the pixels under every line of text,
-looks at each page at phone, tablet and desktop width, clicks every control, and traces every number
-back to a source. Anything that fails gets fixed first, and you get a short report of what passed.
+Before it hands over a page, the agent:
 
-The same rules cover the words: no em dashes, no "unlock" or "seamless", no invented users or
-reviews. That part also works on its own, for any text, from `skills/artled-copy`.
+- measures text contrast on the pixels under the words, including text on top of the painting
+- looks at the page at 390, 820 and 1440 pixels wide
+- clicks every button and link
+- traces every number to a live source or a visible "sample data" label
+- removes em dashes, buzzwords and made-up reviews from the copy
 
-## Other agents
+The full list is in [RULES.md](skills/artled/RULES.md). The writing rules also work alone, for any text, from [skills/artled-copy](skills/artled-copy/SKILL.md).
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `/artled:painted` | Builds in the Painted style |
+| `/artled:woodblock` | Builds in the Woodblock style |
+| `/artled:gouache` | Builds in the Gouache style |
+| `/artled:poster` | Builds in the Poster style |
+| `/artled:audit` | Reviews an existing site and lists problems without changing anything |
+
+## More install options
 
 <details>
 <summary>Claude Code plugin</summary>
@@ -75,21 +108,41 @@ reviews. That part also works on its own, for any text, from `skills/artled-copy
 /plugin install artled@artled-anti-slop
 ```
 
-This adds `/artled:painted`, `/artled:woodblock`, `/artled:gouache`, `/artled:poster` and `/artled:audit`.
 </details>
 
 <details>
-<summary>Cursor, Codex, Gemini CLI, Windsurf, Cline and Copilot</summary>
+<summary>Cursor, Codex, Gemini CLI, Windsurf, Cline, Copilot</summary>
+
+Run this in your project folder and change `cursor` to your agent:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- cursor
 ```
 
-Swap `cursor` for `codex`, `gemini`, `windsurf`, `cline` or `copilot`. On Windows, use
-`install/install.ps1 -Target cursor`.
+Add `--style poster` to lock a style for every request.
+
 </details>
 
----
+<details>
+<summary>Windows</summary>
 
-MIT licence. artled grew out of [antislop](https://github.com/miqdadbadjuber/anti-slop) by Miqdad
-Badjuber; see [CREDITS.md](CREDITS.md). Ideas and new styles are welcome in [CONTRIBUTING.md](CONTRIBUTING.md).
+```powershell
+irm https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.ps1 -OutFile install-artled.ps1
+powershell -ExecutionPolicy Bypass -File install-artled.ps1 -Target cursor
+```
+
+</details>
+
+## Files
+
+```text
+skills/artled/         the skill, its rules and the four styles
+skills/artled-copy/    the writing rules
+examples/              the four example products, before and after
+site/                  the website
+install/               install scripts
+```
+
+## License
+
+MIT. artled started from [antislop](https://github.com/miqdadbadjuber/anti-slop) by Miqdad Badjuber. See [CREDITS.md](CREDITS.md) for sources and [CONTRIBUTING.md](CONTRIBUTING.md) to add a style.
