@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /examples/*/before/
+
+Sitemap: https://circuitsavage.github.io/artled-anti-slop/sitemap.xml

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>artled: anti-slop design skill for Claude Code, Cursor and Codex</title>
+<meta name="description" content="Stop shipping AI slop. artled gives your coding agent four art-led design styles (Painted, Woodblock, Gouache, Poster), a rulebook with a delivery gate, and anti-AI-writing copy rules. Free and open source.">
+<meta name="keywords" content="anti slop, ai slop, claude code skill, frontend design skill, cursor rules, AGENTS.md, DESIGN.md, ui design, landing page design, dashboard design, wcag contrast">
+<link rel="canonical" href="https://circuitsavage.github.io/artled-anti-slop/">
+<meta name="theme-color" content="#101418">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="artled">
+<meta property="og:url" content="https://circuitsavage.github.io/artled-anti-slop/">
+<meta property="og:title" content="artled: stop shipping AI slop">
+<meta property="og:description" content="Four design styles, one rulebook, honest copy. An open-source design skill for Claude Code, Cursor, Codex and any AGENTS.md agent.">
+<meta property="og:image" content="https://circuitsavage.github.io/artled-anti-slop/media/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="artled: a painter's easel on a cliff at dusk; the painted river runs into the real one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="artled: stop shipping AI slop">
+<meta name="twitter:description" content="Four design styles, one rulebook, honest copy, for Claude Code, Cursor, Codex and any AGENTS.md agent.">
+<meta name="twitter:image" content="https://circuitsavage.github.io/artled-anti-slop/media/og-1200x630.jpg">
+<link rel="preload" href="examples/_shared/fonts/plus-jakarta-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/hero-1600.webp?v=1" imagesrcset="media/hero-960.webp?v=1 960w, media/hero-1600.webp?v=1 1600w, media/hero-2560.webp?v=1 2560w" imagesizes="100vw" media="(min-width: 701px) and (orientation: landscape), (min-width: 1101px)">
+<link rel="stylesheet" href="examples/_shared/vendor/phosphor.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareSourceCode","@id":"https://circuitsavage.github.io/artled-anti-slop/#code","name":"artled","alternateName":"artled-anti-slop","description":"An anti-slop design skill for AI coding agents: four design styles, a rulebook with a delivery gate, and anti-AI-writing copy rules.","codeRepository":"https://github.com/CircuitSavage/artled-anti-slop","programmingLanguage":["Markdown","JavaScript","CSS"],"license":"https://opensource.org/licenses/MIT","keywords":"anti-slop, ai slop, claude code skills, frontend design skill, cursor rules, AGENTS.md, DESIGN.md","url":"https://circuitsavage.github.io/artled-anti-slop/"},
+ {"@type":"WebSite","@id":"https://circuitsavage.github.io/artled-anti-slop/#site","name":"artled","url":"https://circuitsavage.github.io/artled-anti-slop/"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Does artled need an image generator?","acceptedAnswer":{"@type":"Answer","text":"No. All four styles are art-led. With a generator such as Higgsfield, the agent writes the prompts and asks before spending credits. Without one it uses your own images or a clearly labelled slot, and the rest of the rules still apply."}},
+ {"@type":"Question","name":"Which agents does it work with?","acceptedAnswer":{"@type":"Answer","text":"Claude Code as a skill or plugin, Cursor as a rule, Codex and any agent that reads AGENTS.md, Gemini CLI, Windsurf, Cline and GitHub Copilot."}},
+ {"@type":"Question","name":"Does it work with React, Tailwind or Next.js?","acceptedAnswer":{"@type":"Answer","text":"Yes. The rules are about decisions, not a framework. The starter is plain HTML and CSS, and the tokens files translate directly to Tailwind theme values or CSS variables."}},
+ {"@type":"Question","name":"How do I force one style on every prompt?","acceptedAnswer":{"@type":"Answer","text":"Add the line 'artled style: woodblock' (or another style) to CLAUDE.md, AGENTS.md or your Cursor rule, or set ARTLED_STYLE and add the included hook in Claude Code. A style named in a prompt still wins for that prompt."}},
+ {"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, MIT licensed. Paid image generation is optional and always needs your approval first."}}
+]}
+</script>
+<script src="assets/audit.js?v=2" defer></script>
+<script src="assets/site.js?v=3" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="artled, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27 L14 6 L16 6 L25 27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 19.5 C 13 16.5, 19 22.5, 23.5 19.5" fill="none" stroke="var(--amber)" stroke-width="2.6" stroke-linecap="round"/></svg>artled</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#compare">Before and after</a></li>
+      <li><a href="#rules">Rules</a></li>
+      <li><a href="#install">Install</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/CircuitSavage/artled-anti-slop"><i class="ph ph-github-logo" aria-hidden="true"></i>GitHub</a>
+      <button class="btn btn-ghost btn-sm menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links"><i class="ph ph-list" aria-hidden="true"></i><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="art" data-parallax>
+      <picture>
+        <source media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="media/hero-mobile-720.webp?v=1" width="720" height="1280">
+        <img src="media/hero-1600.webp?v=1" srcset="media/hero-960.webp?v=1 960w, media/hero-1600.webp?v=1 1600w, media/hero-2560.webp?v=1 2560w" sizes="100vw" width="2560" height="1097" fetchpriority="high" alt="A painter's easel on a cliff at dusk. The river painted on the canvas runs on into the real river in the valley below.">
+      </picture>
+    </div>
+    <div class="hero-inner">
+      <h1 id="hero-h">Stop shipping AI slop.</h1>
+      <p class="sub">artled gives your coding agent four real design styles, a rulebook it has to pass, and honest copy.</p>
+      <div class="livebar">
+        <div class="seg cmd"><span class="k">Install</span><code class="v" id="hero-cmd">npx skills add CircuitSavage/artled-anti-slop</code></div>
+        <button class="btn btn-amber btn-sm copy" type="button" data-copy="#hero-cmd"><i class="ph ph-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <a class="btn btn-ghost btn-sm hide-sm" href="#styles">See the styles <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+      </div>
+      <p class="hero-note">Free and open source (MIT). Works with Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Cline and Copilot.</p>
+    </div>
+  </section>
+
+  <section id="styles" aria-labelledby="styles-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-palette" aria-hidden="true"></i> Four styles, one rulebook</span>
+        <h2 id="styles-h">Pick a look, keep the rules.</h2>
+        <p>Every style passes the same Gate: real data, AA contrast, every state, honest words. Each one adds rules of its own.</p>
+      </div>
+
+      <div class="style-tabs" role="tablist" aria-label="Design styles">
+        <button role="tab" type="button" id="t-painted" aria-selected="true" aria-controls="p-painted" data-style="painted"><span class="sw sw-painted" aria-hidden="true"></span>Painted</button>
+        <button role="tab" type="button" id="t-woodblock" aria-selected="false" aria-controls="p-woodblock" tabindex="-1" data-style="woodblock"><span class="sw sw-woodblock" aria-hidden="true"></span>Woodblock</button>
+        <button role="tab" type="button" id="t-gouache" aria-selected="false" aria-controls="p-gouache" tabindex="-1" data-style="gouache"><span class="sw sw-gouache" aria-hidden="true"></span>Gouache</button>
+        <button role="tab" type="button" id="t-poster" aria-selected="false" aria-controls="p-poster" tabindex="-1" data-style="poster"><span class="sw sw-poster" aria-hidden="true"></span>Poster</button>
+      </div>
+
+      <div class="style-panel card" role="tabpanel" id="p-painted" aria-labelledby="t-painted">
+        <a class="shot" href="examples/painted/after/"><img src="media/shots/painted-site.webp?v=2" width="1440" height="900" loading="lazy" alt="Tidewell, a fictional surf forecast built in the Painted style: a surfer seen from behind watches swell lines roll into a bay at dawn."></a>
+        <div class="style-info">
+          <h3>Painted</h3>
+          <p class="lead">A painted film poster. A full-bleed painting of what the product means, one huge headline, dark glass.</p>
+          <dl class="facts"><dt>Best for</dt><dd>Consumer products, launches, premium tools, anything with a story</dd><dt>Dials</dt><dd class="mono">Energy 3 · Rhythm 3 · Motion 2</dd><dt>Own rules</dt><dd>PA1 to PA6: text over art measured on the glyphs, portrait art for phones</dd></dl>
+          <div class="prompt"><span class="k">Prompt</span><code id="pr-painted">make a landing page for my surf forecast app in the painted style</code><button class="icon-btn copy" type="button" data-copy="#pr-painted" aria-label="Copy the Painted prompt"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+          <div class="actions-left"><a class="btn btn-amber btn-sm" href="examples/painted/after/">Open the live site</a><a class="btn btn-ghost btn-sm" href="examples/painted/after/app.html">Open the app</a></div>
+          <p class="fine">Tidewell is a fictional product. Its forecast is real, from Open-Meteo.</p>
+        </div>
+      </div>
+
+      <div class="style-panel card" role="tabpanel" id="p-woodblock" aria-labelledby="t-woodblock" hidden>
+        <a class="shot" href="examples/woodblock/after/"><img src="media/shots/woodblock-site.webp?v=2" width="1440" height="900" loading="lazy" alt="Quire, a fictional writing app in the Woodblock style: a woodblock print of rain over a river, with pages turning into cranes."></a>
+        <div class="style-info">
+          <h3>Woodblock</h3>
+          <p class="lead">An Edo-period print. Indigo fields, ink keylines, slanted rain, and the page below as the paper it was printed on.</p>
+          <dl class="facts"><dt>Best for</dt><dd>Writing and reading tools, calm productivity, culture, studios</dd><dt>Dials</dt><dd class="mono">Energy 2 · Rhythm 3 · Motion 1</dd><dt>Own rules</dt><dd>WB1 to WB6: no fake script, one vermilion, keylines not shadows</dd></dl>
+          <div class="prompt"><span class="k">Prompt</span><code id="pr-woodblock">build a homepage for my writing app, woodblock style</code><button class="icon-btn copy" type="button" data-copy="#pr-woodblock" aria-label="Copy the Woodblock prompt"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+          <div class="actions-left"><a class="btn btn-amber btn-sm" href="examples/woodblock/after/">Open the live site</a><a class="btn btn-ghost btn-sm" href="examples/woodblock/after/app.html">Open the app</a></div>
+          <p class="fine">Quire is a fictional product. Its draft checker runs for real in your browser.</p>
+        </div>
+      </div>
+
+      <div class="style-panel card" role="tabpanel" id="p-gouache" aria-labelledby="t-gouache" hidden>
+        <a class="shot" href="examples/gouache/after/"><img src="media/shots/gouache-site.webp?v=2" width="1440" height="900" loading="lazy" alt="Pip &amp; Pot, a fictional plant-care app in the Gouache style: a sunlit glasshouse where a child in a yellow raincoat waters pots."></a>
+        <div class="style-info">
+          <h3>Gouache</h3>
+          <p class="lead">A sunlit storybook spread. Opaque matte paint, soft light through glass, and the only light theme of the four.</p>
+          <dl class="facts"><dt>Best for</dt><dd>Family and home apps, food, gardening, education, wellbeing</dd><dt>Dials</dt><dd class="mono">Energy 2 · Rhythm 3 · Motion 2</dd><dt>Own rules</dt><dd>GO1 to GO6: light scrims measured, dark text on bright fills</dd></dl>
+          <div class="prompt"><span class="k">Prompt</span><code id="pr-gouache">design my plant care app in the gouache style</code><button class="icon-btn copy" type="button" data-copy="#pr-gouache" aria-label="Copy the Gouache prompt"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+          <div class="actions-left"><a class="btn btn-amber btn-sm" href="examples/gouache/after/">Open the live site</a><a class="btn btn-ghost btn-sm" href="examples/gouache/after/app.html">Open the app</a></div>
+          <p class="fine">Pip &amp; Pot is a fictional product. Its watering tool works for real.</p>
+        </div>
+      </div>
+
+      <div class="style-panel card" role="tabpanel" id="p-poster" aria-labelledby="t-poster" hidden>
+        <a class="shot" href="examples/poster/after/"><img src="media/shots/poster-site.webp?v=2" width="1440" height="900" loading="lazy" alt="Ampline, a fictional home-energy app in the Poster style: an Art Deco poster of wind turbines and pylons under gold sunrise rays."></a>
+        <div class="style-info">
+          <h3>Poster</h3>
+          <p class="lead">A 1930s Art Deco travel poster. Flat bold shapes, gold rays on midnight, the product's world as a destination.</p>
+          <dl class="facts"><dt>Best for</dt><dd>Energy, travel, mobility, hardware, events, dashboards with a live number</dd><dt>Dials</dt><dd class="mono">Energy 3 · Rhythm 3 · Motion 1</dd><dt>Own rules</dt><dd>PO1 to PO6: headlines avoid the rays, gold only for what matters</dd></dl>
+          <div class="prompt"><span class="k">Prompt</span><code id="pr-poster">/artled:poster a site and dashboard for my home energy app</code><button class="icon-btn copy" type="button" data-copy="#pr-poster" aria-label="Copy the Poster prompt"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+          <div class="actions-left"><a class="btn btn-amber btn-sm" href="examples/poster/after/">Open the live site</a><a class="btn btn-ghost btn-sm" href="examples/poster/after/app.html">Open the dashboard</a></div>
+          <p class="fine">Ampline is a fictional product. Grid data is real, from the Carbon Intensity API.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="artband" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <div class="head center rise">
+        <span class="kicker"><i class="ph ph-arrows-left-right" aria-hidden="true"></i> Same prompt, two results</span>
+        <h2 id="compare-h">Drag to see the difference.</h2>
+        <p>Left: the generic template agents tend to produce. Right: the same product built with artled.</p>
+      </div>
+      <div class="compare-controls rise">
+        <div class="seg-toggle" role="radiogroup" aria-label="Example">
+          <button type="button" role="radio" aria-checked="true" data-cmp-style="painted">Painted</button>
+          <button type="button" role="radio" aria-checked="false" data-cmp-style="woodblock" tabindex="-1">Woodblock</button>
+          <button type="button" role="radio" aria-checked="false" data-cmp-style="gouache" tabindex="-1">Gouache</button>
+          <button type="button" role="radio" aria-checked="false" data-cmp-style="poster" tabindex="-1">Poster</button>
+        </div>
+        <div class="seg-toggle" role="radiogroup" aria-label="Surface">
+          <button type="button" role="radio" aria-checked="true" data-cmp-surface="site">Website</button>
+          <button type="button" role="radio" aria-checked="false" data-cmp-surface="app" tabindex="-1">App</button>
+        </div>
+      </div>
+      <figure class="compare glass rise" id="compare-fig">
+        <div class="cmp-stage" id="cmp-stage" style="--pos: 50%">
+          <img class="cmp-after" id="cmp-after" src="media/shots/painted-site.webp?v=2" width="1440" height="900" alt="After: Tidewell built with artled.">
+          <div class="cmp-before-wrap"><img class="cmp-before" id="cmp-before" src="media/shots/painted-site-before.webp?v=2" width="1440" height="900" alt="Before: the same product as a generic AI template."></div>
+          <span class="cmp-label l" aria-hidden="true">Before</span><span class="cmp-label r" aria-hidden="true">After</span>
+          <span class="cmp-handle" aria-hidden="true"><i class="ph ph-arrows-left-right"></i></span>
+          <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="Reveal before and after">
+        </div>
+        <figcaption>
+          <span id="cmp-caption">Tidewell website.</span>
+          <span class="audit" id="cmp-audit"></span>
+          <span class="links"><a id="cmp-open-before" href="examples/painted/before/">Open before</a> · <a id="cmp-open-after" href="examples/painted/after/">Open after</a></span>
+        </figcaption>
+      </figure>
+      <p class="fine center">The "before" pages are recreations of the common pattern, made for this comparison. Their numbers and quotes are invented on purpose and labelled on each page.</p>
+    </div>
+  </section>
+
+  <section id="choose" aria-labelledby="choose-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i> Choosing a style</span>
+        <h2 id="choose-h">Say it once, or lock it in.</h2>
+      </div>
+      <ol class="levels">
+        <li class="card rise"><span class="lv">1</span><div><h3>In the prompt</h3><p>Name the style anywhere in your request. It wins for that request.</p><pre><code>make my bakery site in the gouache style
+/artled:woodblock onboarding screens for my journal app</code></pre></div></li>
+        <li class="card rise"><span class="lv">2</span><div><h3>For this project</h3><p>Put one line at the top of the project's DESIGN.md.</p><pre><code>style: poster</code></pre></div></li>
+        <li class="card rise"><span class="lv">3</span><div><h3>On every prompt</h3><p>Add the lock to CLAUDE.md, AGENTS.md, GEMINI.md or your Cursor rule. The installer can write it for you.</p><pre><code>artled style: painted</code></pre></div></li>
+        <li class="card rise"><span class="lv">4</span><div><h3>Forced by a hook</h3><p>In Claude Code, a prompt hook adds the style to every message, even in sessions that forget.</p><pre><code>ARTLED_STYLE=woodblock   # then add skills/artled/hooks/force-style.sh
+                       # as a UserPromptSubmit hook</code></pre></div></li>
+      </ol>
+      <p class="rise muted">No style set? artled reads the brief and picks one, says why, and switches with one word.</p>
+    </div>
+  </section>
+
+  <section id="rules" aria-labelledby="rules-h">
+    <div class="wrap rules-grid">
+      <div class="rise">
+        <div class="head">
+          <span class="kicker"><i class="ph ph-seal-check" aria-hidden="true"></i> The rulebook</span>
+          <h2 id="rules-h">Nothing ships until it passes.</h2>
+          <p>The agent applies the rules while it works, then reports a Gate with evidence on every line.</p>
+        </div>
+        <ul class="tiers">
+          <li><b class="mono">H1 to H25</b><span>Hard rules. No fake stats or testimonials, AA contrast, real mobile layouts, every state, keyboard access, no dead buttons.</span></li>
+          <li><b class="mono">P1 to P12</b><span>Purpose rules. Gradients, glass, glow, icons and motion only with a written reason.</span></li>
+          <li><b class="mono">U1 to U12</b><span>Product UI. Tables, forms, charts, undo, focus and both themes for apps.</span></li>
+          <li><b class="mono">Q1 to Q14</b><span>Quality locks. No template layouts, specific calls to action, copy lengths.</span></li>
+          <li><b class="mono">PA · ED · IN · TA</b><span>Each style's own rules on top.</span></li>
+        </ul>
+      </div>
+      <div class="card gate rise" aria-label="Example Gate report">
+        <div class="chrome mono">Gate report, Tidewell</div>
+<pre><code><span class="ok">H1  PASS</span>  no em dashes in 2 pages
+<span class="ok">H3  PASS</span>  swell from Open-Meteo, live
+<span class="ok">H7  PASS</span>  lowest text over art 6.1:1
+<span class="ok">H9  PASS</span>  loading, empty, error, retry
+<span class="ok">H23 PASS</span>  "Sample data" on session log
+<span class="ok">U9  PASS</span>  light and dark both measured
+<span class="ok">PA2 PASS</span>  portrait art below the text</code></pre>
+        <p class="fine">Illustrative format. The agent writes the real report with its own measurements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="copy" aria-labelledby="copy-h">
+    <div class="wrap copy-grid">
+      <div class="rise">
+        <div class="head">
+          <span class="kicker"><i class="ph ph-pen-nib" aria-hidden="true"></i> artled-copy</span>
+          <h2 id="copy-h">Words that sound written.</h2>
+          <p>Twenty text rules for every page, README and email: no em dashes, no buzzwords, no invented proof.</p>
+        </div>
+        <!-- artled-audit-ignore-start: struck-through examples of slop, on purpose -->
+        <ul class="pairs">
+          <li><s>Unlock seamless collaboration.</s><span>Edit the same draft with your team.</span></li>
+          <li><s>It's not just a forecast, it's peace of mind.</s><span>The forecast picks your best two hours.</span></li>
+          <li><s>Trusted by thousands of teams.</s><span>(Cut it, unless you can name them.)</span></li>
+        </ul>
+        <!-- artled-audit-ignore-end -->
+      </div>
+      <div class="card checker rise">
+        <label for="chk-in" class="chk-label">Paste any text</label>
+        <!-- artled-audit-ignore-start: sample slop for the checker -->
+        <textarea id="chk-in" rows="7" placeholder="In today's fast-paced world, our AI-powered platform lets you unlock seamless workflows."></textarea>
+        <!-- artled-audit-ignore-end -->
+        <div class="chk-out" id="chk-out" aria-live="polite"><p class="muted">Tells found here appear as you type. Nothing leaves your browser.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="artband" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="head center rise">
+        <span class="kicker"><i class="ph ph-download-simple" aria-hidden="true"></i> Install</span>
+        <h2 id="install-h">One line for your agent.</h2>
+      </div>
+      <div class="install glass rise">
+        <div class="code-tabs" role="tablist" aria-label="Agent">
+          <button role="tab" type="button" id="i-claude" aria-selected="true" aria-controls="ip-claude">Claude Code</button>
+          <button role="tab" type="button" id="i-cursor" aria-selected="false" aria-controls="ip-cursor" tabindex="-1">Cursor</button>
+          <button role="tab" type="button" id="i-codex" aria-selected="false" aria-controls="ip-codex" tabindex="-1">Codex</button>
+          <button role="tab" type="button" id="i-gemini" aria-selected="false" aria-controls="ip-gemini" tabindex="-1">Gemini CLI</button>
+          <button role="tab" type="button" id="i-more" aria-selected="false" aria-controls="ip-more" tabindex="-1">Windsurf, Cline, Copilot</button>
+        </div>
+        <div class="ip" role="tabpanel" id="ip-claude" aria-labelledby="i-claude">
+          <p>As a plugin, with the style commands:</p>
+          <div class="cmdline"><code id="c1">/plugin marketplace add CircuitSavage/artled-anti-slop
+/plugin install artled@artled-anti-slop</code><button class="icon-btn copy" type="button" data-copy="#c1" aria-label="Copy the plugin commands"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+          <p>Or as skills, for every project:</p>
+          <div class="cmdline"><code id="c2">npx skills add CircuitSavage/artled-anti-slop</code><button class="icon-btn copy" type="button" data-copy="#c2" aria-label="Copy the skills command"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="ip" role="tabpanel" id="ip-cursor" aria-labelledby="i-cursor" hidden>
+          <p>From your project folder. Change the style or leave it out for auto.</p>
+          <div class="cmdline"><code id="c3">curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- cursor --style woodblock</code><button class="icon-btn copy" type="button" data-copy="#c3" aria-label="Copy the Cursor install command"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="ip" role="tabpanel" id="ip-codex" aria-labelledby="i-codex" hidden>
+          <p>Copies the skills to <code>.artled/</code> and adds the block to <code>AGENTS.md</code>.</p>
+          <div class="cmdline"><code id="c4">curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- codex</code><button class="icon-btn copy" type="button" data-copy="#c4" aria-label="Copy the Codex install command"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="ip" role="tabpanel" id="ip-gemini" aria-labelledby="i-gemini" hidden>
+          <p>Adds the block to <code>GEMINI.md</code>.</p>
+          <div class="cmdline"><code id="c5">curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- gemini</code><button class="icon-btn copy" type="button" data-copy="#c5" aria-label="Copy the Gemini install command"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="ip" role="tabpanel" id="ip-more" aria-labelledby="i-more" hidden>
+          <p>Use the target for your tool: <code>windsurf</code>, <code>cline</code> or <code>copilot</code>. On Windows, use <code>install.ps1</code> with the same targets.</p>
+          <div class="cmdline"><code id="c6">curl -fsSL https://raw.githubusercontent.com/CircuitSavage/artled-anti-slop/main/install/install.sh | sh -s -- windsurf</code><button class="icon-btn copy" type="button" data-copy="#c6" aria-label="Copy the Windsurf install command"><i class="ph ph-copy" aria-hidden="true"></i></button></div>
+        </div>
+        <p class="copied" role="status" aria-live="polite" id="copied"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head center rise"><h2 id="faq-h">Questions people ask.</h2></div>
+      <div class="faq rise">
+        <details><summary>Does artled need an image generator?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>No. All four styles are art-led. With a generator such as Higgsfield, the agent writes the prompts and asks before spending credits. Without one it uses your own images or a clearly labelled slot, and the rest of the rules still apply.</p></div></details>
+        <details><summary>Does it work with React, Tailwind or Next.js?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes. The rules are about decisions, not a framework. Each style's tokens file maps straight onto Tailwind theme values or CSS variables.</p></div></details>
+        <details><summary>Can it fix a site I already have?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes. Ask for an audit, or run <code>/artled:audit</code>. It lists numbered findings with the rule behind each and changes nothing until you pick.</p></div></details>
+        <details><summary>How is this different from other anti-slop skills?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Four complete art-led styles instead of one taste, product UI rules for apps and dashboards, honest-data rules, a measured contrast check for text over images, and a Gate report before delivery.</p></div></details>
+        <details><summary>Is it free?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes, MIT licensed. Paid image generation is optional and always needs your approval first.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <div class="art" aria-hidden="true"><img src="media/hero-1600.webp?v=1" width="2560" height="1097" loading="lazy" alt=""></div>
+    <div class="inner rise">
+      <h2 id="final-h">Give your agent taste and rules.</h2>
+      <p>Install it in one line. Ask for a page. Read the Gate report.</p>
+      <div class="actions">
+        <a class="btn btn-amber" href="https://github.com/CircuitSavage/artled-anti-slop"><i class="ph ph-star" aria-hidden="true"></i>Star on GitHub</a>
+        <a class="btn btn-ghost" href="#install">Install artled</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27 L14 6 L16 6 L25 27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 19.5 C 13 16.5, 19 22.5, 23.5 19.5" fill="none" stroke="var(--amber)" stroke-width="2.6" stroke-linecap="round"/></svg>artled</a>
+      <p class="small">An anti-slop design skill for AI coding agents. MIT licensed. Built on antislop by Miqdad Badjuber.</p>
+    </div>
+    <div><h4>Examples</h4><ul><li><a href="examples/painted/after/">Painted: Tidewell</a></li><li><a href="examples/woodblock/after/">Woodblock: Quire</a></li><li><a href="examples/gouache/after/">Gouache: Pip &amp; Pot</a></li><li><a href="examples/poster/after/">Poster: Ampline</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/CircuitSavage/artled-anti-slop">GitHub</a></li><li><a href="https://github.com/CircuitSavage/artled-anti-slop/blob/main/skills/artled/RULES.md">The rulebook</a></li><li><a href="https://github.com/CircuitSavage/artled-anti-slop/blob/main/CREDITS.md">Credits</a></li><li><a href="https://github.com/CircuitSavage/artled-anti-slop/blob/main/LICENSE">MIT licence</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>

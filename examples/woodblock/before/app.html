@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quire Dashboard - Your Writing Analytics</title>
+<style>
+:root {
+  --bg: #0F172A;
+  --panel: #1E293B;
+  --line: #334155;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --brand: #7C3AED;
+  --brand-2: #3B82F6;
+  --green: #22C55E;
+  --pink: #EC4899;
+  --amber: #F59E0B;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+.banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: #111827;
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 16px;
+  text-align: center;
+  line-height: 1.5;
+}
+.banner a { color: #93C5FD; font-weight: 600; }
+.shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; margin-top: 62px; }
+aside {
+  background: #111827;
+  border-right: 1px solid var(--line);
+  padding: 24px 0;
+}
+aside .logo { font-size: 19px; font-weight: 800; padding: 0 24px 20px; display: block; }
+aside .logo span { color: var(--brand-2); }
+aside ul { list-style: none; margin: 0; padding: 0; }
+aside a {
+  display: flex; gap: 12px; align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 12px 24px;
+  font-weight: 500;
+}
+aside a.active {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(124,58,237,.25), transparent);
+  border-left: 3px solid var(--brand);
+}
+aside .sec { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #64748B; padding: 18px 24px 8px; }
+main { padding: 28px 32px 60px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+h1 { font-size: 22px; font-weight: 700; margin: 0; }
+.search {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 9px 18px;
+  min-width: 260px;
+}
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 26px; }
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+.kpi .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.kpi .val { font-size: 26px; font-weight: 800; }
+.kpi .delta { font-size: 13px; margin-top: 6px; font-weight: 600; }
+.kpi .delta.up { color: var(--green); }
+.kpi .delta.warn { color: var(--amber); }
+.panels { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+}
+.panel h2 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+.panel .sub { font-size: 12px; color: var(--muted); margin: 0 0 20px; }
+.chart { display: flex; align-items: flex-end; gap: 14px; height: 220px; padding-top: 10px; }
+.bar {
+  flex: 1;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--brand-2), var(--brand));
+  position: relative;
+}
+.bar:nth-child(3n) { background: linear-gradient(180deg, #22D3EE, var(--brand)); }
+.bar:nth-child(4n) { background: linear-gradient(180deg, var(--pink), var(--brand)); }
+.bar b {
+  position: absolute;
+  top: -22px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.bar span {
+  position: absolute;
+  bottom: -22px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+.donut-wrap { display: flex; align-items: center; gap: 22px; }
+.donut {
+  width: 130px; height: 130px;
+  border-radius: 999px;
+  background: conic-gradient(#7C3AED 0 45%, #3B82F6 45% 75%, #22D3EE 75% 92%, #F59E0B 92% 100%);
+  position: relative;
+  flex: none;
+}
+.donut::after {
+  content: "";
+  position: absolute;
+  inset: 26px;
+  background: var(--panel);
+  border-radius: 999px;
+}
+.legend { font-size: 13px; }
+.legend div { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--muted); }
+.dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; }
+td { border-bottom: 1px solid var(--line); padding: 12px 10px 12px 0; }
+td.num { text-align: right; }
+.pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pill.g { background: rgba(34,197,94,.15); color: var(--green); }
+.pill.a { background: rgba(245,158,11,.15); color: var(--amber); }
+.pill.b { background: rgba(59,130,246,.15); color: #60A5FA; }
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+.activity { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.activity li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.activity .ico { flex: none; }
+.activity b { color: var(--text); font-weight: 600; }
+@media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, 1fr); } .panels { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .shell { grid-template-columns: 1fr; }
+  aside { border-right: none; border-bottom: 1px solid var(--line); }
+  aside ul { display: flex; flex-wrap: wrap; }
+  aside .sec { display: none; }
+  .kpis { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  Before artled: a recreation of the generic template AI agents tend to produce from the same prompt.
+  Every number, name and quote on this page is invented on purpose to show the pattern.
+  <a href="../after/app.html">See the artled version</a>
+</div>
+
+<div class="shell">
+
+  <aside>
+    <span class="logo">✍️ Quire<span>.ai</span></span>
+    <div class="sec">Menu</div>
+    <ul>
+      <li><a class="active" href="#">📊 Dashboard</a></li>
+      <li><a href="#">📝 Drafts</a></li>
+      <li><a href="#">🚀 Published</a></li>
+      <li><a href="#">🤖 AI Copilot</a></li>
+    </ul>
+    <div class="sec">Workspace</div>
+    <ul>
+      <li><a href="#">👥 Team</a></li>
+      <li><a href="#">⚙️ Settings</a></li>
+      <li><a href="../index.html">← Marketing site</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <h1>Good morning, Writer ✨</h1>
+      <input class="search" type="search" placeholder="🔍 Search drafts, notes, anything...">
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Words written this week</div>
+        <div class="val">4,821</div>
+        <div class="delta up">▲ +32% productivity</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Avg. reading score</div>
+        <div class="val">87</div>
+        <div class="delta up">▲ +9 pts</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Subscribers</div>
+        <div class="val">12,430</div>
+        <div class="delta up">▲ +8.2% growth</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Open rate</div>
+        <div class="val">58.3%</div>
+        <div class="delta warn">▼ -1.4% engagement</div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h2>📊 Writing activity</h2>
+        <p class="sub">Words written per day, last 8 weeks</p>
+        <div class="chart">
+          <div class="bar" style="height: 32%"><b>310</b><span>W1</span></div>
+          <div class="bar" style="height: 48%"><b>470</b><span>W2</span></div>
+          <div class="bar" style="height: 40%"><b>395</b><span>W3</span></div>
+          <div class="bar" style="height: 62%"><b>610</b><span>W4</span></div>
+          <div class="bar" style="height: 55%"><b>540</b><span>W5</span></div>
+          <div class="bar" style="height: 74%"><b>725</b><span>W6</span></div>
+          <div class="bar" style="height: 88%"><b>865</b><span>W7</span></div>
+          <div class="bar" style="height: 100%"><b>981</b><span>W8</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>🧠 AI suggestions used</h2>
+        <p class="sub">By category, this month</p>
+        <div class="donut-wrap">
+          <div class="donut"></div>
+          <div class="legend">
+            <div><span class="dot" style="background:#7C3AED"></span> Rewrites 45%</div>
+            <div><span class="dot" style="background:#3B82F6"></span> Grammar 30%</div>
+            <div><span class="dot" style="background:#22D3EE"></span> Tone 17%</div>
+            <div><span class="dot" style="background:#F59E0B"></span> Other 8%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 18px;">
+      <h2>📝 Recent drafts</h2>
+      <p class="sub">Your latest AI-assisted documents</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th class="num">Words</th>
+            <th>Status</th>
+            <th>AI score</th>
+            <th class="num">Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🚀 Next-generation newsletter #14</td>
+            <td class="num">1,204</td>
+            <td><span class="pill g">Published</span></td>
+            <td><span class="pill b">92</span></td>
+            <td class="num">2 hours ago</td>
+          </tr>
+          <tr>
+            <td>✨ 10 tips to unlock creativity</td>
+            <td class="num">856</td>
+            <td><span class="pill a">Draft</span></td>
+            <td><span class="pill b">88</span></td>
+            <td class="num">Yesterday</td>
+          </tr>
+          <tr>
+            <td>🤖 How AI is changing writing</td>
+            <td class="num">2,341</td>
+            <td><span class="pill a">Draft</span></td>
+            <td><span class="pill b">95</span></td>
+            <td class="num">3 days ago</td>
+          </tr>
+          <tr>
+            <td>📊 End-of-year analytics report</td>
+            <td class="num">3,120</td>
+            <td><span class="pill g">Published</span></td>
+            <td><span class="pill b">81</span></td>
+            <td class="num">1 week ago</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 20px;">
+        <a class="btn" href="#">+ New AI Draft</a>
+        <a class="btn" href="../after/app.html" style="background: transparent; border: 1px solid var(--line); color: var(--text);">See the artled version</a>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top: 18px;">
+      <h2>⚡ Recent activity</h2>
+      <p class="sub">What your AI copilot has been up to</p>
+      <ul class="activity">
+        <li><span class="ico">🤖</span><span><b>AI Copilot</b> suggested 12 rewrites for "Next-generation newsletter #14"</span></li>
+        <li><span class="ico">📤</span><span><b>Published</b> "End-of-year analytics report" to 12,430 subscribers</span></li>
+        <li><span class="ico">✨</span><span><b>AI Copilot</b> boosted the tone score of "10 tips to unlock creativity"</span></li>
+        <li><span class="ico">🚀</span><span><b>Synced</b> 4 documents across 3 devices, effortlessly</span></li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

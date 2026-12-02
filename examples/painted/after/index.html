@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell | Surf forecast for one bay</title>
+<meta name="description" content="Tidewell is a surf forecast for one bay, Ericeira in Portugal, built on live swell and wind data from Open-Meteo. Read the bay before you paddle out.">
+<link rel="preload" href="../../_shared/fonts/plus-jakarta-var.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../_shared/fonts/jetbrains-mono-var.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../media/hero-1600.webp?v=1" imagesrcset="../media/hero-960.webp?v=1 960w, ../media/hero-1600.webp?v=1 1600w, ../media/hero-2560.webp?v=1 2560w" imagesizes="100vw" media="(min-width: 701px) and (orientation: landscape), (min-width: 1101px)">
+<link rel="preload" as="image" href="../media/hero-mobile-1080.webp?v=1" imagesrcset="../media/hero-mobile-720.webp?v=1 720w, ../media/hero-mobile-1080.webp?v=1 1080w" imagesizes="100vw" media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)">
+<link rel="stylesheet" href="../../_shared/vendor/phosphor.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=5">
+<script src="assets/site.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Tidewell, home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-tide" d="M3 17.5 C6.2 13.4, 9.4 13.4, 12.5 17.5 S18.8 21.6, 21.9 17.5" fill="none"/><circle class="logo-sun" cx="15" cy="8.2" r="4.2"/></svg>Tidewell</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#live">Live bay</a></li>
+      <li><a href="#ideas">How it reads</a></li>
+      <li><a href="#app">The app</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li class="only-menu"><a href="app.html">Open the app</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn btn-cream btn-sm" href="app.html">Open the app</a>
+      <button class="btn btn-ghost btn-sm menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links"><i class="ph ph-list" aria-hidden="true"></i><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="art" data-parallax>
+      <picture>
+        <source media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="../media/hero-mobile-720.webp?v=1 720w, ../media/hero-mobile-1080.webp?v=1 1080w" sizes="100vw" width="1080" height="1910">
+        <img src="../media/hero-1600.webp?v=1" srcset="../media/hero-960.webp?v=1 960w, ../media/hero-1600.webp?v=1 1600w, ../media/hero-2560.webp?v=1 2560w" sizes="100vw" width="2560" height="1097" fetchpriority="high" alt="A surfer seen from behind on a cliff at dawn, watching long swell lines roll into a bay where the crests catch coral light.">
+      </picture>
+    </div>
+    <div class="hero-inner">
+      <h1 id="hero-h">Read the bay, then paddle out.</h1>
+      <p class="sub">A surf forecast for one bay only, written for the hours you actually surf.</p>
+      <div class="livebar" id="livebar" aria-live="polite">
+        <div class="seg"><span class="k"><span class="dot off" id="lb-dot" aria-hidden="true"></span>Swell now</span><span class="v" id="lb-swell">Connecting</span></div>
+        <div class="seg hide-sm"><span class="k">Period</span><span class="v" id="lb-period">–</span></div>
+        <div class="seg hide-xs"><span class="k">Wind</span><span class="v" id="lb-wind">–</span></div>
+        <a class="btn btn-cream btn-sm" href="app.html">Check today's hours</a>
+      </div>
+      <p class="hero-note">Live data from Open-Meteo for Ericeira, Portugal. Tidewell is fictional, built to demonstrate the artled ruleset.</p>
+    </div>
+  </section>
+
+  <section id="live" aria-labelledby="live-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-waves" aria-hidden="true"></i> Live forecast</span>
+        <h2 id="live-h">The next 48 hours, drawn from the water.</h2>
+        <p>Wave height, swell period and wind, fetched live from the Open-Meteo Marine API for the bay.</p>
+      </div>
+      <div class="inst">
+        <div class="card board rise" id="board" aria-busy="true">
+          <div class="board-top">
+            <p class="title" id="board-title"><span class="dot off" aria-hidden="true"></span>Connecting to Open-Meteo Marine…</p>
+            <a class="btn btn-ghost btn-sm" href="app.html">Open the app</a>
+          </div>
+          <div id="chart-block">
+            <svg id="chart" viewBox="0 0 640 200" preserveAspectRatio="none" aria-labelledby="chart-title" role="img"><defs><linearGradient id="swell-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A65" stop-opacity=".34"/><stop offset="1" stop-color="#FF8A65" stop-opacity="0"/></linearGradient></defs>
+              <title id="chart-title">Swell height over the next 48 hours</title>
+              <line id="axis-0" x1="0" y1="190" x2="640" y2="190"/>
+              <path id="chart-area" d="" fill="none"/>
+              <path id="chart-line" d="" fill="none"/>
+            </svg>
+            <p class="chart-axis mono"><span id="axis-l">–</span><span id="axis-r">–</span></p>
+            <p class="mist small chart-read">Swell height in metres, every hour, now to +48h. Wind shown in the side panel.</p>
+          </div>
+          <div class="skel" id="chart-skel" aria-hidden="true">
+            <div class="row skeleton"></div>
+            <div class="row skeleton"></div>
+          </div>
+          <div class="state" id="board-error" hidden>
+            <i class="ph ph-warning" aria-hidden="true"></i>
+            <span>The forecast feed did not answer. The bay is still there, only this page failed to load its numbers.</span>
+            <button class="btn btn-ghost btn-sm" type="button" id="board-retry"><i class="ph ph-arrow-clockwise" aria-hidden="true"></i>Try again</button>
+          </div>
+          <p class="mist small credit-line">Data: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> Marine API, CC BY 4.0. Point: 38.9631 N, 9.4214 W (Ericeira).</p>
+        </div>
+        <div class="inst-side">
+          <div class="card panel rise" id="readings">
+            <h3><i class="ph ph-compass" aria-hidden="true"></i>Right now</h3>
+            <dl class="kv">
+              <dt>Wave height</dt><dd id="r-h">–</dd>
+              <dt>Swell period</dt><dd id="r-p">–</dd>
+              <dt>Wave direction</dt><dd id="r-d">–</dd>
+              <dt>Wind</dt><dd id="r-w">–</dd>
+            </dl>
+            <p class="mist small">Current values, refreshed when you reload. Direction given as compass point.</p>
+          </div>
+          <div class="card panel rise">
+            <h3><i class="ph ph-sun-horizon" aria-hidden="true"></i>Why one bay</h3>
+            <p class="mist">Every bay bends swell its own way. A forecast that names the reefs, the winds and the hour you stand on the sand beats a continent of numbers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ideas" aria-labelledby="ideas-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-compass" aria-hidden="true"></i> How it reads</span>
+        <h2 id="ideas-h">Four things, not forty.</h2>
+      </div>
+      <div class="concepts">
+        <article class="card concept w7 rise">
+          <i class="ph ph-clock ico" aria-hidden="true"></i>
+          <h3>Windows, not weather.</h3>
+          <p>The app groups the day into windows where height, period and wind agree, and says when each one closes.</p>
+        </article>
+        <article class="card concept w5 rise">
+          <i class="ph ph-wind ico" aria-hidden="true"></i>
+          <h3>Offshore counted honestly.</h3>
+          <p>Wind is scored against the bay's own facing, so "offshore" means offshore here, not on a map three beaches away.</p>
+        </article>
+        <article class="card concept w5 rise">
+          <i class="ph ph-drop ico" aria-hidden="true"></i>
+          <h3>Swell, split from chop.</h3>
+          <p>The underlying swell height and period are shown apart from the total wave height, so you can tell groundswell from windswell.</p>
+        </article>
+        <article class="card concept w7 rise">
+          <i class="ph ph-gear ico" aria-hidden="true"></i>
+          <h3>Units that follow you.</h3>
+          <p>Metres or feet, in the app's settings, and every number on screen changes with them. No hidden conversions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="artband left" id="app" aria-labelledby="app-h">
+    <div class="art" data-parallax><img src="../media/pool-1400.webp?v=1" srcset="../media/pool-960.webp?v=1 960w, ../media/pool-1400.webp?v=1 1400w, ../media/pool-2400.webp?v=1 2400w" sizes="100vw" width="2400" height="1029" loading="lazy" alt=""></div>
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-anchor" aria-hidden="true"></i> The app</span>
+        <h2 id="app-h">The day, on one tide chart.</h2>
+        <p>The app reads the same live forecast and marks today's best hours, in the window format above.</p>
+      </div>
+      <div class="bandrow">
+        <div class="glass frame-list rise" id="applist">
+          <ul>
+            <li><i class="ph ph-clock" aria-hidden="true"></i><div><b>Today's windows</b><span>Best hours computed from the live forecast, with the rule shown.</span></div></li>
+            <li><i class="ph ph-chart-line-up" aria-hidden="true"></i><div><b>48-hour chart</b><span>Swell height and wind hour by hour, drawn as it arrives.</span></div></li>
+            <li><i class="ph ph-notebook" aria-hidden="true"></i><div><b>Session log</b><span>Your sessions, clearly labelled as sample data until you log your own.</span></div></li>
+            <li><i class="ph ph-gear-six" aria-hidden="true"></i><div><b>m / ft toggle</b><span>Units switch everywhere at once, in a dialog that keeps your place.</span></div></li>
+          </ul>
+        </div>
+        <div class="glass panel-on-art rise" aria-hidden="true">
+          <p class="kicker mono">7:00</p>
+          <p class="big-num mono">1.8 m</p>
+          <p class="mono small">11 s · NW · 9 km/h offshore</p>
+          <p class="glass-note">A sample reading from the app's live board.</p>
+        </div>
+      </div>
+      <div class="actions-left rise">
+        <a class="btn btn-cream" href="app.html">Open the Tidewell app</a>
+        <a class="btn btn-ghost" href="mailto:hello@tidewell.example?subject=A%20question%20about%20Tidewell">Ask about the app</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head center rise">
+        <span class="kicker"><i class="ph ph-question" aria-hidden="true"></i> Questions</span>
+        <h2 id="faq-h">Fair questions about Tidewell.</h2>
+      </div>
+      <div class="faq rise">
+        <details><summary>Is Tidewell a real product?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>No. Tidewell is a fictional product built to demonstrate the artled design ruleset. The forecast data on its pages is real and comes from Open-Meteo; the product around it is a demonstration.</p></div></details>
+        <details><summary>Where does the forecast come from?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>From the Open-Meteo Marine API, which is free for non-commercial use under CC BY 4.0. The pages request wave height, swell period, wave direction and wind for the coordinates of Ericeira, Portugal, in your browser with no key and no account.</p></div></details>
+        <details><summary>Which bay does it cover?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>One: the bay at Ericeira, at 38.9631 N, 9.4214 W. Because a single-bay forecast is the whole idea, the app never offers to switch beaches. The data point Open-Meteo returns is the nearest model grid cell to those coordinates.</p></div></details>
+        <details><summary>What units does it use?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>The API returns wave height in metres and period in seconds, and Tidewell shows exactly those. The app adds a settings toggle that converts heights to feet throughout; periods stay in seconds either way.</p></div></details>
+        <details><summary>How does it pick the best hours?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>It scores every daylight hour from the real forecast: wave height near 1.4 to 2.5 m, swell period at or above 10 s, wind under 20 km/h and blowing onshore the least. Hours scoring above 75 out of 100 join the "best hours" list, and the score is stated in the app so you can disagree with it.</p></div></details>
+        <details><summary>Can the forecast be wrong?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes, like any model forecast, and Tidewell does not hide that. It shows the model's numbers without smoothing them, and never claims accuracy it has not measured. Check it against the water before you commit to a paddle.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="artband final" aria-labelledby="final-h">
+    <div class="art" data-parallax><img src="../media/pool-1400.webp?v=1" srcset="../media/pool-960.webp?v=1 960w, ../media/pool-1400.webp?v=1 1400w, ../media/pool-2400.webp?v=1 2400w" sizes="100vw" width="2400" height="1029" loading="lazy" alt=""></div>
+    <div class="inner rise">
+      <h2 id="final-h">See what the water says.</h2>
+      <p>Open the app and read today's windows before the light changes.</p>
+      <div class="actions">
+        <a class="btn btn-cream" href="app.html">Open the Tidewell app</a>
+        <a class="btn btn-ghost" href="mailto:hello@tidewell.example?subject=Hello%20from%20the%20Tidewell%20site">Write to Tidewell</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html" aria-label="Tidewell, home"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-tide" d="M3 17.5 C6.2 13.4, 9.4 13.4, 12.5 17.5 S18.8 21.6, 21.9 17.5" fill="none"/><circle class="logo-sun" cx="15" cy="8.2" r="4.2"/></svg>Tidewell</a>
+      <p class="small">A surf forecast for one bay. Tidewell is a fictional product made to demonstrate artled. Forecast data is real, from Open-Meteo.</p>
+    </div>
+    <div><h4>Site</h4><ul>
+      <li><a href="#live">Live bay</a></li>
+      <li><a href="#ideas">How it reads</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="app.html">The app</a></li>
+    </ul></div>
+    <div><h4>Data</h4><ul>
+      <li><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a></li>
+      <li><a href="https://open-meteo.com/en/docs/marine-weather-api" rel="noopener">Marine API docs</a></li>
+      <li><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0 licence</a></li>
+    </ul></div>
+  </div>
+</footer>
+</body>
+</html>

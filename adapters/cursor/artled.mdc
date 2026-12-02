@@ -1,0 +1,14 @@
+---
+description: artled design and copy rules. Use for any website, landing page, dashboard, app screen or user-facing copy.
+globs: ["**/*.html", "**/*.css", "**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.svelte", "**/*.astro", "**/*.md"]
+alwaysApply: false
+---
+
+Follow `.artled/artled/SKILL.md` (workflow and style picker), `.artled/artled/RULES.md` (rules and the
+Gate) and the chosen `.artled/artled/styles/<style>/STYLE.md`. Write every word by
+`.artled/artled-copy/SKILL.md`.
+
+artled style: auto
+
+Change `auto` to painted, woodblock, gouache or poster to lock a style. A style named in the prompt
+wins for that prompt. Set `alwaysApply: true` above to apply the rules on every request.

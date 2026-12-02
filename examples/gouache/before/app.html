@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip &amp; Pot — Dashboard</title>
+<style>
+  /* The "before" app: a generic dashboard. Do not copy. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; background: #F1F5F9; color: #0F172A; }
+
+  .before-banner {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: #1E1B4B; color: #fff; padding: 14px 20px; font-size: 0.9rem; line-height: 1.5; text-align: center;
+  }
+  .before-banner a { color: #A5B4FC; }
+
+  .shell { display: flex; min-height: 100vh; padding-top: 72px; }
+
+  .sidebar {
+    width: 240px; background: #fff; border-right: 1px solid #E2E8F0; padding: 24px 16px; flex: none;
+  }
+  .logo { font-weight: 800; font-size: 1.2rem; margin: 0 8px 24px; display: flex; gap: 8px; align-items: center; }
+  .nav-item {
+    display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; color: #475569;
+    text-decoration: none; margin-bottom: 4px; font-size: 0.95rem; font-weight: 600;
+  }
+  .nav-item.active { background: #EEF2FF; color: #4F46E5; }
+  .nav-item:hover { background: #F8FAFC; }
+
+  .main { flex: 1; padding: 28px 32px; min-width: 0; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; }
+  .topbar h1 { margin: 0; font-size: 1.6rem; font-weight: 800; }
+  .search {
+    border: 1px solid #E2E8F0; background: #fff; border-radius: 10px; padding: 10px 16px; width: 280px; font-size: 0.9rem; color: #94A3B8;
+  }
+  .avatar-chip { width: 40px; height: 40px; border-radius: 50%; background: #7C3AED; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+  .kpi {
+    background: #fff; border-radius: 14px; padding: 20px; border: 1px solid #E2E8F0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .kpi .lbl { color: #64748B; font-size: 0.85rem; font-weight: 600; }
+  .kpi .val { font-size: 1.9rem; font-weight: 800; margin: 4px 0 2px; }
+  .kpi .delta { font-size: 0.8rem; font-weight: 700; }
+  .kpi .delta.up { color: #10B981; }
+  .kpi .delta.down { color: #EF4444; }
+  .k1 .val { color: #4F46E5; } .k2 .val { color: #0EA5E9; } .k3 .val { color: #10B981; } .k4 .val { color: #F59E0B; }
+
+  .panels { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+  .panel { background: #fff; border-radius: 14px; border: 1px solid #E2E8F0; padding: 22px; }
+  .panel h2 { margin: 0 0 16px; font-size: 1.05rem; font-weight: 700; }
+
+  .row {
+    display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 12px; padding: 12px 0;
+    border-bottom: 1px solid #F1F5F9; align-items: center; font-size: 0.92rem;
+  }
+  .row.head { color: #64748B; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .plant-name { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+  .badge {
+    padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+  }
+  .badge.ok { background: #D1FAE5; color: #065F46; }
+  .badge.warn { background: #FEF3C7; color: #92400E; }
+  .badge.late { background: #FEE2E2; color: #991B1B; }
+
+  .donut-wrap { display: flex; justify-content: center; }
+  .donut { width: 180px; height: 180px; border-radius: 50%;
+    background: conic-gradient(#4F46E5 0% 38%, #0EA5E9 38% 62%, #10B981 62% 84%, #F59E0B 84% 95%, #EC4899 95% 100%);
+    display: flex; align-items: center; justify-content: center; margin: 0 auto;
+  }
+  .donut-hole { width: 100px; height: 100px; background: #fff; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .donut-hole .big { font-weight: 800; font-size: 1.3rem; }
+  .donut-hole .sm { color: #64748B; font-size: 0.75rem; }
+  .legend { margin-top: 18px; font-size: 0.85rem; color: #475569; }
+  .legend div { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .final-row { margin-top: 24px; text-align: center; }
+  .get-started {
+    background: linear-gradient(135deg, #8B5CF6, #3B82F6); color: #fff; border: 0; border-radius: 12px;
+    padding: 14px 32px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: inherit;
+  }
+
+  @media (max-width: 900px) {
+    .shell { flex-direction: column; }
+    .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid #E2E8F0; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .panels { grid-template-columns: 1fr; }
+    .search { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="before-banner" role="note">
+  Before artled: a recreation of the generic template AI agents tend to produce from the same prompt. Every number, name and quote on this page is invented on purpose to show the pattern. <a href="../after/app.html">See the artled version</a>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="logo">🌱 Pip &amp; Pot</div>
+    <a class="nav-item active" href="#">📊 Dashboard</a>
+    <a class="nav-item" href="#">🪴 My Plants</a>
+    <a class="nav-item" href="#">👨‍👩‍👧 Family</a>
+    <a class="nav-item" href="#">⚙️ Settings</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1>Dashboard</h1>
+      <input class="search" type="search" placeholder="Search plants...">
+      <div class="avatar-chip" aria-hidden="true">SK</div>
+    </div>
+
+    <section class="kpis" aria-label="Key metrics">
+      <div class="kpi k1"><div class="lbl">Total Plants</div><div class="val">12</div><div class="delta up">▲ +2 this month</div></div>
+      <div class="kpi k2"><div class="lbl">Watered This Week</div><div class="val">34</div><div class="delta up">▲ +18% vs last week</div></div>
+      <div class="kpi k3"><div class="lbl">Health Score</div><div class="val">96.4%</div><div class="delta up">▲ +1.2 pts</div></div>
+      <div class="kpi k4"><div class="lbl">Streak 🔥</div><div class="val">23 days</div><div class="delta down">▼ Best: 31</div></div>
+    </section>
+
+    <div class="panels">
+      <section class="panel" aria-label="Plant status table">
+        <h2>Plant Status</h2>
+        <div class="row head"><span>Plant</span><span>Owner</span><span>Status</span><span>Next</span></div>
+        <div class="row"><span class="plant-name">🪴 Monstera</span><span>Sarah</span><span class="badge ok">Healthy</span><span>in 3 days</span></div>
+        <div class="row"><span class="plant-name">🌿 Fern</span><span>James</span><span class="badge warn">Thirsty</span><span>today</span></div>
+        <div class="row"><span class="plant-name">🌵 Cactus</span><span>Lisa</span><span class="badge ok">Healthy</span><span>in 12 days</span></div>
+        <div class="row"><span class="plant-name">🌴 Pothos</span><span>Sarah</span><span class="badge late">Late</span><span>2 days ago</span></div>
+        <div class="row"><span class="plant-name">🌸 Basil</span><span>Emma</span><span class="badge warn">Thirsty</span><span>today</span></div>
+      </section>
+
+      <section class="panel" aria-label="Plant type distribution">
+        <h2>Plant Types</h2>
+        <div class="donut-wrap">
+          <div class="donut" role="img" aria-label="Donut chart of plant types">
+            <div class="donut-hole"><span class="big">12</span><span class="sm">Plants</span></div>
+          </div>
+        </div>
+        <div class="legend">
+          <div><span class="dot" style="background:#4F46E5;"></span> Leafy (38%)</div>
+          <div><span class="dot" style="background:#0EA5E9;"></span> Succulents (24%)</div>
+          <div><span class="dot" style="background:#10B981;"></span> Flowering (22%)</div>
+          <div><span class="dot" style="background:#F59E0B;"></span> Herbs (11%)</div>
+          <div><span class="dot" style="background:#EC4899;"></span> Other (5%)</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="final-row">
+      <button class="get-started" type="button">Get Started Free</button>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

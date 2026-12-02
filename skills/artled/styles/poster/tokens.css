@@ -1,0 +1,22 @@
+/* artled Poster tokens. Dark midnight site; apps also ship [data-theme="light"] (cream poster paper).
+   Fonts: Josefin Sans (display), Public Sans (body), IBM Plex Mono (data). */
+:root {
+  --bg: #13161C;        /* midnight */
+  --surface: #1B1F27;
+  --raised: #232935;
+  --text: #F4E9D0;      /* cream: 15.02:1 on bg, 12.09:1 on raised */
+  --muted: #B9B2A2;     /* 8.59:1 on bg, 6.91:1 on raised */
+  --gold: #E8B84A;      /* primary and the live number: 9.82:1 on bg */
+  --on-gold: #13161C;
+  --red: #F07055;       /* one accent: 5.62:1 on surface */
+  --line: rgba(232, 184, 74, .25);
+  --radius: 6px;
+  --display: "Josefin Sans", system-ui, sans-serif;
+  --body: "Public Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #F4E9D0; --surface: #FBF5E8; --raised: #EFE3C6; --text: #13161C; --muted: #4E4A42;
+  --gold: #8A5F0A; --on-gold: #FBF5E8; --red: #B3361F; --line: rgba(19, 22, 28, .2); color-scheme: light;
+}

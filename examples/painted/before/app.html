@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell Dashboard | Your Surf Command Center</title>
+<meta name="description" content="Track your surf stats, monitor conditions and get AI-powered insights in your personal Tidewell dashboard.">
+<style>
+:root { --purple: #7c3aed; --blue: #3b82f6; --pink: #ec4899; --green: #10b981; --orange: #f59e0b; --ink: #0f172a; --muted: #64748b; --bg: #f1f5f9; --card: #ffffff; --border: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+h1, h2, h3 { margin: 0 0 12px; letter-spacing: -0.02em; }
+p { margin: 0 0 12px; }
+a { color: var(--blue); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.before-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #111827; color: #f9fafb; padding: 12px 24px; font-size: .9rem; line-height: 1.5; }
+.before-banner a { color: #93c5fd; font-weight: 700; }
+body { padding-top: 92px; }
+
+.topbar { background: linear-gradient(90deg, #1e1b4b, var(--purple)); color: #fff; padding: 18px 0; }
+.topbar .wrap { display: flex; align-items: center; gap: 20px; }
+.logo { font-weight: 800; font-size: 1.2rem; background: linear-gradient(90deg, #a78bfa, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topbar nav { margin-left: auto; display: flex; gap: 18px; }
+.topbar nav a { color: #d1d5db; text-decoration: none; font-weight: 500; }
+.avatar-chip { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--orange)); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+.dashboard { padding: 32px 0 64px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+.page-head h1 { font-size: 1.7rem; margin: 0; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; }
+.btn-primary { background: linear-gradient(90deg, var(--purple), var(--blue)); color: #fff; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 28px; }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 4px 18px rgba(15, 23, 42, .05); }
+.kpi .label { color: var(--muted); font-size: .88rem; }
+.kpi .value { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; }
+.kpi .delta { font-size: .85rem; font-weight: 700; }
+.kpi .delta.up { color: var(--green); }
+.kpi .delta.down { color: var(--pink); }
+.spark { margin-top: 10px; height: 34px; }
+
+.panels { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 4px 18px rgba(15, 23, 42, .05); }
+.panel h2 { font-size: 1.15rem; }
+.chart { height: 260px; position: relative; }
+
+.recommendation { background: linear-gradient(135deg, rgba(124, 58, 237, .12), rgba(59, 130, 246, .12)); border: 1px solid rgba(124, 58, 237, .3); border-radius: 16px; padding: 20px; margin-bottom: 28px; display: flex; gap: 14px; align-items: flex-start; }
+.recommendation .emoji { font-size: 1.6rem; }
+.recommendation p { margin: 0; }
+.recommendation strong { color: var(--purple); }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.list li:last-child { border-bottom: 0; }
+.list .when { font-weight: 700; }
+.list .cond { color: var(--muted); font-size: .92rem; }
+
+table.t { width: 100%; border-collapse: collapse; font-size: .93rem; }
+table.t th { text-align: left; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; padding: 10px 10px 10px 0; border-bottom: 2px solid var(--border); }
+table.t td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--border); }
+table.t .n { text-align: right; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.tag.good { background: rgba(16, 185, 129, .14); color: var(--green); }
+.tag.ok { background: rgba(245, 158, 11, .14); color: var(--orange); }
+
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .panels { grid-template-columns: 1fr; }
+  .topbar nav { display: none; }
+}
+@media (max-width: 600px) {
+  .kpis { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="before-banner" role="note">
+  <strong>Before artled:</strong> a recreation of the generic template AI agents tend to produce from the same prompt. Every number, name and quote on this page is invented on purpose to show the pattern. <a href="../after/app.html">See the artled version</a>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="logo">🌊 Tidewell</span>
+    <nav aria-label="Dashboard sections">
+      <a href="#overview">Overview</a>
+      <a href="#conditions">Conditions</a>
+      <a href="#history">History</a>
+    </nav>
+    <div class="avatar-chip" aria-hidden="true">AJ</div>
+  </div>
+</header>
+
+<main class="dashboard" id="overview">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Welcome back, Alex! 👋</h1>
+      <a class="btn btn-primary" href="#">✨ Upgrade to Pro</a>
+    </div>
+
+    <div class="recommendation">
+      <span class="emoji" aria-hidden="true">🤖</span>
+      <p><strong>AI Insight:</strong> Conditions at Ericeira are looking excellent tomorrow morning. Our model predicts a 94% probability of epic waves between 7 AM and 10 AM. Don't miss it!</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Sessions this month</div>
+        <div class="value">12</div>
+        <div class="delta up">▲ +24% vs last month</div>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,24 12,20 24,22 36,15 48,17 60,10 72,12 84,6 100,4" fill="none" stroke="#10b981" stroke-width="2"/></svg>
+      </div>
+      <div class="kpi">
+        <div class="label">Avg wave height</div>
+        <div class="value">1.8m</div>
+        <div class="delta up">▲ +15% vs last month</div>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,20 12,24 24,16 36,18 48,12 60,14 72,8 84,10 100,6" fill="none" stroke="#3b82f6" stroke-width="2"/></svg>
+      </div>
+      <div class="kpi">
+        <div class="label">Forecast accuracy</div>
+        <div class="value">99.9%</div>
+        <div class="delta up">▲ +0.2% vs last month</div>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,8 12,7 24,7 36,6 48,6 60,5 72,5 84,4 100,4" fill="none" stroke="#7c3aed" stroke-width="2"/></svg>
+      </div>
+      <div class="kpi">
+        <div class="label">Best surf score</div>
+        <div class="value">8.7</div>
+        <div class="delta down">▼ −0.3 vs last month</div>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,6 12,8 24,7 36,10 48,9 60,12 72,11 84,13 100,12" fill="none" stroke="#ec4899" stroke-width="2"/></svg>
+      </div>
+    </div>
+
+    <div class="panels">
+      <section class="panel" id="conditions">
+        <h2>📊 48-Hour Forecast</h2>
+        <p style="color: var(--muted);">AI-predicted wave conditions with confidence intervals.</p>
+        <div class="chart">
+          <svg viewBox="0 0 600 260" width="100%" height="100%" role="img" aria-label="48 hour forecast chart">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7c3aed" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ec4899"/>
+                <stop offset=".5" stop-color="#8b5cf6"/>
+                <stop offset="1" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,200 C60,180 90,120 150,140 S240,90 300,110 S400,60 450,90 S560,50 600,70 L600,260 L0,260 Z" fill="url(#g1)"/>
+            <path d="M0,200 C60,180 90,120 150,140 S240,90 300,110 S400,60 450,90 S560,50 600,70" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="0" y1="230" x2="600" y2="230" stroke="#e2e8f0" stroke-width="2"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>🔥 Best Times</h2>
+        <ul class="list">
+          <li><span class="when">Tomorrow 7-10 AM</span><span class="cond">Epic · 94% confidence</span></li>
+          <li><span class="when">Tomorrow 4-6 PM</span><span class="cond">Good · 87% confidence</span></li>
+          <li><span class="when">Wed 6-9 AM</span><span class="cond">Good · 82% confidence</span></li>
+          <li><span class="when">Wed 5-7 PM</span><span class="cond">Fair · 71% confidence</span></li>
+          <li><span class="when">Thu 8-11 AM</span><span class="cond">Epic · 91% confidence</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel" id="history" style="margin-top: 20px;">
+      <h2>🕐 Recent Sessions</h2>
+      <table class="t">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Spot</th>
+            <th scope="col" class="n">Wave height</th>
+            <th scope="col" class="n">Duration (min)</th>
+            <th scope="col">Conditions</th>
+            <th scope="col">AI rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nov 28</td><td>Ericeira</td><td class="n">2.1m</td><td class="n">95</td><td>Offshore wind</td><td><span class="tag good">Epic</span></td></tr>
+          <tr><td>Nov 25</td><td>Ericeira</td><td class="n">1.4m</td><td class="n">72</td><td>Cross-shore</td><td><span class="tag ok">Good</span></td></tr>
+          <tr><td>Nov 22</td><td>Ericeira</td><td class="n">1.9m</td><td class="n">110</td><td>Offshore wind</td><td><span class="tag good">Epic</span></td></tr>
+          <tr><td>Nov 18</td><td>Ericeira</td><td class="n">0.8m</td><td class="n">45</td><td>Onshore wind</td><td><span class="tag ok">Fair</span></td></tr>
+          <tr><td>Nov 15</td><td>Ericeira</td><td class="n">1.6m</td><td class="n">88</td><td>Cross-shore</td><td><span class="tag ok">Good</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</main>
+</body>
+</html>

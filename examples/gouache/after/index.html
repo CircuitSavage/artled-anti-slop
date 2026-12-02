@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip &amp; Pot | Who waters what, and when</title>
+<meta name="description" content="Pip &amp; Pot tells each person in the house which plant to water and when. Try the watering rule calculator and the sample app.">
+<link rel="preload" href="../../_shared/fonts/young-serif-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../_shared/fonts/nunito-var.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../media/hero-1600.webp?v=2" imagesrcset="../media/hero-960.webp?v=2 960w, ../media/hero-1600.webp?v=2 1600w, ../media/hero-2560.webp?v=2 2560w" imagesizes="100vw" media="(min-width: 701px) and (orientation: landscape), (min-width: 1101px)">
+<link rel="preload" as="image" href="../media/hero-mobile-1080.webp?v=2" imagesrcset="../media/hero-mobile-720.webp?v=2 720w, ../media/hero-mobile-1080.webp?v=2 1080w" imagesizes="100vw" media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)">
+<link rel="stylesheet" href="../../_shared/vendor/phosphor.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script src="assets/watering.js?v=2"></script>
+<script src="assets/site.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+
+<header class="nav" id="nav">
+  <div class="wrap-wide">
+    <a class="logo" href="index.html" aria-label="Pip and Pot, home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-drop" d="M15 4 C18.6 9, 21 12.2, 21 15.4 a6 6 0 0 1 -12 0 C9 12.2, 11.4 9, 15 4 Z"/><path class="logo-sill" d="M3 24.5 C6.8 20.8, 10.5 20.8, 14.2 24.5 S21.6 28.2, 25.4 24.5" fill="none"/></svg>Pip &amp; Pot</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#rule">The watering rule</a></li>
+      <li><a href="#ideas">How the house works</a></li>
+      <li><a href="#app">The app</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li class="only-menu"><a href="app.html">Open the app</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn btn-leaf btn-sm" href="app.html">Open the app</a>
+      <button class="btn btn-sm menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links"><i class="ph ph-list" aria-hidden="true"></i><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="art" data-parallax>
+      <picture>
+        <source media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="../media/hero-mobile-720.webp?v=2 720w, ../media/hero-mobile-1080.webp?v=2 1080w" sizes="100vw" width="1080" height="1910">
+        <img src="../media/hero-1600.webp?v=2" srcset="../media/hero-960.webp?v=2 960w, ../media/hero-1600.webp?v=2 1600w, ../media/hero-2560.webp?v=2 2560w" sizes="100vw" width="2560" height="1097" fetchpriority="high" alt="A gouache painting of a sunlit cottage glasshouse: bright glass and soft trees on the left, and on the right a child seen from behind in a yellow raincoat watering a shelf of terracotta pots while a cat sleeps on a stool.">
+      </picture>
+    </div>
+    <div class="shimmer" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 id="hero-h">One fern, one name, one Thursday.</h1>
+      <p class="sub">Pip &amp; Pot tells each person in the house which plant to water, and when.</p>
+      <div class="livebar" aria-live="polite">
+        <div class="seg"><span class="k">Fern, medium pot, bright</span><span class="v"><span class="num" id="lb-days">3</span> days between waterings</span></div>
+        <div class="seg hide-sm"><span class="k">Last watered</span><span class="v"><span class="num" id="lb-last">today</span>, next <span class="num" id="lb-next">Thursday</span></span></div>
+        <a class="btn btn-leaf btn-sm" href="#rule">Work out my plant</a>
+      </div>
+      <p class="hero-note">The rule is a stated rule of thumb, not botanical advice. Pip &amp; Pot is fictional, made to demonstrate the artled ruleset. <a href="../before/index.html">See the before version</a>.</p>
+    </div>
+  </section>
+
+  <section id="rule" aria-labelledby="rule-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-drop" aria-hidden="true"></i> The watering rule</span>
+        <h2 id="rule-h">When should I water?</h2>
+        <p>Base days per plant type, multiplied by pot size and light, rounded to half days. A hot day shortens it. Every number is printed below.</p>
+      </div>
+      <div class="inst">
+        <div class="card board rise" id="board">
+          <div class="board-top">
+            <p class="title"><i class="ph ph-drop" aria-hidden="true" style="color: var(--leaf);"></i>The full calculator</p>
+            <a class="btn btn-sm" href="app.html">Open the app</a>
+          </div>
+          <form id="water-form">
+            <div class="tool-grid">
+              <p class="field">
+                <label for="f-plant">Plant type</label>
+                <select id="f-plant" name="plant">
+                  <option value="fern" selected>Fern, about every 3 days</option>
+                  <option value="cactus">Cactus, about every 21 days</option>
+                  <option value="pothos">Pothos, about every 7 days</option>
+                  <option value="basil">Basil, about every 2 days</option>
+                  <option value="peace lily">Peace lily, about every 5 days</option>
+                  <option value="snake plant">Snake plant, about every 14 days</option>
+                </select>
+              </p>
+              <p class="field">
+                <label for="f-pot">Pot size</label>
+                <select id="f-pot" name="pot">
+                  <option value="small">Small, dries faster</option>
+                  <option value="medium" selected>Medium, the baseline</option>
+                  <option value="large">Large, holds water longer</option>
+                </select>
+              </p>
+              <p class="field">
+                <label for="f-light">Light</label>
+                <select id="f-light" name="light">
+                  <option value="low">Low, drinks slower</option>
+                  <option value="bright" selected>Bright, the baseline</option>
+                  <option value="direct">Direct sun, dries faster</option>
+                </select>
+              </p>
+              <p class="field">
+                <label for="f-last">Last watered</label>
+                <input type="date" id="f-last" name="last">
+              </p>
+              <p class="field">
+                <label for="f-city">Today's temperature (optional)</label>
+                <select id="f-city" name="city">
+                  <option selected value="">No city</option>
+                  <option>London, UK</option>
+                  <option>Lisbon, Portugal</option>
+                  <option>Berlin, Germany</option>
+                  <option>Austin, Texas</option>
+                  <option>Sydney, Australia</option>
+                </select>
+              </p>
+              <p class="field">
+                <button class="btn btn-leaf" type="submit"><i class="ph ph-drop" aria-hidden="true"></i>Work it out</button>
+              </p>
+            </div>
+          </form>
+          <div class="result-box" id="tool-result" hidden>
+            <div id="tool-result-box" aria-live="polite"></div>
+            <p class="weather-bit" id="weather-line" hidden>
+              <i class="ph ph-thermometer-simple" aria-hidden="true"></i>
+              <span class="status is-loading" id="weather-status">Fetching today's temperature from open-meteo.com</span>
+              <span class="credit small" id="weather-credit" hidden>Weather data by <a href="https://open-meteo.com" target="_blank" rel="noopener">open-meteo.com</a> (CC BY 4.0)</span>
+            </p>
+            <p class="result-hint">Water when the top of the soil is dry, whatever the rule says. Fingers beat formulas.</p>
+          </div>
+          <p class="credit-line">Rule of thumb by Pip &amp; Pot: base days (fern 3, cactus 21, pothos 7, basil 2, peace lily 5, snake plant 14), pot factor (small 0.85, medium 1, large 1.25), light factor (low 1.15, bright 1, direct 0.85), hot-day cut of 1 day per 5 C over 20 C, never more than half the base. Optional temperature from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, CC BY 4.0.</p>
+        </div>
+        <div class="inst-side">
+          <div class="card panel rise" id="readings">
+            <h3><i class="ph ph-flower" aria-hidden="true"></i>Sample plant on the sill</h3>
+            <dl class="kv">
+              <dt>Plant</dt><dd id="r-plant">Kitchen fern</dd>
+              <dt>Interval</dt><dd id="r-days">3 days</dd>
+              <dt>Owner</dt><dd>Maya</dd>
+              <dt>Next watering</dt><dd id="r-next">Thursday</dd>
+            </dl>
+            <p class="small">Sample data: one plant of the demo household, fixed in the page.</p>
+          </div>
+          <div class="card panel rise">
+            <h3><i class="ph ph-hand-tap" aria-hidden="true"></i>One tap, whole house</h3>
+            <p>Whoever waters it taps Watered once. The next date moves for everyone, with an undo if the tap was a mistake.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ideas" aria-labelledby="ideas-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-users" aria-hidden="true"></i> How the house works</span>
+        <h2 id="ideas-h">Three habits, no arguments.</h2>
+      </div>
+      <div class="concepts">
+        <article class="card concept w7 rise">
+          <i class="ph ph-users-three ico" aria-hidden="true"></i>
+          <h3>Who waters what.</h3>
+          <p>Each plant has one owner chosen when it is added. On the day a plant is due, that name is on its card, so the fern gets watered exactly once.</p>
+        </article>
+        <article class="card concept w5 rise">
+          <i class="ph ph-bell ico" aria-hidden="true"></i>
+          <h3>Reminders with a reason.</h3>
+          <p>The Today list shows the plant, the owner and the stated interval side by side, so a date can always be checked by hand.</p>
+        </article>
+        <article class="card concept w5 rise">
+          <i class="ph ph-drop-half ico" aria-hidden="true"></i>
+          <h3>Drops, not percentages.</h3>
+          <p>Plant detail fills six drop shapes across the interval. A full drop means due today, not "83% hydrated".</p>
+        </article>
+        <article class="card concept w7 rise">
+          <i class="ph ph-house ico" aria-hidden="true"></i>
+          <h3>A house, not an account.</h3>
+          <p>The demo runs entirely in the browser with sample plants. The fictional full product would sync a household, which is what the email link is for.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="artband appband" id="app" aria-labelledby="app-h">
+    <div class="art" data-parallax><img src="../media/sill-1400.webp?v=2" srcset="../media/sill-960.webp?v=2 960w, ../media/sill-1400.webp?v=2 1400w, ../media/sill-2400.webp?v=2 2400w" sizes="100vw" width="2400" height="1029" loading="lazy" alt=""></div>
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-device-mobile" aria-hidden="true"></i> The app</span>
+        <h2 id="app-h">Pockets and kitchens.</h2>
+        <p>The same plants, the same rule and the same owners on a phone you can hand across the kitchen.</p>
+      </div>
+      <div class="bandrow">
+        <div class="glass frame-list rise" id="applist">
+          <ul>
+            <li><i class="ph ph-sun-horizon" aria-hidden="true"></i><div><b>Today list</b><span>Due plants with 56px Watered buttons and an undo.</span></div></li>
+            <li><i class="ph ph-potted-plant" aria-hidden="true"></i><div><b>Plants and detail</b><span>Every pot on one sill, drop progress and the next four dates.</span></div></li>
+            <li><i class="ph ph-users" aria-hidden="true"></i><div><b>Family</b><span>Who owns what, and who is down to one plant.</span></div></li>
+            <li><i class="ph ph-gear-six" aria-hidden="true"></i><div><b>Settings</b><span>Light and dark themes, sample data restored with one tap.</span></div></li>
+          </ul>
+        </div>
+        <div class="glass phone-slot rise">
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <iframe src="app.html?embed=1" title="Pip &amp; Pot app preview, running with sample data" loading="lazy"></iframe>
+              </div>
+            </div>
+            <p class="phone-caption">Sample data. The app itself is a working demo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="actions rise">
+        <a class="btn btn-leaf" href="app.html">Open the app</a>
+        <a class="btn" href="mailto:hello@pipandpot.example?subject=Trying%20the%20Pip%20%26%20Pot%20demo">Ask about the app</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-question" aria-hidden="true"></i> Questions</span>
+        <h2 id="faq-h">Fair questions about Pip &amp; Pot.</h2>
+      </div>
+      <div class="faq rise">
+        <details><summary>How does it decide the next date?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Each plant type starts from base days (fern 3, snake plant 14, and so on). Pot size and light multiply it, a hot day shortens it, and the result rounds to half days. The numbers are printed next to the calculator above, so you can check any date by hand.</p></div></details>
+        <details><summary>Is it botanical advice?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>No. It is a shared shopping-list style rule of thumb that keeps a household consistent. The page always says to check the soil first: if the top is moist, wait.</p></div></details>
+        <details><summary>What if two people water the same fern?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Each plant has one owner at a time and the Today list is shared, so the second person finds the card already done. Tap Undo within a few seconds if it was a mistake.</p></div></details>
+        <details><summary>Does it need an account?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>The demo you are looking at runs entirely in your browser with sample plants, and your changes stay on this device. The fictional full product would sync a household, which is what the email link is for.</p></div></details>
+        <details><summary>Why six plant types?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>They are the six most common houseplants in the sample households, and they span the whole range from basil (2 days) to cactus (21 days). The rule works the same for any type you would add.</p></div></details>
+        <details><summary>Is Pip &amp; Pot real?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>No. Pip &amp; Pot is a fictional product made to demonstrate the artled design ruleset. The rule, the calculator and the demo app work; the company does not exist.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="artband final" aria-labelledby="final-h">
+    <div class="art" data-parallax><img src="../media/hero-1600.webp?v=2" srcset="../media/hero-960.webp?v=2 960w, ../media/hero-1600.webp?v=2 1600w, ../media/hero-2560.webp?v=2 2560w" sizes="100vw" width="2560" height="1097" loading="lazy" alt=""></div>
+    <div class="inner rise">
+      <h2 id="final-h">Hand the watering can on.</h2>
+      <p>Open the demo app, water the sample fern, and imagine the rota on your own sill.</p>
+      <div class="actions">
+        <a class="btn btn-leaf" href="app.html">Open the app</a>
+        <a class="btn" href="mailto:hello@pipandpot.example?subject=More%20about%20Pip%20%26%20Pot">Write to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html" aria-label="Pip and Pot, home"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-drop" d="M15 4 C18.6 9, 21 12.2, 21 15.4 a6 6 0 0 1 -12 0 C9 12.2, 11.4 9, 15 4 Z"/><path class="logo-sill" d="M3 24.5 C6.8 20.8, 10.5 20.8, 14.2 24.5 S21.6 28.2, 25.4 24.5" fill="none"/></svg>Pip &amp; Pot</a>
+      <p class="small">A watering rota for shared houses. Pip &amp; Pot is a fictional product made to demonstrate artled. No households, plants or people shown are real.</p>
+    </div>
+    <div><h4>Site</h4><ul>
+      <li><a href="#rule">The watering rule</a></li>
+      <li><a href="#ideas">How the house works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="app.html">The app</a></li>
+    </ul></div>
+    <div><h4>Data</h4><ul>
+      <li><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a></li>
+      <li><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0 licence</a></li>
+      <li><a href="../before/index.html">Before artled</a></li>
+      <li><a href="mailto:hello@pipandpot.example?subject=Hello%20from%20the%20Pip%20%26%20Pot%20site">hello@pipandpot.example</a></li>
+    </ul></div>
+  </div>
+</footer>
+</body>
+</html>

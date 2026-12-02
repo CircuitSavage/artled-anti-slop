@@ -1,0 +1,8 @@
+# Generator sources stay local (listed in each example's media/CREDITS.md)
+art-src/
+**/media/raw/
+node_modules/
+.DS_Store
+Thumbs.db
+.playwright-mcp/
+_site/

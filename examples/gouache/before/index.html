@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip &amp; Pot — Transform Your Plant Care Journey 🌱</title>
+<style>
+  /* The "before" page: what an unguided agent produces. Do not copy. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0F172A; background: #fff; }
+  img { max-width: 100%; }
+
+  .before-banner {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: #1E1B4B; color: #fff; padding: 14px 20px; font-size: 0.9rem; line-height: 1.5; text-align: center;
+  }
+  .before-banner a { color: #A5B4FC; }
+
+  main { padding-top: 96px; }
+
+  .hero {
+    background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 60%, #06B6D4 100%);
+    color: #fff; text-align: center; padding: 90px 24px 110px;
+  }
+  .hero .pill {
+    display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4);
+    padding: 6px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); margin: 0 0 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { font-size: 1.25rem; max-width: 640px; margin: 0 auto 34px; color: #E0E7FF; }
+  .hero .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 14px 32px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+    text-decoration: none; cursor: pointer; border: 0; font-family: inherit;
+  }
+  .btn-primary { background: #fff; color: #4F46E5; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+  .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+
+  .stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; padding: 48px 24px; }
+  .stat { text-align: center; }
+  .stat .num { font-size: 2.4rem; font-weight: 800; color: #4F46E5; }
+  .stat .lbl { color: #64748B; font-size: 0.95rem; }
+
+  .features, .bento, .testimonials, .steps-sec, .faq-sec, .final-cta { padding: 80px 24px; }
+  .features { background: #F8FAFC; }
+  .section-title { text-align: center; font-size: 2rem; font-weight: 800; margin: 0 0 10px; }
+  .section-sub { text-align: center; color: #64748B; max-width: 560px; margin: 0 auto 44px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1080px; margin: 0 auto; }
+  .card {
+    background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 32px 26px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center;
+  }
+  .card .icon { font-size: 2.4rem; }
+  .card h3 { margin: 12px 0 8px; font-size: 1.15rem; }
+  .card p { color: #64748B; font-size: 0.95rem; margin: 0; }
+
+  .steps-sec { background: #F8FAFC; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1080px; margin: 0 auto; text-align: center; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+    color: #fff; font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+  }
+
+  .bento { background: #fff; }
+  .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 200px); gap: 16px; max-width: 1080px; margin: 0 auto; }
+  .bento-item { border-radius: 16px; padding: 24px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+  .bento-item.span2 { grid-column: span 2; }
+  .b1 { background: #4F46E5; } .b2 { background: #7C3AED; } .b3 { background: #0EA5E9; }
+  .b4 { background: linear-gradient(135deg, #8B5CF6, #EC4899); } .b5 { background: #334155; }
+  .bento-item h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .bento-item p { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+
+  .testimonials { background: #F8FAFC; }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1080px; margin: 0 auto; }
+  .quote { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 26px; }
+  .quote .stars { color: #F59E0B; margin-bottom: 10px; }
+  .quote p { font-style: italic; color: #334155; margin: 0 0 16px; font-size: 0.98rem; }
+  .quote .person { display: flex; gap: 10px; align-items: center; }
+  .quote .avatar {
+    width: 40px; height: 40px; border-radius: 50%; color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  }
+  .quote .person .who { font-size: 0.9rem; }
+  .quote .person .who strong { display: block; }
+  .quote .person .who span { color: #64748B; }
+
+  .faq-sec { background: #fff; }
+  .faq { max-width: 720px; margin: 0 auto; }
+  .faq details { border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq p { color: #64748B; margin: 10px 0 0; }
+
+  .final-cta { background: linear-gradient(135deg, #8B5CF6, #3B82F6); color: #fff; text-align: center; }
+  .final-cta h2 { font-size: 2.2rem; margin: 0 0 12px; }
+  .final-cta p { color: #E0E7FF; margin: 0 0 28px; }
+
+  footer { background: #0F172A; color: #94A3B8; padding: 40px 24px; font-size: 0.9rem; text-align: center; }
+  footer a { color: #A5B4FC; }
+
+  @media (max-width: 860px) {
+    .cards, .steps, .quotes { grid-template-columns: 1fr; }
+    .bento-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+    .bento-item.span2 { grid-column: auto; }
+    .stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="before-banner" role="note">
+  Before artled: a recreation of the generic template AI agents tend to produce from the same prompt. Every number, name and quote on this page is invented on purpose to show the pattern. <a href="../after/index.html">See the artled version</a>
+</div>
+
+<main>
+
+  <section class="hero">
+    <span class="pill">✨ New</span>
+    <h1>Transform Your Plant Care Journey with AI-Powered Smart Reminders 🌱</h1>
+    <p>Pip &amp; Pot leverages cutting-edge AI to seamlessly deliver personalized watering schedules that empower your plants to thrive — effortlessly.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Get Started</a>
+      <a class="btn btn-ghost" href="#">Learn More</a>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="num">100,000+</div><div class="lbl">Happy plants 🪴</div></div>
+    <div class="stat"><div class="num">98%</div><div class="lbl">Survival rate</div></div>
+    <div class="stat"><div class="num">50,000+</div><div class="lbl">Happy families</div></div>
+    <div class="stat"><div class="num">4.9★</div><div class="lbl">Average rating</div></div>
+  </section>
+
+  <section class="features">
+    <h2 class="section-title">Everything You Need to Succeed</h2>
+    <p class="section-sub">Powerful features designed to revolutionize how you care for your plants.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🤖</div>
+        <h3>AI-Powered Insights</h3>
+        <p>Our cutting-edge AI analyzes your plants' needs and delivers actionable insights in real-time.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔔</div>
+        <h3>Smart Reminders</h3>
+        <p>Never forget to water again with intelligent, adaptive notifications tailored to each plant.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Beautiful Analytics</h3>
+        <p>Track growth, health scores, and watering history with stunning, easy-to-read dashboards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-sec">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Get started in three simple steps.</p>
+    <div class="steps">
+      <div><div class="step-num">1</div><h3>Sign Up</h3><p>Create your free account in seconds.</p></div>
+      <div><div class="step-num">2</div><h3>Add Your Plants</h3><p>Scan or search to add your green friends.</p></div>
+      <div><div class="step-num">3</div><h3>Relax</h3><p>We handle the rest — you just water when we say.</p></div>
+    </div>
+  </section>
+
+  <section class="bento">
+    <h2 class="section-title">One Platform, Infinite Possibilities</h2>
+    <p class="section-sub">A bento grid of everything else we could think of.</p>
+    <div class="bento-grid">
+      <div class="bento-item b1 span2"><h3>Family Sharing</h3><p>Invite everyone in your household and sync schedules seamlessly.</p></div>
+      <div class="bento-item b2"><h3>Plant ID 🪴</h3><p>Snap a photo, we name it.</p></div>
+      <div class="bento-item b3"><h3>Weather Sync ☀️</h3><p>Local weather adjusts your schedule automatically.</p></div>
+      <div class="bento-item b4 span2"><h3>Community</h3><p>Join 50,000+ plant lovers sharing tips and wins.</p></div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2 class="section-title">Loved by Everyone</h2>
+    <p class="section-sub">Don't take our word for it — take theirs.</p>
+    <div class="quotes">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"This app completely transformed how our family cares for plants. The AI reminders are spot on!"</p>
+        <div class="person"><div class="avatar" style="background:#7C3AED;">SK</div><div class="who"><strong>Sarah K.</strong><span>Plant Mom of 3</span></div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"I used to kill every plant I touched. Now my monstera is thriving. Game-changer!"</p>
+        <div class="person"><div class="avatar" style="background:#0EA5E9;">JM</div><div class="who"><strong>James M.</strong><span>Recovering Plant Killer</span></div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"The whole family is finally on the same page. No more double-watering the fern!"</p>
+        <div class="person"><div class="avatar" style="background:#334155;">LT</div><div class="who"><strong>Lisa T.</strong><span>Busy Mom</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sec">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is Pip &amp; Pot free?</summary>
+        <p>Yes! The basic plan is free forever. Premium unlocks AI insights and unlimited plants.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>Creating an account takes seconds and unlocks family sharing across devices.</p>
+      </details>
+      <details>
+        <summary>What devices are supported?</summary>
+        <p>iOS, Android, and web — your data syncs seamlessly across all of them.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2>Ready to Transform Your Plant Care?</h2>
+    <p>Join 100,000+ happy plants today.</p>
+    <a class="btn btn-primary" href="#">Get Started Free</a>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Pip &amp; Pot. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="../after/index.html">See the artled version</a></p>
+</footer>
+
+</body>
+</html>

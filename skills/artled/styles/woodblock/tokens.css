@@ -1,0 +1,23 @@
+/* artled Woodblock tokens. Light paper site; apps also ship [data-theme="dark"].
+   Fonts: Shippori Mincho (display, 600/800) and Source Serif 4 (text). Sample --paper from your print. */
+:root {
+  --paper: #EDE3CF;     /* page background, matched to the print's paper (WB3) */
+  --surface: #F6EFE0;
+  --sumi: #1E1C1A;      /* text: 13.34:1 on paper */
+  --muted: #5A5246;     /* 6.04:1 on paper */
+  --indigo: #24406B;    /* primary: 8.16:1 on paper; paper on indigo 9.08:1 */
+  --on-indigo: #F6EFE0;
+  --vermilion: #A8361F; /* one accent per screen: 5.13:1 on paper */
+  --keyline: rgba(36, 64, 107, .35);
+  --register: 4px 4px 0 rgba(36, 64, 107, .15);
+  --radius: 4px;
+  --display: "Shippori Mincho", "Source Serif 4", Georgia, serif;
+  --text: "Source Serif 4", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #151A26; --surface: #1C2232; --sumi: #EDE3CF; --muted: #B3AA98;
+  --indigo: #8FB0E0; --on-indigo: #151A26; --vermilion: #F08A6E;
+  --keyline: rgba(143, 176, 224, .35); --register: 4px 4px 0 rgba(0, 0, 0, .35); color-scheme: dark;
+}

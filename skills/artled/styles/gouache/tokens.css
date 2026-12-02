@@ -1,0 +1,23 @@
+/* artled Gouache tokens. Light site; apps also ship [data-theme="dark"].
+   Fonts: Young Serif (display) and Nunito (body). Bright fills always carry bark text (GO3). */
+:root {
+  --bg: #EEF1E4;        /* sage cream, sampled from the painting's light */
+  --surface: #FAFBF5;
+  --bark: #2B241C;      /* text: 13.37:1 on bg */
+  --muted: #5B5447;     /* 6.54:1 on bg, 7.20:1 on surface */
+  --leaf: #2F6B3A;      /* primary: 5.58:1 on bg; surface on leaf 6.14:1 */
+  --on-leaf: #FAFBF5;
+  --terracotta: #E07A55; --terracotta-text: #A8432A; /* bark on fill 5.16:1; text 5.24:1 */
+  --butter: #F2C94C;    /* highlight fill: bark on it 9.65:1 */
+  --glass: rgba(250, 251, 245, .72);
+  --shadow: 0 10px 30px -12px rgba(43, 36, 28, .25);
+  --radius-card: 24px; --radius-pill: 999px;
+  --display: "Young Serif", Georgia, serif;
+  --body: "Nunito", system-ui, sans-serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #1E2219; --surface: #262B20; --bark: #EEF1E4; --muted: #B4B8A6;
+  --leaf: #8CC98F; --on-leaf: #1E2219; --glass: rgba(30, 34, 25, .72);
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, .5); color-scheme: dark;
+}

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quire app demo | Drafts</title>
+<meta name="description" content="The fictional Quire writing app demo: drafts in a table, an editor at reading width with live counts and flags, delete with undo, and an export dialog. Sample data is labelled.">
+<link rel="preload" href="../../_shared/fonts/shippori-mincho-600.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../_shared/fonts/source-serif-var.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../media/room-1400.webp?v=2">
+<link rel="stylesheet" href="../../_shared/vendor/phosphor.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=17">
+<script src="assets/site.js?v=2" defer></script>
+<script src="assets/app.js?v=3" defer></script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="appbar" id="appbar">
+  <div class="appbar-in">
+    <a class="logo" href="index.html" aria-label="Quire, back to the site"><svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-crane" d="M4 22 L15 5 L26 22 M15 5 L11 13 M15 5 L19 13 M4 22 L15 16 L26 22"/><path class="logo-wing" d="M15 5 L18.4 10.6 L15 9.4 L11.6 10.6 Z"/></svg>Quire</a>
+    <nav class="appnav" aria-label="App sections">
+      <a href="#drafts" aria-current="true">Drafts</a>
+    </nav>
+    <div class="appbar-right">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false">
+        <i class="ph ph-moon-stars" aria-hidden="true"></i><span class="t-label hide-xs">Night</span>
+      </button>
+      <button class="icon-btn" id="new-draft" type="button">
+        <i class="ph ph-file-plus" aria-hidden="true"></i><span class="hide-xs">New draft</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="banner" aria-hidden="true">
+  <img src="../media/room-1400.webp?v=2" srcset="../media/room-960.webp?v=2 960w, ../media/room-1400.webp?v=2 1400w, ../media/room-2400.webp?v=2 2400w" sizes="100vw" width="2400" height="1029" fetchpriority="high" alt="">
+  <div class="banner-in">
+    <p class="kicker mono">Demo mode</p>
+    <p class="banner-h">The writing room</p>
+  </div>
+</div>
+
+<div class="app-note">Quire is a fictional product made to demonstrate artled. Drafts persist only in this browser. Sample documents are labelled below.</div>
+
+<div class="app-shell">
+  <nav class="rail" aria-label="Sections">
+    <p class="rail-title">Quire</p>
+    <ul>
+      <li><a href="#drafts" data-panel="drafts" aria-current="true"><i class="ph ph-note" aria-hidden="true"></i><span class="lbl">Drafts</span></a></li>
+      <li><a href="#published" data-panel="published"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i><span class="lbl">Published</span></a></li>
+      <li><a href="#notes" data-panel="notes"><i class="ph ph-notebook" aria-hidden="true"></i><span class="lbl">Notes</span></a></li>
+      <li><a href="#settings" data-panel="settings"><i class="ph ph-gear" aria-hidden="true"></i><span class="lbl">Settings</span></a></li>
+    </ul>
+    <p class="rail-note">Quire is a fictional product made to demonstrate artled. Drafts persist only in this browser.</p>
+  </nav>
+
+  <main class="main" id="main">
+
+    <section id="drafts" class="panel" aria-labelledby="drafts-h">
+      <div class="page-head">
+        <h1 id="drafts-h">Drafts</h1>
+        <span class="sample-label" id="sample-flag"><i class="ph ph-info" aria-hidden="true"></i>Sample data</span>
+      </div>
+
+      <div class="card" style="padding: 6px 18px 16px;">
+        <div class="scroll-x">
+          <table class="docs">
+            <caption class="sr-only">Your drafts with word counts and last-updated dates. Sample data for this demo.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col" class="num">Words</th>
+                <th scope="col" class="num">Read time</th>
+                <th scope="col">Updated</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="doc-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 2.2rem;">Editor</h2>
+      <div class="editor-grid">
+        <div>
+          <div class="editor-pane">
+            <label class="sr-only" for="doc-title">Draft title</label>
+            <input type="text" id="doc-title" class="doc-title-input" placeholder="Draft title">
+            <label class="tool-label" for="doc-body" style="display: block; font-size: .78rem; color: var(--muted); margin: 12px 0 6px;">Draft text. The counts beside the editor follow along.</label>
+            <textarea id="doc-body" placeholder="Write here. The counts beside the editor follow along."></textarea>
+            <div class="editor-meta" id="editor-meta" aria-live="polite"></div>
+          </div>
+          <div class="editor-foot">
+            <button class="btn btn-sm" type="button" id="save-draft">Save draft</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-export><i class="ph ph-download-simple" aria-hidden="true"></i>Export</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="delete-draft"><i class="ph ph-trash" aria-hidden="true"></i>Delete draft</button>
+          </div>
+        </div>
+
+        <aside class="editor-side" role="complementary" aria-label="Draft statistics">
+          <div class="panel">
+            <h3><i class="ph ph-timer" aria-hidden="true"></i>This draft</h3>
+            <p class="mist small" style="margin: 0 0 10px;">Counted in your browser at 238 wpm.</p>
+            <div id="editor-stats" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="undo-bar" id="undo-bar" hidden>
+        <p id="undo-msg"></p>
+        <button class="btn btn-sm" type="button" id="undo-btn">Undo delete</button>
+      </div>
+    </section>
+
+    <section id="published" class="panel" aria-labelledby="published-h" hidden>
+      <div class="page-head">
+        <h2 id="published-h" class="page-title">Published</h2>
+        <span class="sample-label"><i class="ph ph-info" aria-hidden="true"></i>Sample data</span>
+      </div>
+      <div class="card" style="padding: 6px 18px 16px;">
+        <div class="scroll-x">
+          <table class="docs">
+            <caption class="sr-only">Pieces this demo marks as published. Sample data.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col" class="num">Words</th>
+                <th scope="col">Sent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">What I stopped carrying</th><td class="num">1,240</td><td>18 Nov 2026</td></tr>
+              <tr><th scope="row">Issue 12: on handwriting</th><td class="num">880</td><td>4 Nov 2026</td></tr>
+              <tr><th scope="row">Notes from a slow week</th><td class="num">1,912</td><td>21 Oct 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="mist small" style="margin-top: 14px; max-width: 66ch;">Sample data. Nothing was sent, because there is no sending. In this demo, "published" means exported as a file.</p>
+    </section>
+
+    <section id="notes" class="panel" aria-labelledby="notes-h" hidden>
+      <div class="page-head">
+        <h2 id="notes-h" class="page-title">Notes</h2>
+        <span class="sample-label"><i class="ph ph-info" aria-hidden="true"></i>Sample data</span>
+      </div>
+      <div class="card" style="padding: 6px 18px 16px;">
+        <div class="scroll-x">
+          <table class="docs">
+            <caption class="sr-only">Short notes kept beside drafts. Sample data.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Note</th>
+                <th scope="col" class="num">Words</th>
+                <th scope="col">Updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Crane migration, for the December essay</th><td class="num">96</td><td>30 Nov 2026</td></tr>
+              <tr><th scope="row">Titles for issue 13</th><td class="num">34</td><td>28 Nov 2026</td></tr>
+              <tr><th scope="row">Reading speed sources to check</th><td class="num">58</td><td>27 Nov 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="mist small" style="margin-top: 14px; max-width: 66ch;">Sample data. Notes in the real product would be short plain-text fragments; the demo keeps them read-only.</p>
+    </section>
+
+    <section id="settings" class="panel" aria-labelledby="settings-h" hidden>
+      <div class="page-head">
+        <h2 id="settings-h" class="page-title">Settings</h2>
+      </div>
+      <div class="editor-grid">
+        <div>
+          <h2 style="font-size: 1.15rem;">What this demo stores</h2>
+          <p style="max-width: 60ch; color: var(--muted);">Two things: your theme choice and, if you press Save draft, the draft text in the editor. Both live in this browser's local storage, wrapped in try/catch, so a browser that blocks storage simply runs in-memory for the session.</p>
+          <h2 style="font-size: 1.15rem; margin-top: 1.4rem;">Reading speed</h2>
+          <p style="max-width: 60ch; color: var(--muted);">Reading time is estimated at 238 words per minute everywhere in the demo. This screen is where a real product would let you change it.</p>
+          <h2 style="font-size: 1.15rem; margin-top: 1.4rem;">Account</h2>
+          <p style="max-width: 60ch; color: var(--muted);">There is none. Quire is a fictional product made to demonstrate artled, and this demo never sends anything anywhere.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<dialog class="sheet" id="export-dialog" aria-labelledby="exp-h">
+  <h2 id="exp-h"><i class="ph ph-download-simple" aria-hidden="true"></i>Export options</h2>
+  <p>Choose a format. The file is built in your browser from the current draft.</p>
+  <form method="dialog" id="export-form">
+    <fieldset>
+      <legend>Format</legend>
+      <label class="opt"><input type="radio" name="fmt" value="md" checked> Markdown <span class="ext">.md</span></label>
+      <label class="opt"><input type="radio" name="fmt" value="html"> HTML <span class="ext">.html</span></label>
+      <label class="opt"><input type="radio" name="fmt" value="txt"> Plain text <span class="ext">.txt</span></label>
+    </fieldset>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" type="submit" value="cancel">Cancel</button>
+      <button class="btn" type="button" id="export-do">Download the file</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="delete-dialog" aria-labelledby="del-h">
+  <h2 id="del-h"><i class="ph ph-trash" aria-hidden="true"></i>Delete a draft</h2>
+  <p id="del-q">Type the draft's name to confirm the delete.</p>
+  <form method="dialog" id="delete-form">
+    <label for="del-input">Draft name</label>
+    <input type="text" id="del-input" autocomplete="off">
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" type="submit" value="cancel">Keep the draft</button>
+      <button class="btn btn-vermilion" type="button" id="del-confirm">Delete it</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/draft.js?v=2"></script>
+</body>
+</html>

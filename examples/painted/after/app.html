@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell app | Today's windows</title>
+<meta name="description" content="The Tidewell app: today's best surf hours, the 48-hour forecast and your session log for one bay, on live Open-Meteo data.">
+<link rel="preload" href="../../_shared/fonts/plus-jakarta-var.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../_shared/fonts/jetbrains-mono-var.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../media/pool-1400.webp?v=1" as="image">
+<link rel="stylesheet" href="../../_shared/vendor/phosphor.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=5">
+<script src="assets/site.js?v=2" defer></script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="appbar" id="appbar">
+  <div class="appbar-in">
+    <a class="logo" href="index.html" aria-label="Tidewell, back to the site"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-tide" d="M3 17.5 C6.2 13.4, 9.4 13.4, 12.5 17.5 S18.8 21.6, 21.9 17.5" fill="none"/><circle class="logo-sun" cx="15" cy="8.2" r="4.2"/></svg>Tidewell</a>
+    <nav class="appnav" aria-label="App sections">
+      <a href="#today" aria-current="page">Today</a>
+      <a href="#hours">Hours</a>
+      <a href="#log">Sessions</a>
+    </nav>
+    <div class="appbar-right">
+      <button class="btn btn-ghost btn-sm" type="button" id="theme-btn" aria-pressed="false" aria-label="Switch to the light theme"><i class="ph ph-sun" aria-hidden="true"></i><span class="hide-xs">Light</span></button>
+      <button class="btn btn-ghost btn-sm" type="button" id="settings-btn" aria-haspopup="dialog"><i class="ph ph-gear-six" aria-hidden="true"></i><span class="hide-xs">Settings</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="banner" aria-hidden="true">
+  <img src="../media/pool-1400.webp?v=1" srcset="../media/pool-960.webp?v=1 960w, ../media/pool-1400.webp?v=1 1400w, ../media/pool-2400.webp?v=1 2400w" sizes="100vw" width="2400" height="1029" fetchpriority="high" alt="">
+  <div class="banner-in">
+    <p class="kicker mono" id="banner-date">–</p>
+    <h1 class="banner-h">Today's windows</h1>
+    <p class="banner-status mono" id="banner-status" aria-live="polite">Connecting to Open-Meteo…</p>
+  </div>
+</div>
+
+<main id="main">
+  <div class="app-note">Tidewell is a fictional product made to demonstrate artled. Forecast data is real, from Open-Meteo.</div>
+
+  <section id="today" class="wrap" aria-labelledby="today-h">
+    <div class="head rise">
+      <span class="kicker"><i class="ph ph-clock" aria-hidden="true"></i> Best hours</span>
+      <h2 id="today-h">When the bay says go.</h2>
+      <p>Hours are scored from the live forecast: height near 1.4 to 2.5 m, period 10 s or more, wind under 20 km/h and least onshore. Above 75 counts as best.</p>
+    </div>
+    <div class="win-grid" id="win-grid">
+      <div class="card win skel-card" aria-hidden="true"><div class="row skeleton"></div><div class="row skeleton"></div><div class="row skeleton"></div></div>
+      <div class="card win skel-card" aria-hidden="true"><div class="row skeleton"></div><div class="row skeleton"></div><div class="row skeleton"></div></div>
+      <div class="card win skel-card" aria-hidden="true"><div class="row skeleton"></div><div class="row skeleton"></div><div class="row skeleton"></div></div>
+    </div>
+    <div class="state wide" id="today-error" hidden>
+      <i class="ph ph-warning" aria-hidden="true"></i>
+      <span>The forecast feed did not answer, so today's windows cannot be computed. Retry, or read the raw hours below.</span>
+      <button class="btn btn-ghost btn-sm" type="button" id="today-retry"><i class="ph ph-arrow-clockwise" aria-hidden="true"></i>Try again</button>
+    </div>
+  </section>
+
+  <section id="hours" class="wrap" aria-labelledby="hours-h">
+    <div class="head rise">
+      <span class="kicker"><i class="ph ph-chart-line-up" aria-hidden="true"></i> Hourly</span>
+      <h2 id="hours-h">Every hour, as the model sees it.</h2>
+      <p>From the live 48-hour forecast, in your chosen units. Blank cells mean the model returned no value for that hour.</p>
+    </div>
+    <div class="inst">
+      <div class="card board rise" id="app-board" aria-busy="true">
+        <div class="board-top">
+          <p class="title" id="app-board-title"><span class="dot off" aria-hidden="true"></span>Loading hours…</p>
+          <p class="mono mist small" id="app-updated">–</p>
+        </div>
+        <svg id="app-chart" class="app-chart" viewBox="0 0 640 160" preserveAspectRatio="none" role="img" aria-label="Swell height, next 48 hours"><defs><linearGradient id="swell-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A65" stop-opacity=".34"/><stop offset="1" stop-color="#FF8A65" stop-opacity="0"/></linearGradient></defs>
+          <line x1="0" y1="152" x2="640" y2="152" class="chart-base"/>
+          <path id="app-chart-area" d="" fill="none"/>
+          <path id="app-chart-line" d="" fill="none"/>
+        </svg>
+        <p class="chart-axis mono"><span id="app-axis-l">–</span><span id="app-axis-r">–</span></p>
+        <div class="scroll-x">
+          <table class="t hours" id="hours-table">
+            <caption class="sr-only">Hourly forecast for the bay</caption>
+            <thead><tr>
+              <th scope="col">Time</th>
+              <th scope="col" class="n">Height (m)</th>
+              <th scope="col" class="n">Period (s)</th>
+              <th scope="col" class="n">Swell (m)</th>
+              <th scope="col">Direction</th>
+              <th scope="col">Wind</th>
+            </tr></thead>
+            <tbody id="hours-body">
+              <tr class="skeleton-row" aria-hidden="true"><td colspan="6"><div class="row skeleton"></div></td></tr>
+              <tr class="skeleton-row" aria-hidden="true"><td colspan="6"><div class="row skeleton"></div></td></tr>
+              <tr class="skeleton-row" aria-hidden="true"><td colspan="6"><div class="row skeleton"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="state" id="hours-error" hidden>
+          <i class="ph ph-warning" aria-hidden="true"></i>
+          <span>The hourly table did not load.</span>
+          <button class="btn btn-ghost btn-sm" type="button" id="hours-retry"><i class="ph ph-arrow-clockwise" aria-hidden="true"></i>Try again</button>
+        </div>
+        <p class="mist small credit-line">Data: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, CC BY 4.0. Best-hour rule is Tidewell's own, stated above.</p>
+      </div>
+      <div class="inst-side">
+        <div class="card panel rise" id="app-now">
+          <h3><i class="ph ph-compass" aria-hidden="true"></i>Right now</h3>
+          <dl class="kv">
+            <dt>Wave height</dt><dd id="ar-h">–</dd>
+            <dt>Swell period</dt><dd id="ar-p">–</dd>
+            <dt>Wave direction</dt><dd id="ar-d">–</dd>
+            <dt>Wind</dt><dd id="ar-w">–</dd>
+          </dl>
+        </div>
+        <div class="card panel rise">
+          <h3><i class="ph ph-gauge" aria-hidden="true"></i>Scoring</h3>
+          <dl class="kv">
+            <dt>Height band</dt><dd>1.4 to 2.5 m</dd>
+            <dt>Period floor</dt><dd>10 s</dd>
+            <dt>Wind cap</dt><dd>20 km/h</dd>
+            <dt>Best threshold</dt><dd>75 / 100</dd>
+          </dl>
+          <p class="mist small">Fixed bands, applied to every daylight hour. The score prints on each window card.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="log" class="wrap" aria-labelledby="log-h">
+    <div class="head rise">
+      <span class="kicker"><i class="ph ph-notebook" aria-hidden="true"></i> My sessions</span>
+      <h2 id="log-h">Sessions you have logged.</h2>
+      <p class="sample-note"><i class="ph ph-info" aria-hidden="true"></i>Sample data: these sessions are fixed illustrations for the demo. None of them is a real surf.</p>
+    </div>
+    <div class="card rise">
+      <div class="scroll-x">
+        <table class="t log">
+          <caption class="sr-only">My sessions, sample data</caption>
+          <thead><tr>
+            <th scope="col">Date</th>
+            <th scope="col">Time</th>
+            <th scope="col" class="n">Height (m)</th>
+            <th scope="col" class="n">Period (s)</th>
+            <th scope="col">Board</th>
+            <th scope="col">Note</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">Sat 21 Nov</th><td>07:20</td><td class="n">1.6</td><td class="n">11.8</td><td>7'2" pin</td><td>Lefts off the point, empty at dawn.</td></tr>
+            <tr><th scope="row">Sun 22 Nov</th><td>16:45</td><td class="n">1.1</td><td class="n">9.2</td><td>5'10" quad</td><td>Windswell, fun drops, out by dark.</td></tr>
+            <tr><th scope="row">Thu 26 Nov</th><td>06:55</td><td class="n">2.0</td><td class="n">12.4</td><td>7'2" pin</td><td>Long lines, one long right.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mist small log-note">Sample data is fixed in the page and never changes: the same three sessions for every visitor.</p>
+    </div>
+  </section>
+</main>
+
+<div class="dialog-backdrop" id="settings-backdrop" hidden></div>
+<div class="dialog" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-h" hidden>
+  <div class="dialog-in">
+    <div class="dialog-top">
+      <h2 id="settings-h"><i class="ph ph-gear-six" aria-hidden="true"></i>Settings</h2>
+      <button class="btn btn-ghost btn-sm" type="button" id="settings-close" aria-label="Close settings"><i class="ph ph-x" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="field">
+      <legend id="units-legend">Wave height units</legend>
+      <div class="seg-toggle" role="radiogroup" aria-labelledby="units-legend">
+        <button type="button" role="radio" aria-checked="true" data-units="m" id="u-m">Metres</button>
+        <button type="button" role="radio" aria-checked="false" data-units="ft" id="u-ft" tabindex="-1">Feet</button>
+      </div>
+      <p class="hint" id="units-hint">Applies to every height on this page, chart and table alike.</p>
+    </fieldset>
+    <p class="hint">Theme is on the top bar. Tidewell keeps these choices in this browser only.</p>
+    <div class="dialog-foot">
+      <button class="btn btn-cream" type="button" id="settings-done">Done</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot app-foot">
+  <div class="wrap">
+    <p class="small">Tidewell is a fictional product made to demonstrate artled. Forecast data is real, from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0).</p>
+    <p class="small"><a href="index.html">Back to the site</a></p>
+  </div>
+</footer>
+</body>
+</html>

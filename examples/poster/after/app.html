@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ampline app | Grid carbon intensity and appliance timing</title>
+<meta name="description" content="The Ampline dashboard: live GB grid carbon intensity, the 48-hour forecast, the generation mix and an appliance planner with sample data.">
+<link rel="preload" href="../../_shared/fonts/josefin-sans-var.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../_shared/fonts/public-sans-var.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../media/estate-1400.webp?v=2">
+<link rel="stylesheet" href="../../_shared/vendor/phosphor.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/app.css?v=11">
+<script>
+  // Apply the saved theme before first paint (dark by default, U9: both themes ship).
+  (function () {
+    try {
+      var t = localStorage.getItem("amp-theme");
+      if (!t) t = "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+    if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");
+  })();
+</script>
+</head>
+<body class="app-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="app">
+
+  <div class="topbar">
+    <a class="logo" href="index.html" aria-label="Ampline, back to the site">
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+        <g class="ray" fill="none" stroke-linecap="round">
+          <path d="M14 15 L6 5"/><path d="M14 15 L11 3"/><path d="M14 15 L14 2"/><path d="M14 15 L17 3"/><path d="M14 15 L22 5"/>
+        </g>
+        <g class="sky"><rect x="2" y="18" width="8" height="2"/><rect x="5" y="22" width="5" height="2"/><rect x="12" y="20" width="8" height="2"/><rect x="17" y="24" width="6" height="2"/></g>
+      </svg><span>Ampline</span>
+    </a>
+    <span class="mode-tag">Demo</span>
+    <span class="spacer"></span>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to the light theme"><i class="ph ph-sun" aria-hidden="true"></i><span>Light</span></button>
+    <button class="acct" type="button" id="acct-btn" aria-label="Account (not built in this demo)"><i class="ph ph-user" aria-hidden="true"></i><span>Account (not built)</span></button>
+  </div>
+
+  <!-- Poster banner cut from the estate art (app-harmony.md), dark scrim, theme-independent. -->
+  <div class="banner">
+    <img src="../media/estate-1400.webp?v=2" srcset="../media/estate-960.webp?v=2 960w, ../media/estate-1400.webp?v=2 1400w, ../media/estate-2400.webp?v=2 2400w" sizes="100vw" width="2400" height="1029" fetchpriority="high" alt="">
+    <div class="banner-in">
+      <p class="kicker">Great Britain · live</p>
+      <h1 class="banner-h">Today</h1>
+      <p class="banner-status" id="banner-status" aria-live="polite">Connecting to the Carbon Intensity API…</p>
+    </div>
+  </div>
+
+  <nav class="sidenav" aria-label="App sections">
+    <ul id="side-list">
+      <li><a href="#view-today" data-view="today" aria-current="page"><i class="ph ph-pulse" aria-hidden="true"></i>Today</a></li>
+      <li><a href="#view-forecast" data-view="forecast"><i class="ph ph-chart-line" aria-hidden="true"></i>Forecast</a></li>
+      <li><a href="#view-appliances" data-view="appliances"><i class="ph ph-washing-machine" aria-hidden="true"></i>Appliances</a></li>
+      <li><a href="#view-settings" data-view="settings"><i class="ph ph-gear" aria-hidden="true"></i>Settings<span class="soon" title="Settings are placeholders in this demo">Demo</span></a></li>
+    </ul>
+    <div class="foot">
+      <span>Grid data: <a class="link" href="https://carbonintensity.org.uk" rel="noopener">Carbon Intensity API</a> (NESO, CC BY 4.0)</span>
+      <span>Ampline is fictional. Household data is sample data.</span>
+    </div>
+  </nav>
+
+  <main class="main" id="main">
+
+    <!-- ===================== TODAY ===================== -->
+    <div class="view on" id="view-today" role="tabpanel" aria-labelledby="v-today-h">
+      <div class="page-head">
+        <h2 id="v-today-h" class="page-title">Today</h2>
+        <div class="segctl" role="group" aria-label="Forecast period">
+          <button type="button" data-period="24" aria-pressed="true">24h</button>
+          <button type="button" data-period="48" aria-pressed="false">48h</button>
+        </div>
+        <span class="updated"><span class="dot off" id="today-dot" aria-hidden="true"></span><span id="today-state">Connecting…</span></span>
+      </div>
+
+      <div class="board">
+        <!-- Main metric (U11, PO5): unit, period, comparison. -->
+        <div class="tile span-4" data-live="metric-tile">
+          <h2>Grid carbon intensity</h2>
+          <p class="sub" id="metric-state">Connecting to the Carbon Intensity API…</p>
+          <div class="metric" id="metric-ready" hidden>
+            <p class="big"><span data-live="m-now">–</span><small>gCO₂/kWh</small></p>
+            <p class="index-line"><span class="swatch" data-live="m-swatch" aria-hidden="true"></span><span data-live="m-index">–</span></p>
+            <div class="ctx">
+              <div><span class="k">Period</span><span class="v" data-live="m-period">–</span></div>
+              <div><span class="k">vs 48h avg</span><span class="v" data-live="m-vs">–</span></div>
+            </div>
+            <p class="window">
+              <span class="k">Next cleaner window</span>
+              <span class="v mono" data-live="m-window">–</span>
+              <span class="rule muted">Lowest-average 2-hour window in the next 24h.</span>
+            </p>
+          </div>
+          <div class="state" id="metric-error" hidden>
+            <i class="ph ph-warning" aria-hidden="true"></i>
+            <span class="msg">Could not reach the Carbon Intensity API.</span>
+            <span class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="retry-main"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Try again</button></span>
+          </div>
+        </div>
+
+        <!-- 48h forecast chart (U6): axes, units, gridlines, band colouring, now marker, tooltips. -->
+        <div class="tile span-8">
+          <h2>Carbon intensity forecast</h2>
+          <p class="sub">gCO₂/kWh by half-hour, coloured by the API's index band. Hover or focus a point for the exact period.</p>
+          <div class="chart" id="forecast-chart" role="img" aria-label="Carbon intensity forecast chart, described by the table below">
+            <div class="state" data-chart="loading"><i class="ph ph-broadcast" aria-hidden="true"></i><span class="msg">Loading the 48-hour forecast…</span></div>
+            <div class="state" data-chart="error" hidden>
+              <i class="ph ph-warning" aria-hidden="true"></i>
+              <span class="msg">The forecast could not be loaded.</span>
+              <span class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="retry-forecast"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Try again</button></span>
+            </div>
+          </div>
+          <p class="legend" id="band-legend" hidden>
+            <span class="li"><span class="sw" style="background:var(--band-vlow)"></span>very low</span>
+            <span class="li"><span class="sw" style="background:var(--band-low)"></span>low</span>
+            <span class="li"><span class="sw" style="background:var(--band-mod)"></span>moderate</span>
+            <span class="li"><span class="sw" style="background:var(--band-high)"></span>high</span>
+            <span class="li"><span class="sw" style="background:var(--band-vhigh)"></span>very high</span>
+          </p>
+        </div>
+
+        <!-- Generation mix: ranked horizontal bars, percentages, not a pie. -->
+        <div class="tile span-6" data-live="gen-tile">
+          <h2>Generation mix</h2>
+          <p class="sub">Share of GB generation this half hour. <span id="gen-when"></span></p>
+          <div class="state" data-gen="loading"><i class="ph ph-broadcast" aria-hidden="true"></i><span class="msg">Loading the generation mix…</span></div>
+          <div class="state" data-gen="error" hidden>
+            <i class="ph ph-warning" aria-hidden="true"></i>
+            <span class="msg">The generation mix could not be loaded.</span>
+            <span class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="retry-gen"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Try again</button></span>
+          </div>
+          <div class="mix" data-gen="ready" hidden></div>
+          <p class="legend muted" style="margin-top:10px">One series, ranked by share. Data: Carbon Intensity API.</p>
+        </div>
+
+        <!-- Appliance planner: sample data, grams saved with calculation stated. -->
+        <div class="tile span-6" id="planner-tile">
+          <div class="plan-head-row">
+            <div>
+              <h2>Appliance planner</h2>
+              <p class="sub">Each run is scheduled into its cleanest 2-hour window.</p>
+            </div>
+            <span class="sample-inline">Sample data</span>
+          </div>
+          <div class="plan" id="plan-list"></div>
+          <p class="plan-note">Grams saved = (intensity at the usual start time − window average intensity) × kWh per run. Computed from the live forecast; appliance kWh figures are sample data.</p>
+          <div class="dialog-actions" style="margin-top:16px">
+            <button class="btn btn-gold btn-sm" type="button" id="add-appliance-btn"><i class="ph ph-plus" aria-hidden="true"></i>Add appliance</button>
+          </div>
+        </div>
+
+        <!-- Next hours table (U3): sortable, direction shown, keyboard reachable. -->
+        <div class="tile span-12" id="hours-tile">
+          <h2>Next hours</h2>
+          <p class="sub">Half-hour periods from now. Sort by time or intensity with the arrow keys.</p>
+          <div class="table-wrap" style="border:0">
+            <table class="hours" id="hours-table">
+              <caption class="sr-only">Half-hour forecast periods, sortable by start time and intensity</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-sort-wrap="time" aria-sort="ascending"><button class="sort" type="button" data-sort="time">Start<i class="ph ph-caret-up" aria-hidden="true"></i></button></th>
+                  <th scope="col">End</th>
+                  <th scope="col" data-sort-wrap="intensity" aria-sort="none"><button class="sort" type="button" data-sort="intensity">gCO₂/kWh<i class="ph ph-caret-up-down" aria-hidden="true"></i></button></th>
+                  <th scope="col">Index</th>
+                </tr>
+              </thead>
+              <tbody data-tbody="hours"></tbody>
+            </table>
+          </div>
+          <div class="state" data-hours="loading" hidden><i class="ph ph-broadcast" aria-hidden="true"></i><span class="msg">Loading the next hours…</span></div>
+          <div class="state" data-hours="error" hidden>
+            <i class="ph ph-warning" aria-hidden="true"></i>
+            <span class="msg">The next-hours table could not be loaded.</span>
+            <span class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="retry-hours"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Try again</button></span>
+          </div>
+          <p class="legend muted">Times are in Europe/London local time. "Settled" rows carry the actual figure; the rest are forecast.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== FORECAST view ===================== -->
+    <div class="view" id="view-forecast" role="tabpanel" aria-labelledby="v-forecast-h">
+      <div class="page-head">
+        <h2 id="v-forecast-h" class="page-title">Forecast</h2>
+        <span class="updated"><span class="dot off" id="fc-dot" aria-hidden="true"></span><span id="fc-state">Connecting…</span></span>
+      </div>
+      <div class="board">
+        <div class="tile span-12">
+          <h2>48-hour outlook</h2>
+          <p class="sub">The same chart as Today, with the full window and the cleaner window marked. Values are in the next-hours table on the Today view.</p>
+          <div class="chart" id="forecast-chart2" role="img" aria-label="48-hour carbon intensity forecast with cleaner windows marked; values available in the next hours table">
+          </div>
+          <p class="legend" id="band-legend2"></p>
+        </div>
+        <div class="tile span-12">
+          <h2>Cleaner windows, next 24 hours</h2>
+          <p class="sub">The five lowest-average 2-hour windows, computed from the live forecast.</p>
+          <div class="table-wrap" style="border:0">
+            <table class="hours">
+              <caption class="sr-only">Lowest-average 2-hour windows in the next 24 hours</caption>
+              <thead><tr><th scope="col">Window</th><th scope="col" class="num">Avg gCO₂/kWh</th><th scope="col">Index at start</th></tr></thead>
+              <tbody data-tbody="windows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== APPLIANCES view ===================== -->
+    <div class="view" id="view-appliances" role="tabpanel" aria-labelledby="v-appliances-h">
+      <div class="page-head">
+        <h2 id="v-appliances-h" class="page-title">Appliances</h2>
+      </div>
+      <div class="board">
+        <div class="tile span-12">
+          <div class="plan-head-row">
+            <div>
+              <h2>Scheduled runs</h2>
+              <p class="sub">Sample household with three appliances. Add, delete (with undo) and reschedule.</p>
+            </div>
+            <span class="sample-inline">Sample data</span>
+          </div>
+          <div class="plan" id="plan-list2"></div>
+          <p class="plan-note">Grams saved = (intensity at the usual start time − window average intensity) × kWh per run, from the live forecast.</p>
+          <div class="dialog-actions" style="margin-top:16px">
+            <button class="btn btn-gold btn-sm" type="button" id="add-appliance-btn2"><i class="ph ph-plus" aria-hidden="true"></i>Add appliance</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SETTINGS view (labelled placeholders, H8/H17) ===================== -->
+    <div class="view" id="view-settings" role="tabpanel" aria-labelledby="v-settings-h">
+      <div class="page-head">
+        <h2 id="v-settings-h" class="page-title">Settings</h2>
+      </div>
+      <div class="board">
+        <div class="tile span-6">
+          <h2>Preferences</h2>
+          <p class="sub" style="margin-bottom:16px">These controls save locally in this demo. Nothing is sent anywhere.</p>
+          <div class="settings-list">
+            <div class="set-row">
+              <div class="t"><div class="h">Notify me about cleaner windows</div><div class="d">Not built in this demo; the switch is a placeholder.</div></div>
+              <span class="switch"><input type="checkbox" id="set-notify" aria-label="Notify me about cleaner windows (not built)"><span class="tr" aria-hidden="true"></span><span class="kn" aria-hidden="true"></span></span>
+            </div>
+            <div class="set-row">
+              <div class="t"><div class="h">Show times in 24-hour clock</div><div class="d">Applies to every time on this screen, in this browser only.</div></div>
+              <span class="switch"><input type="checkbox" id="set-24h" checked aria-label="Show times in 24-hour clock"><span class="tr" aria-hidden="true"></span><span class="kn" aria-hidden="true"></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="tile span-6">
+          <h2>Account</h2>
+          <p class="sub" style="margin-bottom:16px">The account in this demo is a labelled placeholder; there is no backend.</p>
+          <div class="settings-list">
+            <div class="set-row">
+              <div class="t"><div class="h">Signed in as</div><div class="d">Not signed in. The account button in the top bar is a placeholder.</div></div>
+              <i class="ph ph-user-circle-dashed" aria-hidden="true" style="font-size:22px;color:var(--muted)"></i>
+            </div>
+            <div class="set-row">
+              <div class="t"><div class="h">Data source</div><div class="d">National Energy System Operator, <a class="link" href="https://carbonintensity.org.uk" rel="noopener">Carbon Intensity API</a>, CC BY 4.0.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="app-foot">
+    <p class="small">Ampline is a fictional product made to demonstrate artled. Grid data is real, from the <a href="https://carbonintensity.org.uk" rel="noopener">Carbon Intensity API</a> (National Energy System Operator, CC BY 4.0). Household appliances are sample data.</p>
+    <p class="small"><a href="index.html">Back to the Ampline site</a></p>
+  </footer>
+</div>
+
+<!-- Add-appliance dialog (U12: focus trap, Escape, return focus). -->
+<dialog id="add-dialog" aria-labelledby="dlg-h">
+  <form method="dialog" id="add-form" novalidate>
+    <h2 id="dlg-h">Add an appliance</h2>
+    <p class="hint">Sample data: the new appliance joins this browser's demo household.</p>
+    <div class="field" id="f-name">
+      <label for="ap-name">Name</label>
+      <input id="ap-name" name="name" autocomplete="off" required maxlength="24">
+      <p class="help">For example: Tumble dryer.</p>
+      <p class="err">Give the appliance a name.</p>
+    </div>
+    <div class="field" id="f-kwh">
+      <label for="ap-kwh">Energy per run (kWh)</label>
+      <input id="ap-kwh" name="kwh" inputmode="decimal" required value="1">
+      <p class="help">Typical runs are 0.5 to 10 kWh.</p>
+      <p class="err">Enter a number between 0.1 and 30.</p>
+    </div>
+    <div class="field">
+      <label for="ap-icon">Icon</label>
+      <select id="ap-icon" name="icon">
+        <option value="washing-machine">Washing machine</option>
+        <option value="bathtub">Bath (water heating)</option>
+        <option value="battery-charging">Battery charge</option>
+        <option value="car-battery">EV charge</option>
+        <option value="plug-charging">Plug-in charger</option>
+        <option value="coffee">Coffee maker</option>
+        <option value="thermometer-hot">Immersion heater</option>
+        <option value="plug">Other appliance</option>
+      </select>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost btn-sm" type="submit" value="cancel">Cancel</button>
+      <button class="btn btn-gold btn-sm" type="submit" value="ok" id="dlg-ok"><i class="ph ph-plus" aria-hidden="true"></i>Add appliance</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Undo toast (U5, U7). -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toast-msg">Deleted.</span>
+  <button type="button" id="toast-undo">Undo</button>
+</div>
+
+<script src="assets/amp.js?v=2"></script>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quire - Unlock Your Writing Potential with AI-Powered Insights</title>
+<style>
+:root {
+  --brand: #7C3AED;
+  --brand-2: #3B82F6;
+  --dark: #0F172A;
+  --text: #334155;
+  --hero-gradient: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.6;
+}
+.banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: #111827;
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 16px;
+  text-align: center;
+  line-height: 1.5;
+}
+.banner a { color: #93C5FD; font-weight: 600; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+nav {
+  background: #fff;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 14px 0;
+  margin-top: 62px;
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-size: 20px; font-weight: 800; color: var(--brand); text-decoration: none; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+.nav-cta {
+  background: var(--hero-gradient);
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 999px;
+}
+.hero {
+  background: var(--hero-gradient);
+  color: #fff;
+  padding: 90px 0 110px;
+  text-align: center;
+}
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.1;
+  margin: 0 0 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.hero p { font-size: 18px; max-width: 560px; margin: 0 auto 36px; opacity: .92; }
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 16px;
+}
+.btn-primary { background: #fff; color: var(--brand); }
+.btn-secondary { border: 1px solid rgba(255,255,255,.5); color: #fff; }
+.stats { display: flex; gap: 60px; justify-content: center; flex-wrap: wrap; padding: 50px 0 10px; background: var(--hero-gradient); color: #fff; padding-bottom: 60px; }
+.stat b { font-size: 32px; font-weight: 800; display: block; }
+.stat span { font-size: 14px; opacity: .85; }
+section { padding: 80px 0; }
+section.alt { background: #F8FAFC; }
+h2 { color: #0F172A; font-size: 34px; text-align: center; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.01em; }
+.sub { text-align: center; max-width: 620px; margin: 0 auto 56px; font-size: 17px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 4px 16px rgba(15,23,42,.06);
+}
+.card .ico { font-size: 34px; margin-bottom: 14px; }
+.card h3 { color: #0F172A; margin: 0 0 10px; font-size: 19px; font-weight: 700; }
+.card p { margin: 0; font-size: 15px; }
+.bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 220px 220px; gap: 24px; }
+.bento .b {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(15,23,42,.07);
+}
+.bento .b.big { grid-column: span 2; background: var(--hero-gradient); color: #fff; }
+.bento .b.big h3, .bento .b.big p { color: #fff; }
+.bento h3 { margin: 0 0 8px; font-size: 20px; color: #0F172A; font-weight: 700; }
+.bento p { margin: 0; font-size: 15px; }
+.bento .ico { font-size: 30px; margin-bottom: 12px; }
+.steps { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+.step { text-align: center; max-width: 260px; }
+.step .n {
+  width: 64px; height: 64px;
+  border-radius: 999px;
+  background: var(--hero-gradient);
+  color: #fff;
+  font-size: 24px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px;
+}
+.step h3 { margin: 0 0 8px; color: #0F172A; font-size: 18px; }
+.step p { margin: 0; font-size: 15px; }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.quote {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 4px 16px rgba(15,23,42,.06);
+}
+.avatar {
+  width: 48px; height: 48px;
+  border-radius: 999px;
+  background: var(--hero-gradient);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.quote p { font-style: italic; margin: 0 0 18px; font-size: 15px; }
+.quote .who { font-weight: 700; color: #0F172A; font-size: 14px; }
+.quote .role { font-size: 13px; color: #64748B; }
+.faq details { border-bottom: 1px solid #E2E8F0; padding: 18px 0; }
+.faq summary { font-weight: 700; color: #0F172A; cursor: pointer; }
+.faq p { margin: 10px 0 0; }
+.cta-band { background: var(--hero-gradient); color: #fff; text-align: center; padding: 80px 0; }
+.cta-band h2 { color: #fff; }
+.cta-band p { max-width: 520px; margin: 0 auto 32px; opacity: .92; }
+footer { background: #0F172A; color: #94A3B8; padding: 60px 0 40px; font-size: 14px; }
+.foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+footer h4 { color: #fff; margin: 0 0 14px; font-size: 15px; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin-bottom: 10px; }
+footer a { color: #94A3B8; text-decoration: none; }
+footer .fineprint { margin-top: 48px; border-top: 1px solid #1E293B; padding-top: 24px; }
+@media (max-width: 900px) {
+  .cards, .quotes, .bento, .foot-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .bento .b.big { grid-column: auto; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  Before artled: a recreation of the generic template AI agents tend to produce from the same prompt.
+  Every number, name and quote on this page is invented on purpose to show the pattern.
+  <a href="../after/index.html">See the artled version</a>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">✍️ Quire</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="app.html">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">✨ New: AI writing copilot</span>
+    <h1>Unlock Your Writing Potential with AI-Powered Insights</h1>
+    <p>Quire helps you write better, faster, and smarter. Our seamless platform leverages
+    cutting-edge technology to elevate every draft you create.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="app.html">Get Started</a>
+      <a class="btn btn-secondary" href="#features">Learn More</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>50,000+</b><span>Happy writers</span></div>
+  <div class="stat"><b>4.9/5</b><span>Average rating</span></div>
+  <div class="stat"><b>10M+</b><span>Words written</span></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>✨ Features that empower your writing</h2>
+    <p class="sub">Everything you need to take your writing to the next level, all in one
+    seamless, effortless platform.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ico">🤖</div>
+        <h3>AI-Powered Suggestions</h3>
+        <p>Our intelligent assistant analyzes your writing and provides revolutionary insights to
+        supercharge your prose.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3>Lightning Fast Editor</h3>
+        <p>Experience a seamless writing experience with zero lag and world-class performance that
+        never slows you down.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📊</div>
+        <h3>Advanced Analytics</h3>
+        <p>Unlock powerful analytics that delve into your writing patterns and help you track your
+        progress over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>🚀 Why writers choose Quire</h2>
+    <p class="sub">A next-generation workspace that brings all your writing tools together.</p>
+    <div class="bento">
+      <div class="b big">
+        <div class="ico">🌐</div>
+        <h3>Write anywhere, sync everywhere</h3>
+        <p>Start a draft on your laptop and finish it on your phone. Quire's best-in-class sync
+        keeps everything up to date across all your devices, effortlessly.</p>
+      </div>
+      <div class="b">
+        <div class="ico">🔒</div>
+        <h3>Bank-level security</h3>
+        <p>Your drafts are protected with industry-leading encryption.</p>
+      </div>
+      <div class="b">
+        <div class="ico">✉️</div>
+        <h3>One-click publishing</h3>
+        <p>Send newsletters to your audience with a single tap.</p>
+      </div>
+      <div class="b">
+        <div class="ico">🧠</div>
+        <h3>Smart outlines</h3>
+        <p>Generate game-changing outlines from a single prompt.</p>
+      </div>
+      <div class="b">
+        <div class="ico">🎨</div>
+        <h3>50+ beautiful themes</h3>
+        <p>Personalize your workspace to match your style.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Start writing in three effortless steps.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Create your account</h3>
+        <p>Sign up in seconds and get instant access to the platform.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Write your draft</h3>
+        <p>Let our AI-powered copilot guide you through the process.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Publish with confidence</h3>
+        <p>Share your work with the world in one seamless click.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="testimonials">
+  <div class="wrap">
+    <h2>💬 Loved by writers everywhere</h2>
+    <p class="sub">Join 50,000+ writers who have already elevated their craft with Quire.</p>
+    <div class="quotes">
+      <div class="quote">
+        <div class="avatar">SM</div>
+        <p>"Quire has completely transformed my writing process. It's not just a tool, it's a
+        game-changer for my daily workflow!"</p>
+        <div class="who">Sarah Miller</div>
+        <div class="role">Content Strategist</div>
+      </div>
+      <div class="quote">
+        <div class="avatar">JC</div>
+        <p>"The AI-powered suggestions are revolutionary. I've never written faster or better in my
+        entire career."</p>
+        <div class="who">James Chen</div>
+        <div class="role">Newsletter Author</div>
+      </div>
+      <div class="quote">
+        <div class="avatar">AR</div>
+        <p>"A truly seamless experience from start to finish. Quire unlocked my writing potential
+        and I couldn't be happier!"</p>
+        <div class="who">Ana Rodriguez</div>
+        <div class="role">Freelance Journalist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq" style="max-width: 720px; margin: 0 auto;">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Is Quire free to use?</summary>
+      <p>Yes! We offer a generous free tier so you can try all the core features before
+      upgrading to Pro for even more AI-powered capabilities.</p>
+    </details>
+    <details>
+      <summary>Can I import my existing documents?</summary>
+      <p>Absolutely. Quire supports importing from all major formats, making migration
+      effortless and seamless.</p>
+    </details>
+    <details>
+      <summary>Do you offer team plans?</summary>
+      <p>We do! Our industry-leading team plans unlock collaboration features that supercharge
+      your whole editorial workflow.</p>
+    </details>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <h2>Ready to unlock your writing potential?</h2>
+    <p>Join over 50,000 writers who trust Quire with their words. Start your journey today, no
+    credit card required.</p>
+    <a class="btn btn-primary" href="app.html">Get Started Now</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>✍️ Quire</h4>
+        <p>The AI-powered writing platform for the modern creator.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="app.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of service</a></li>
+          <li><a href="#">Cookie settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fineprint">
+      © 2026 Quire Inc. All rights reserved. Made with 💜 by the Quire team.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

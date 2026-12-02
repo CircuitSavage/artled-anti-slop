@@ -1,0 +1,10 @@
+{
+  "name": "artled",
+  "version": "1.0.0",
+  "description": "Anti-slop design skill for AI coding agents: four art-led styles (Painted, Woodblock, Gouache, Poster), a rulebook with a delivery gate, anti-AI-writing copy rules, and before/after examples.",
+  "author": { "name": "CircuitSavage" },
+  "homepage": "https://circuitsavage.github.io/artled-anti-slop/",
+  "repository": "https://github.com/CircuitSavage/artled-anti-slop",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "anti-slop", "ui-design", "landing-page", "dashboard", "accessibility", "copywriting", "design-md", "skills"]
+}

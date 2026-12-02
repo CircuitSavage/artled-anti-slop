@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quire | A quiet place to write essays</title>
+<meta name="description" content="Quire is a fictional writing app made to demonstrate the artled ruleset. Read your draft with the working tool on this page, then open the app demo.">
+<link rel="preload" href="../../_shared/fonts/shippori-mincho-600.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../_shared/fonts/source-serif-var.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../media/hero-1600.webp?v=2" imagesrcset="../media/hero-960.webp?v=2 960w, ../media/hero-1600.webp?v=2 1600w, ../media/hero-2560.webp?v=2 2560w" imagesizes="100vw" media="(min-width: 701px) and (orientation: landscape), (min-width: 1101px)">
+<link rel="preload" as="image" href="../media/hero-mobile-1080.webp?v=2" imagesrcset="../media/hero-mobile-720.webp?v=2 720w, ../media/hero-mobile-1080.webp?v=2 1080w" imagesizes="100vw" media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)">
+<link rel="stylesheet" href="../../_shared/vendor/phosphor.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=17">
+<script src="assets/site.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Quire, home"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-crane" d="M4 22 L15 5 L26 22 M15 5 L11 13 M15 5 L19 13 M4 22 L15 16 L26 22"/><path class="logo-wing" d="M15 5 L18.4 10.6 L15 9.4 L11.6 10.6 Z"/></svg>Quire</a>
+    <ul class="nav-links" id="site-nav">
+      <li><a href="#read">Draft reader</a></li>
+      <li><a href="#ideas">How it works</a></li>
+      <li><a href="#app">The app</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li class="only-menu"><a href="app.html">Open the app</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false">
+        <i class="ph ph-moon-stars" aria-hidden="true"></i><span class="t-label hide-xs">Night</span>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="app.html">Open the app</a>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <i class="ph ph-list" aria-hidden="true"></i><span>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="art">
+      <picture>
+        <source media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="../media/hero-mobile-720.webp?v=2 720w, ../media/hero-mobile-1080.webp?v=2 1080w" sizes="100vw" width="1080" height="1910">
+        <img src="../media/hero-1600.webp?v=2" srcset="../media/hero-960.webp?v=2 960w, ../media/hero-1600.webp?v=2 1600w, ../media/hero-2560.webp?v=2 2560w" sizes="100vw" width="2560" height="1097" fetchpriority="high" alt="A ukiyo-e woodblock print of rain falling over a wide indigo river at evening. A writer's lit window glows at the far left beside a red lantern. Loose sheets of paper turn into white cranes flying right over the river, past an arched bridge with small umbrella silhouettes.">
+      </picture>
+    </div>
+    <div class="rain" id="rain" aria-hidden="true">
+      <span style="left: 6%; animation-duration: 6.4s; animation-delay: -1.2s"></span>
+      <span style="left: 13%; animation-duration: 7.2s; animation-delay: -4.1s"></span>
+      <span style="left: 21%; animation-duration: 6.8s; animation-delay: -2.6s"></span>
+      <span style="left: 29%; animation-duration: 7.6s; animation-delay: -5.3s"></span>
+      <span style="left: 37%; animation-duration: 6.6s; animation-delay: -0.8s"></span>
+      <span style="left: 46%; animation-duration: 7.4s; animation-delay: -3.7s"></span>
+      <span style="left: 55%; animation-duration: 6.2s; animation-delay: -1.9s"></span>
+      <span style="left: 64%; animation-duration: 7.8s; animation-delay: -5.9s"></span>
+      <span style="left: 73%; animation-duration: 6.9s; animation-delay: -2.2s"></span>
+      <span style="left: 82%; animation-duration: 7.1s; animation-delay: -4.8s"></span>
+      <span style="left: 91%; animation-duration: 6.5s; animation-delay: -1.5s"></span>
+    </div>
+    <button class="icon-btn rain-pause" id="rain-pause" type="button" aria-pressed="false">
+      <i class="ph ph-pause" aria-hidden="true"></i><span>Pause rain</span>
+    </button>
+    <div class="hero-inner">
+      <h1 id="hero-h">Pages take flight.</h1>
+      <p class="sub">A quiet app for essays and newsletters: your words, counted honestly, sent nowhere.</p>
+      <div class="livebar" aria-live="polite">
+        <div class="seg"><span class="k">Words in the reader</span><span class="v" id="lb-words">0</span></div>
+        <div class="seg hide-sm"><span class="k">Reading speed</span><span class="v">238 <span class="k">wpm</span></span></div>
+        <a class="btn btn-sm" href="#read">Read your draft</a>
+      </div>
+      <p class="hero-note">Every number on this page comes from your own text, counted in your browser. Quire is a fictional product made to demonstrate artled.</p>
+    </div>
+  </section>
+
+  <section id="read" class="rule-ink" aria-labelledby="read-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-feather" aria-hidden="true"></i> The real thing</span>
+        <h2 id="read-h">Read your draft.</h2>
+        <p>Paste a paragraph into the tool below. It counts words and sentences, estimates reading time at 238 words per minute, and flags the patterns that make prose read as machine-made.</p>
+      </div>
+      <div class="inst">
+        <div class="card board rise" id="board" role="region" aria-label="Draft reader">
+          <div class="board-top">
+            <p class="title"><i class="ph ph-note" aria-hidden="true"></i>Draft reader</p>
+            <button class="btn btn-ghost btn-sm" type="button" data-export><i class="ph ph-download-simple" aria-hidden="true"></i>Export options</button>
+          </div>
+          <div>
+            <label for="draft-input" class="tool-label" style="display: block; margin-bottom: 8px;">Paste your draft below. The counting runs on this page; no network, no storage.</label>
+            <textarea id="draft-input" aria-describedby="draft-out" placeholder="Paste or type a draft here."></textarea>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-sm" id="draft-read" type="button">Read the draft</button>
+            <button class="btn btn-ghost btn-sm" id="draft-sample" type="button">Try the sample</button>
+            <button class="btn btn-ghost btn-sm" id="draft-clear" type="button">Clear</button>
+          </div>
+          <div id="draft-out" aria-live="polite"></div>
+        </div>
+        <div class="inst-side">
+          <div class="card panel rise">
+            <h3><i class="ph ph-timer" aria-hidden="true"></i>On 238 wpm</h3>
+            <p>Reading speed varies by reader and text. 238 words per minute is a common study figure for adult silent reading; the reader states it so you can disagree with it.</p>
+          </div>
+          <div class="card panel rise">
+            <h3><i class="ph ph-quotes" aria-hidden="true"></i>On the flags</h3>
+            <p>The flagged list is advisory. The em dash rule is strict in artled's own copy; this tool exists to show the rules working, not to police your draft.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ideas" class="rule-ink" aria-labelledby="ideas-h">
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-files" aria-hidden="true"></i> How it works</span>
+        <h2 id="ideas-h">Three ideas. No magic.</h2>
+      </div>
+      <div class="concepts">
+        <article class="card concept w7 rise">
+          <i class="ph ph-stack ico" aria-hidden="true"></i>
+          <h3>Gather.</h3>
+          <p>A quire is a gathering of sheets folded into one book. The app works the same way: drafts, notes and finished pieces sit together, in plain text, on your machine.</p>
+        </article>
+        <article class="card concept w5 rise">
+          <i class="ph ph-text-aa ico" aria-hidden="true"></i>
+          <h3>Count.</h3>
+          <p>The reader above is the whole philosophy in one box. It counts what is there and points at habits that blur prose, never inventing a number.</p>
+        </article>
+        <article class="card concept w5 rise">
+          <i class="ph ph-paper-plane-tilt ico" aria-hidden="true"></i>
+          <h3>Send.</h3>
+          <p>When a draft is ready, export it as Markdown, HTML or plain text and mail it from whatever you already trust. Quire sends nothing itself.</p>
+        </article>
+        <article class="card concept w7 rise">
+          <i class="ph ph-bird ico" aria-hidden="true"></i>
+          <h3>Keep.</h3>
+          <p>Plain files outlive apps. Everything you write here exports as text you can open in twenty years, which is longer than most tools keep their promise.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="artband" id="app" aria-labelledby="app-h">
+    <div class="art"><img src="../media/room-1400.webp?v=2" srcset="../media/room-960.webp?v=2 960w, ../media/room-1400.webp?v=2 1400w, ../media/room-2400.webp?v=2 2400w" sizes="100vw" width="2400" height="1029" loading="lazy" alt=""></div>
+    <div class="wrap">
+      <div class="head rise">
+        <span class="kicker"><i class="ph ph-pen-nib" aria-hidden="true"></i> The app</span>
+        <h2 id="app-h">A desk, not a dashboard.</h2>
+        <p>The Quire app is the same paper and ink, arranged as a tool: drafts in a rail, documents in a table, an editor at reading width with the same live counts.</p>
+      </div>
+      <div class="bandrow">
+        <div class="frame-list rise">
+          <ul>
+            <li><i class="ph ph-files" aria-hidden="true"></i><div><b>Drafts, published and notes</b><span>One rail, labelled sample data, kept in this browser only.</span></div></li>
+            <li><i class="ph ph-table" aria-hidden="true"></i><div><b>Documents in a table</b><span>Titles, word counts in tabular figures, last-updated dates.</span></div></li>
+            <li><i class="ph ph-cursor-text" aria-hidden="true"></i><div><b>Editor at reading size</b><span>A 66-character measure with live counts and pattern flags as you type.</span></div></li>
+            <li><i class="ph ph-trash" aria-hidden="true"></i><div><b>Delete with undo</b><span>Deleting a draft asks for its name first, then offers an undo bar.</span></div></li>
+            <li><i class="ph ph-download-simple" aria-hidden="true"></i><div><b>Export in three formats</b><span>Markdown, HTML or plain text, built in your browser.</span></div></li>
+          </ul>
+        </div>
+        <div class="panel-on-art rise">
+          <p class="kicker">On gathering</p>
+          <p class="big-num">66<span class="mono small" style="font-size: 1.1rem;"> ch</span></p>
+          <p class="mono small">editor measure, reading size</p>
+          <p class="paper-note">A sample of the app's editor settings, shown on the paper panel.</p>
+        </div>
+      </div>
+      <div class="actions-left rise">
+        <a class="btn btn-vermilion" href="app.html">Open the Quire app</a>
+        <a class="btn btn-ghost" href="mailto:hello@quire.example?subject=A%20question%20about%20Quire">Ask about Quire</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="rule-ink" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head center rise">
+        <span class="kicker"><i class="ph ph-question" aria-hidden="true"></i> Questions</span>
+        <h2 id="faq-h">About this demo.</h2>
+      </div>
+      <div class="faq rise">
+        <details><summary>Is Quire a real product?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>No. Quire is fictional, made to demonstrate the artled design ruleset. Every page of this example says so, and nothing here takes payments, accounts or email addresses.</p></div></details>
+        <details><summary>Where do the numbers come from?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>From the text you paste. Word counts, sentence counts and reading times are computed in your browser from the draft in the box. The 238 wpm reading speed is a stated assumption, not a measurement of you.</p></div></details>
+        <details><summary>What can I export?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Markdown, HTML or plain text, generated in your browser from the draft in the reader or in the app editor. No export leaves your machine.</p></div></details>
+        <details><summary>What happens to my drafts?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>The reader on this page forgets everything when you close the tab. The app demo keeps edits in this browser's local storage, wrapped in try/catch so blocked storage degrades to in-memory for the session. Nothing is sent to any server, because there is no server.</p></div></details>
+        <details><summary>Does it work offline?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>Yes. Both pages are static HTML, CSS and JavaScript with no network calls after load. The reader and the app keep working with your connection off.</p></div></details>
+        <details><summary>Who made the prints?<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>They were generated with GPT Image 2.6 via Higgsfield for this demo, and are listed with their job IDs in the media credits. The typefaces are Shippori Mincho and Source Serif 4, both open licensed, with JetBrains Mono for numbers.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="artband final" aria-labelledby="final-h">
+    <div class="art"><img src="../media/room-1400.webp?v=2" srcset="../media/room-960.webp?v=2 960w, ../media/room-1400.webp?v=2 1400w, ../media/room-2400.webp?v=2 2400w" sizes="100vw" width="2400" height="1029" loading="lazy" alt=""></div>
+    <div class="inner rise">
+      <h2 id="final-h">Start a draft tonight.</h2>
+      <p>Paste a paragraph into the reader, or open the app and write one. No card, no trial, no onboarding.</p>
+      <div class="actions">
+        <a class="btn btn-vermilion" href="#read">Read your draft</a>
+        <a class="btn btn-ghost" href="app.html">Open the app</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html" aria-label="Quire, home"><svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-crane" d="M4 22 L15 5 L26 22 M15 5 L11 13 M15 5 L19 13 M4 22 L15 16 L26 22"/><path class="logo-wing" d="M15 5 L18.4 10.6 L15 9.4 L11.6 10.6 Z"/></svg>Quire</a>
+      <h2>Colophon</h2>
+      <p class="small">A quiet place to write. Quire is a fictional product made to demonstrate artled, an open design ruleset. The prints are generated art; see the media credits.</p>
+    </div>
+    <div><h3>Site</h3><ul>
+      <li><a href="#read">Draft reader</a></li>
+      <li><a href="#ideas">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="app.html">The app</a></li>
+    </ul></div>
+    <div><h3>artled</h3><ul>
+      <li><a href="../DESIGN.md">DESIGN.md for this example</a></li>
+      <li><a href="../README.md">Example notes</a></li>
+      <li><a href="../../../skills/artled/SKILL.md">The ruleset</a></li>
+      <li><a href="../media/CREDITS.md">Media credits</a></li>
+      <li><a href="../before/index.html">See the before version</a></li>
+    </ul></div>
+  </div>
+</footer>
+
+<dialog class="sheet" id="export-dialog" aria-labelledby="exp-h">
+  <h2 id="exp-h"><i class="ph ph-download-simple" aria-hidden="true"></i>Export options</h2>
+  <p>Choose a format. The file is built in your browser from the current draft.</p>
+  <form method="dialog" id="export-form">
+    <fieldset>
+      <legend>Format</legend>
+      <label class="opt"><input type="radio" name="fmt" value="md" checked> Markdown <span class="ext">.md</span></label>
+      <label class="opt"><input type="radio" name="fmt" value="html"> HTML <span class="ext">.html</span></label>
+      <label class="opt"><input type="radio" name="fmt" value="txt"> Plain text <span class="ext">.txt</span></label>
+    </fieldset>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" type="submit" value="cancel">Cancel</button>
+      <button class="btn" type="button" id="export-do">Download the file</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/draft.js?v=2"></script>
+</body>
+</html>

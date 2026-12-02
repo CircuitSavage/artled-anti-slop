@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{BRAND}}: {{ONE LINE}}</title>
+<meta name="description" content="{{ONE SENTENCE}}">
+<meta name="theme-color" content="#0B0D14">
+<link rel="icon" href="assets/media/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Phosphor icons: vendor @phosphor-icons/web (regular) into assets/vendor, or use another set -->
+<link rel="stylesheet" href="assets/vendor/phosphor.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<script src="assets/js/site.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="{{BRAND}} home"><svg aria-hidden="true"><use href="assets/media/brand.svg#mark"></use></svg>{{BRAND}}</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#live">{{LINK 1}}</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#showcase">{{LINK 3}}</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li class="only-menu"><a href="pricing.html">Pricing</a></li>
+      <li class="only-menu"><a href="{{PRIMARY HREF}}">{{PRIMARY CTA}}</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="link" href="pricing.html">Pricing</a>
+      <a class="btn btn-ghost btn-sm" href="{{PRIMARY HREF}}">{{PRIMARY CTA}}</a>
+      <button class="btn btn-ghost btn-sm menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links"><i class="ph ph-list" aria-hidden="true"></i><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="art" data-parallax>
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/media/hero-mobile-720.webp 720w, assets/media/hero-mobile-1080.webp 1080w" sizes="100vw">
+        <img src="assets/media/hero-1600.webp" srcset="assets/media/hero-960.webp 960w, assets/media/hero-1600.webp 1600w, assets/media/hero-2560.webp 2560w" sizes="100vw" width="2560" height="1097" alt="{{DESCRIBE THE SCENE}}" fetchpriority="high">
+      </picture>
+    </div>
+    <!-- Optional signature draw: real data drawn across the art (see references/motion.md) -->
+    <svg class="thread" id="thread" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:18%;height:22%;width:100%;z-index:-1;pointer-events:none"><path id="thread-path" d=""></path></svg>
+    <div class="hero-inner">
+      <h1 id="hero-h">{{3 TO 6 WORDS.}}</h1>
+      <p class="sub">{{ONE SENTENCE UNDER 20 WORDS.}}</p>
+      <div class="livebar" aria-live="polite">
+        <div class="seg"><span class="k"><span class="dot off"></span>{{LABEL}}</span><span class="v" data-live="a">&nbsp;</span></div>
+        <div class="seg"><span class="k">{{LABEL}}</span><span class="v accent" data-live="b">&nbsp;</span></div>
+        <a class="btn btn-cream btn-sm" href="#live">{{ACTION}}</a>
+      </div>
+    </div>
+    <p class="hero-note">{{ONE QUIET LINE}}</p>
+  </section>
+
+  <section id="live"><div class="wrap">
+    <div class="head rise"><span class="kicker"><i class="ph ph-broadcast" aria-hidden="true"></i> {{KICKER}}</span><h2>{{SHORT CLAIM.}}</h2><p>{{ONE SENTENCE.}}</p></div>
+    <!-- The real element: live data, calculator, search, demo. Ship loading, empty, error and retry. -->
+  </div></section>
+
+  <section id="how"><div class="wrap">
+    <div class="head rise"><span class="kicker"><i class="ph ph-compass" aria-hidden="true"></i> How it works</span><h2>{{SHORT CLAIM.}}</h2></div>
+    <div class="grid-12">
+      <article class="card concept span-7 rise"><svg class="ico" aria-hidden="true"><use href="assets/media/brand.svg#idea-1"></use></svg><h3>{{IDEA.}}</h3><p>{{ONE OR TWO SENTENCES.}}</p></article>
+      <article class="card concept span-5 rise"><svg class="ico" aria-hidden="true"><use href="assets/media/brand.svg#idea-2"></use></svg><h3>{{IDEA.}}</h3><p>{{ONE OR TWO SENTENCES.}}</p></article>
+      <article class="card concept span-5 rise"><svg class="ico" aria-hidden="true"><use href="assets/media/brand.svg#idea-3"></use></svg><h3>{{IDEA.}}</h3><p>{{ONE OR TWO SENTENCES.}}</p></article>
+      <article class="card concept span-7 rise"><svg class="ico" aria-hidden="true"><use href="assets/media/brand.svg#idea-4"></use></svg><h3>{{IDEA.}}</h3><p>{{ONE OR TWO SENTENCES.}}</p></article>
+    </div>
+  </div></section>
+
+  <section class="artband left" id="showcase">
+    <div class="art" data-parallax><img src="assets/media/band-1400.webp" width="2400" height="1029" loading="lazy" alt=""></div>
+    <div class="wrap">
+      <div class="head rise"><span class="kicker"><i class="ph ph-squares-four" aria-hidden="true"></i> {{KICKER}}</span><h2>{{SHORT CLAIM.}}</h2><p>{{ONE SENTENCE.}}</p></div>
+      <!-- Glass frame with the real app in demo mode, next to a glass list of capabilities -->
+    </div>
+  </section>
+
+  <section id="faq"><div class="wrap">
+    <div class="head center rise"><h2>Questions.</h2></div>
+    <div class="faq rise">
+      <details><summary>{{QUESTION?}}<i class="ph ph-plus" aria-hidden="true"></i></summary><div class="a"><p>{{ONE OR TWO SENTENCES.}}</p></div></details>
+    </div>
+  </div></section>
+
+  <section class="artband final">
+    <div class="art" data-parallax><img src="assets/media/closing-1400.webp" width="2400" height="1029" loading="lazy" alt=""></div>
+    <div class="inner rise">
+      <h2>{{RESTATE THE ACTION.}}</h2>
+      <p>{{ONE SENTENCE.}}</p>
+      <div class="actions"><a class="btn btn-cream" href="{{PRIMARY HREF}}">{{PRIMARY CTA}}</a><a class="btn btn-ghost" href="pricing.html">See pricing</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="assets/media/brand.svg#mark"></use></svg>{{BRAND}}</a><p class="muted" style="margin-top:12px;max-width:42ch">{{ONE-LINE LEGAL OR RISK NOTE}}</p></div>
+    <div><h4>Product</h4><ul><li><a href="#live">{{LINK}}</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="legal/terms.html">Terms</a></li><li><a href="legal/privacy.html">Privacy</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>

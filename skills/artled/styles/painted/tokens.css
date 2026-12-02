@@ -1,0 +1,19 @@
+/* artled Painted tokens. Replace the hex values with colours sampled from your painting (DESIGN.md).
+   Fonts: self-host Plus Jakarta Sans and JetBrains Mono, or swap for Manrope / Sora / Outfit. */
+:root {
+  --bg: #0B1A22;        /* deepest shadow in the painting */
+  --surface: #10242E;   /* cards */
+  --raised: #163240;    /* inputs, code, insets */
+  --text: #F6EBDD;      /* brightest light: 15.06:1 on --bg */
+  --muted: #A9BDC2;     /* 9.07:1 on --bg, 6.87:1 on --raised */
+  --accent: #FF8A65;    /* the one strong colour in the sky: 7.66:1 on --bg */
+  --on-accent: #0B1A22; /* text on accent fills: 7.66:1 */
+  --line: rgba(246, 235, 221, .12);
+  --line-2: rgba(246, 235, 221, .24);
+  --glass: rgba(11, 26, 34, .58);
+  --radius-card: 20px; --radius-input: 12px; --radius-pill: 999px;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark;
+}

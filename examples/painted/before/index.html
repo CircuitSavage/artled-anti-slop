@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell | AI-Powered Surf Forecasting</title>
+<meta name="description" content="Revolutionize your surf sessions with AI-powered forecasts. Join 10,000+ surfers who trust Tidewell's 99.9% accurate predictions.">
+<style>
+:root { --purple: #7c3aed; --blue: #3b82f6; --pink: #ec4899; --ink: #0f172a; --muted: #64748b; --bg: #ffffff; --border: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0 0 16px; line-height: 1.15; letter-spacing: -0.02em; }
+p { margin: 0 0 16px; }
+a { color: var(--blue); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 28px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer; }
+.btn-primary { background: linear-gradient(90deg, var(--purple), var(--blue)); color: #fff; }
+.btn-outline { border: 2px solid var(--purple); color: var(--purple); background: transparent; }
+
+/* The before banner: clearly readable, always visible. */
+.before-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #111827; color: #f9fafb; padding: 12px 24px; font-size: .9rem; line-height: 1.5; }
+.before-banner a { color: #93c5fd; font-weight: 700; }
+body { padding-top: 92px; }
+
+header.site { padding: 20px 0; border-bottom: 1px solid var(--border); }
+header.site .wrap { display: flex; align-items: center; gap: 24px; }
+.logo { font-weight: 800; font-size: 1.3rem; text-decoration: none; color: var(--ink); background: linear-gradient(90deg, var(--purple), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav.main { margin-left: auto; display: flex; gap: 20px; }
+nav.main a { text-decoration: none; color: var(--muted); font-weight: 500; }
+
+.hero { text-align: center; padding: 96px 0 120px; background: linear-gradient(135deg, #1e1b4b 0%, var(--purple) 45%, var(--blue) 100%); color: #fff; }
+.badge { display: inline-block; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 6px 16px; font-size: .82rem; font-weight: 600; margin-bottom: 24px; }
+.hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-weight: 800; max-width: 20ch; margin: 0 auto 20px; }
+.hero .sub { font-size: 1.2rem; color: #d1d5db; max-width: 60ch; margin: 0 auto 36px; }
+.cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-hero-ghost { border: 2px solid rgba(255, 255, 255, .6); color: #fff; background: transparent; }
+.stats { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; margin-top: 64px; }
+.stat b { display: block; font-size: 2.2rem; font-weight: 800; background: linear-gradient(90deg, #a78bfa, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { color: #c7d2fe; font-size: .95rem; }
+
+.features { padding: 96px 0; }
+.features h2, .how h2, .testimonials h2 { text-align: center; font-size: 2.2rem; margin-bottom: 12px; }
+.section-sub { text-align: center; color: var(--muted); max-width: 56ch; margin: 0 auto 56px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; box-shadow: 0 4px 24px rgba(15, 23, 42, .06); }
+.card .emoji { font-size: 2rem; margin-bottom: 16px; }
+.card h3 { font-size: 1.15rem; }
+.card p { color: var(--muted); font-size: .97rem; margin: 0; }
+
+.how { padding: 96px 0; background: #f8fafc; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.step { text-align: center; padding: 24px; }
+.step .num { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.step p { color: var(--muted); margin: 0; }
+
+.testimonials { padding: 96px 0; }
+.quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.quote { border: 1px solid var(--border); border-radius: 16px; padding: 32px; background: #fff; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--blue)); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.quote blockquote { margin: 0 0 16px; font-size: 1.02rem; }
+.quote cite { color: var(--muted); font-style: normal; font-size: .9rem; }
+.quote .stars { color: #fbbf24; margin-bottom: 12px; }
+
+.final-cta { text-align: center; padding: 96px 0; background: linear-gradient(135deg, #1e1b4b, var(--purple)); color: #fff; }
+.final-cta h2 { font-size: 2.4rem; }
+.final-cta p { color: #d1d5db; }
+
+footer.site { padding: 48px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+footer.site .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+footer.site h4 { margin: 0 0 12px; color: var(--ink); }
+footer.site ul { list-style: none; margin: 0; padding: 0; }
+footer.site li { margin-bottom: 8px; }
+footer.site a { color: var(--muted); text-decoration: none; }
+footer.site .legal { text-align: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+@media (max-width: 900px) {
+  .cards, .steps, .quotes { grid-template-columns: 1fr; }
+  footer.site .cols { grid-template-columns: repeat(2, 1fr); }
+  nav.main { display: none; }
+  .stats { gap: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="before-banner" role="note">
+  <strong>Before artled:</strong> a recreation of the generic template AI agents tend to produce from the same prompt. Every number, name and quote on this page is invented on purpose to show the pattern. <a href="../after/index.html">See the artled version</a>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">🌊 Tidewell</a>
+    <nav class="main" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="app.html">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">✨ AI-Powered · Trusted by 10,000+ Surfers</span>
+      <h1>Revolutionize your surf sessions with AI-powered forecasts</h1>
+      <p class="sub">Tidewell harnesses cutting-edge machine learning to deliver seamless, next-level wave predictions — so you never miss the perfect swell again.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="app.html">Get Started</a>
+        <a class="btn btn-hero-ghost" href="#how">Learn More</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10,000+</b><span>Happy surfers</span></div>
+        <div class="stat"><b>99.9%</b><span>Forecast accuracy</span></div>
+        <div class="stat"><b>50+</b><span>Beaches covered</span></div>
+        <div class="stat"><b>24/7</b><span>Real-time updates</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <h2>Everything you need to catch the perfect wave</h2>
+      <p class="section-sub">Our platform empowers surfers of all levels with world-class tools designed to elevate every session.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="emoji" aria-hidden="true">🤖</div>
+          <h3>AI Wave Prediction</h3>
+          <p>Our revolutionary machine learning models analyze millions of data points to deliver industry-leading forecast accuracy.</p>
+        </article>
+        <article class="card">
+          <div class="emoji" aria-hidden="true">⚡</div>
+          <h3>Real-Time Alerts</h3>
+          <p>Get instant notifications the moment conditions match your preferences — never miss a session again.</p>
+        </article>
+        <article class="card">
+          <div class="emoji" aria-hidden="true">🌊</div>
+          <h3>Smart Swell Analytics</h3>
+          <p>Deep-dive into swell patterns with our cutting-edge analytics dashboard and unlock insights like never before.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="section-sub">Three simple steps to seamlessly elevate your surfing experience.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num" aria-hidden="true">1</div>
+          <h3>Create your profile</h3>
+          <p>Sign up in seconds and tell us your skill level and favorite spots.</p>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true">2</div>
+          <h3>Get your forecast</h3>
+          <p>Our AI engine crunches the data and delivers personalized predictions.</p>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true">3</div>
+          <h3>Shred the waves</h3>
+          <p>Show up at the right time, every time, and watch your sessions transform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="wrap">
+      <h2>Loved by surfers everywhere</h2>
+      <p class="section-sub">Join thousands of wave riders who have already transformed their sessions.</p>
+      <div class="quotes">
+        <article class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Tidewell completely changed how I surf. The AI predictions are spot on — I haven't missed a good session since I signed up!"</blockquote>
+          <div class="avatar" aria-hidden="true">MC</div>
+          <cite><strong>Marcus C.</strong> · Intermediate surfer, Lisbon</cite>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"As a beginner, this app is a game-changer. The real-time alerts mean I always know when conditions are perfect for my level."</blockquote>
+          <div class="avatar" aria-hidden="true">SR</div>
+          <cite><strong>Sofia R.</strong> · Beginner surfer, Porto</cite>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Ready to catch the perfect wave?</h2>
+      <p>Join 10,000+ surfers already using Tidewell to elevate their sessions.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="app.html">Get Started Free</a>
+        <a class="btn btn-hero-ghost" href="#features">Explore Features</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Tidewell</h4>
+        <p>AI-powered surf forecasting for the next generation of wave riders.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="app.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Tidewell Inc. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

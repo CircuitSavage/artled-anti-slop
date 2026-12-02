@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../_shared/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip &amp; Pot app | Today</title>
+<meta name="description" content="The Pip &amp; Pot app: who waters which plant today, the plant list with drop progress, the family rota and settings, with sample data.">
+<link rel="preload" href="../../_shared/fonts/young-serif-400.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../_shared/fonts/nunito-var.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../media/sill-960.webp?v=2">
+<link rel="stylesheet" href="../../_shared/vendor/phosphor.css?v=2">
+<link rel="stylesheet" href="assets/app.css?v=4">
+<script src="assets/watering.js?v=2"></script>
+<script src="assets/app.js?v=3" defer></script>
+</head>
+<body>
+<a class="skip" href="#app-main">Skip to app content</a>
+
+<div class="app-shell">
+
+  <nav class="tabbar" aria-label="App sections">
+    <a href="#today"><i class="ph ph-sun-horizon" aria-hidden="true"></i>Today</a>
+    <a href="#plants"><i class="ph ph-potted-plant" aria-hidden="true"></i>Plants</a>
+    <a href="#family"><i class="ph ph-users" aria-hidden="true"></i>Family</a>
+    <a href="#settings"><i class="ph ph-gear-six" aria-hidden="true"></i>Settings</a>
+  </nav>
+
+  <header class="appbar">
+    <div class="appbar-in">
+      <a class="logo" href="index.html" aria-label="Pip and Pot, back to the site"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path class="logo-drop" d="M15 4 C18.6 9, 21 12.2, 21 15.4 a6 6 0 0 1 -12 0 C9 12.2, 11.4 9, 15 4 Z"/><path class="logo-sill" d="M3 24.5 C6.8 20.8, 10.5 20.8, 14.2 24.5 S21.6 28.2, 25.4 24.5" fill="none"/></svg>Pip &amp; Pot</a>
+      <div class="appbar-right">
+        <span class="sample-label">Sample data</span>
+        <a class="icon-btn" href="index.html" aria-label="Back to the Pip and Pot site"><i class="ph ph-house-line" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-work">
+    <div class="banner" aria-hidden="true">
+      <img src="../media/sill-960.webp?v=2" srcset="../media/sill-960.webp?v=2 960w, ../media/sill-1400.webp?v=2 1400w" sizes="100vw" width="960" height="411" fetchpriority="high" alt="">
+      <div class="banner-in">
+        <p class="kicker" id="banner-date">The sill</p>
+        <h1 class="banner-h">Today in the house</h1>
+        <p class="banner-status" aria-live="polite" id="banner-status">What is due, and whose turn it is.</p>
+      </div>
+    </div>
+
+    <div class="app-note">Pip &amp; Pot is a fictional product made to demonstrate artled. The plants, people and dates here are sample data.</div>
+
+    <main class="app-main" id="app-main">
+
+      <!-- Today -->
+      <section class="screen is-active" data-screen="today" aria-labelledby="today-h">
+        <h2 id="today-h">Today</h2>
+        <p class="screen-sub">What is due in the house, and whose turn it is.</p>
+        <p class="date-chip"><i class="ph ph-calendar-blank" aria-hidden="true"></i><span id="date-chip-text">Loading date</span></p>
+
+        <div id="today-list"></div>
+
+        <div class="done-note" id="today-done" hidden>
+          <i class="ph ph-check-circle" aria-hidden="true"></i>Nothing is due today. The next waterings sit on the cards below.
+        </div>
+
+        <div class="empty-state" id="today-empty" hidden>
+          <img class="empty-art" src="../media/sill-960.webp?v=2" width="180" height="84" alt="The painted windowsill with potted plants and a yellow watering can">
+          <h3>No plants, no watering.</h3>
+          <p>Nothing is on the sill yet. Add a plant and Pip &amp; Pot works out when it next needs water, and who does it.</p>
+          <button class="btn btn-leaf" type="button" id="add-plant-btn-today"><i class="ph ph-plus" aria-hidden="true"></i>Add a plant</button>
+        </div>
+      </section>
+
+      <!-- Plants -->
+      <section class="screen" data-screen="plants" aria-labelledby="plants-h">
+        <h2 id="plants-h">Plants</h2>
+        <p class="screen-sub">Every plant in the house, with its next watering date.</p>
+        <button class="btn btn-leaf" type="button" id="add-plant-btn" style="margin-bottom: 16px;"><i class="ph ph-plus" aria-hidden="true"></i>Add a plant</button>
+
+        <div id="list-view">
+          <div id="plants-list"></div>
+          <div class="empty-state" id="plants-empty" hidden>
+            <img class="empty-art" src="../media/sill-960.webp?v=2" width="180" height="84" alt="The painted windowsill with potted plants and a yellow watering can">
+            <h3>The sill is empty.</h3>
+            <p>Add a plant with its type, pot, light and last watering, and the schedule fills itself in.</p>
+            <button class="btn btn-leaf" type="button" id="add-plant-btn-empty"><i class="ph ph-plus" aria-hidden="true"></i>Add a plant</button>
+          </div>
+        </div>
+
+        <div id="detail-view" hidden></div>
+      </section>
+
+      <!-- Family -->
+      <section class="screen" data-screen="family" aria-labelledby="family-h">
+        <h2 id="family-h">Family</h2>
+        <p class="screen-sub">Who waters what, at a glance. Sample household.</p>
+        <div id="family-list"></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="screen" data-screen="settings" aria-labelledby="settings-h">
+        <h2 id="settings-h">Settings</h2>
+        <p class="screen-sub">This demo keeps everything on your device.</p>
+
+        <div class="settings-group">
+          <div class="setting-row">
+            <div>
+              <p class="set-label">Dark theme</p>
+              <p class="set-note">Deep glasshouse greens, same shapes and rules.</p>
+            </div>
+            <button class="switch" type="button" id="theme-toggle" role="switch" aria-checked="false" aria-label="Dark theme"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <p class="set-label">Stored data</p>
+              <p class="set-note">Plants and last watering dates, saved on this device only.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="reset-btn" type="button" id="reset-demo">Restore the sample plants</button>
+
+        <p class="settings-foot">
+          Pip &amp; Pot is a fictional product made to demonstrate artled. The plants, people and dates here are sample data.
+          <a href="index.html">Back to the site</a>
+        </p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Add plant dialog (U12: focus trap and return) -->
+<dialog class="sheet" id="add-dialog" aria-labelledby="add-h">
+  <div class="sheet-head">
+    <h2 id="add-h">Add a plant</h2>
+    <button class="icon-btn" type="button" id="add-close" aria-label="Close the add plant dialog"><i class="ph ph-x" aria-hidden="true"></i></button>
+  </div>
+  <form id="add-form" method="dialog">
+    <p class="field">
+      <label for="a-type">Plant type</label>
+      <select id="a-type" name="type">
+        <option value="fern" selected>Fern, about every 3 days</option>
+        <option value="cactus">Cactus, about every 21 days</option>
+        <option value="pothos">Pothos, about every 7 days</option>
+        <option value="basil">Basil, about every 2 days</option>
+        <option value="peace lily">Peace lily, about every 5 days</option>
+        <option value="snake plant">Snake plant, about every 14 days</option>
+      </select>
+    </p>
+    <p class="field">
+      <label for="a-pot">Pot size</label>
+      <select id="a-pot" name="pot">
+        <option value="small">Small, dries faster</option>
+        <option value="medium" selected>Medium, the baseline</option>
+        <option value="large">Large, holds water longer</option>
+      </select>
+    </p>
+    <p class="field">
+      <label for="a-light">Light</label>
+      <select id="a-light" name="light">
+        <option value="low">Low, drinks slower</option>
+        <option value="bright" selected>Bright, the baseline</option>
+        <option value="direct">Direct sun, dries faster</option>
+      </select>
+    </p>
+    <p class="field">
+      <label for="a-last">Last watered</label>
+      <input type="date" id="a-last" name="last">
+    </p>
+    <p class="field">
+      <label for="a-owner">Who waters it</label>
+      <select id="a-owner" name="owner">
+        <option>Maya</option>
+        <option>Dad</option>
+        <option>Sam</option>
+      </select>
+    </p>
+    <p class="field">
+      <label for="a-name">Nickname (optional)</label>
+      <input type="text" id="a-name" name="name" maxlength="40" placeholder="For example: Kitchen fern" autocomplete="off">
+      <span class="help" id="name-help">Left empty, it gets the plant type plus a number.</span>
+    </p>
+    <p class="preview-line" id="add-preview" aria-live="polite"></p>
+    <div class="sheet-actions">
+      <button class="btn" type="button" id="add-cancel">Cancel</button>
+      <button class="btn btn-leaf" type="submit"><i class="ph ph-plus" aria-hidden="true"></i>Add the plant</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

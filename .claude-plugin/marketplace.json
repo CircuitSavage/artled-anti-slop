@@ -1,0 +1,11 @@
+{
+  "name": "artled-anti-slop",
+  "owner": { "name": "CircuitSavage" },
+  "plugins": [
+    {
+      "name": "artled",
+      "source": "./",
+      "description": "Anti-slop design skill: four styles, a rulebook with a delivery gate, and anti-AI-writing copy rules."
+    }
+  ]
+}
