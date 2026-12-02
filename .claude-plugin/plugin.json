@@ -1,7 +1,7 @@
 {
   "name": "artled",
   "version": "1.0.0",
-  "description": "Anti-slop rules for AI coding agents: art-led design in four styles (Painted, Woodblock, Gouache, Poster) with a delivery gate, a humanizer for text, and rules that remove AI tells from code.",
+  "description": "Anti-slop rules for AI coding agents: art-led design in four styles (Painted, Woodblock, Gouache, Poster) with a delivery gate, a humanizer for text, rules that remove AI tells from code, and the full antislop rule set bundled.",
   "author": { "name": "CircuitSavage" },
   "homepage": "https://circuitsavage.github.io/artled-anti-slop/",
   "repository": "https://github.com/CircuitSavage/artled-anti-slop",

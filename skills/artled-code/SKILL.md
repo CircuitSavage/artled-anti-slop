@@ -12,6 +12,9 @@ passes because it checks nothing. Each one makes the code longer and harder to t
 These rules apply while you write code and when you review it. In review mode, list findings with
 their rule number and change nothing until the owner picks which to fix.
 
+Load the bundled `antislop` core and `antislop-code` with these rules. antislop-code goes deeper on
+comments; K7 to K16 cover the code itself. Where the two differ, the stricter reading wins.
+
 ## Comments
 
 A comment stays when it says something the code cannot: a reason, a constraint, a trap, a contract

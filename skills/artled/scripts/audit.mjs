@@ -12,7 +12,7 @@ import { join, relative, extname } from "node:path";
 
 const root = process.argv[2] || ".";
 const asJson = process.argv.includes("--json");
-const SKIP = new Set(["node_modules", "vendor", "raw", ".git", ".playwright-mcp", "dist-cache"]);
+const SKIP = new Set(["node_modules", "vendor", "raw", ".git", ".playwright-mcp", "dist-cache", ".artled", ".claude", ".agents"]);
 const CODE = new Set([".js", ".mjs", ".ts", ".tsx", ".jsx", ".css"]);
 const findings = [];
 const add = (rule, level, file, line, msg) => findings.push({ rule, level, file: relative(root, file), line, msg });

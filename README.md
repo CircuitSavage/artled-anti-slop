@@ -32,7 +32,19 @@ Other agents and the Claude Code plugin are further down, under [More install op
 | [artled-copy](skills/artled-copy/SKILL.md) | A humanizer. Rewrites any text so it stops reading as AI-written: page copy, READMEs, emails, docs, posts |
 | [artled-code](skills/artled-code/SKILL.md) | Removes AI tells from code: comments that narrate, swallowed errors, placeholder bodies, one-caller abstractions, emoji logs, tests that test nothing |
 
-Each skill works on its own. Install once and the agent picks the right one for the task.
+The full [antislop](https://github.com/miqdadbadjuber/anti-slop) rule set comes bundled and loads alongside, unchanged:
+
+| Skill | Covers |
+|---|---|
+| [antislop](skills/antislop/SKILL.md) | The core: 40 rules, the purpose test and the Delivery Gate |
+| [antislop-ui](skills/antislop-ui/SKILL.md) | Colour, layout, components, motion, page speed |
+| [antislop-copywriting](skills/antislop-copywriting/SKILL.md) | Headlines, tone, calls to action, AI writing patterns |
+| [antislop-human](skills/antislop-human/SKILL.md) | Contrast, keyboard, focus, states, with a contrast checker |
+| [antislop-layoutmobile](skills/antislop-layoutmobile/SKILL.md) | Grids, overflow and tap targets from phone to desktop |
+| [antislop-code](skills/antislop-code/SKILL.md) | Code comments |
+| [antislop-media](skills/antislop-media/SKILL.md) | AI images and video that match the site, with cost approval |
+
+Install once and the agent picks the right skills for the task. Where artled and antislop differ, the stricter rule wins.
 
 ## Connect Higgsfield
 
@@ -234,6 +246,7 @@ powershell -ExecutionPolicy Bypass -File install-artled.ps1 -Target cursor
 skills/artled/         the skill, its rules and the four styles
 skills/artled-copy/    the writing rules (humanizer)
 skills/artled-code/    the code rules
+skills/antislop*/      the bundled antislop skills
 examples/              the four example products, before and after
 site/                  the website
 install/               install scripts

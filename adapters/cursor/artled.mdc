@@ -7,6 +7,7 @@ alwaysApply: false
 Follow `.artled/artled/SKILL.md` (workflow and style picker), `.artled/artled/RULES.md` (rules and the
 Gate) and the chosen `.artled/artled/styles/<style>/STYLE.md`. Write every word by
 `.artled/artled-copy/SKILL.md`, and write and review code by `.artled/artled-code/SKILL.md`.
+Load `.artled/antislop/SKILL.md` (the antislop core) and its matching antislop skill alongside; the stricter rule wins.
 
 artled style: auto
 

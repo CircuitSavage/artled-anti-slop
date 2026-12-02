@@ -16,7 +16,9 @@ every word on the page. Origins and licences are in `CREDITS.md` at the reposito
   assets or spending money (H5, H21), run the Gate before delivering (H14).
 - Machine checks first, eyes second. `scripts/audit.mjs` and `scripts/contrast-check.py` catch what
   review misses. A clean run is necessary, not sufficient.
-- When two rules seem to disagree, the stricter reading wins.
+- When two rules seem to disagree, the stricter reading wins. The same holds between these rules and
+  the bundled antislop skills, which load alongside (see SKILL.md); their Delivery Gate runs with
+  this one.
 
 ## The core idea
 

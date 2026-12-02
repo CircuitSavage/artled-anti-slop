@@ -11,6 +11,8 @@ First, never invent a fact. A rewrite adds no name, number, date, quote, custome
 
 Second, keep the voice. Text with every pattern removed and nothing personal left reads as machine-made too. If the user gives you a sample of their writing, match it, including its punctuation.
 
+Load the bundled `antislop` core and `antislop-copywriting` with these rules. They cover the same ground with more examples; where the two differ, the stricter reading wins.
+
 Before the first edit, say once: `artled-copy active.`
 
 ## Words

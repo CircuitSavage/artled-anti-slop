@@ -38,11 +38,13 @@ if ($Global) {
 $refMain = if ($Target -like "claude*") { "the artled skill" } else { "``$base/artled/SKILL.md``" }
 $refCopy = if ($Target -like "claude*") { "the artled-copy skill" } else { "``$base/artled-copy/SKILL.md``" }
 $refCode = if ($Target -like "claude*") { "the artled-code skill" } else { "``$base/artled-code/SKILL.md``" }
+$refAnti = if ($Target -like "claude*") { "the antislop skill" } else { "``$base/antislop/SKILL.md``" }
 $block = @"
 <!-- artled:start -->
 ## artled (design, copy and code rules)
 For any website, landing page, pricing page, dashboard, app screen or user-facing copy, follow
 $refMain and its RULES.md, and write every word by $refCopy. Write and review code by $refCode.
+Load $refAnti (the antislop core) and its matching antislop skill alongside; the stricter rule wins.
 Apply these rules on every matching request, without waiting to be asked.
 artled style: $Style
 (Change the style to painted, woodblock, gouache, poster or auto. A style named in a prompt still
@@ -62,10 +64,10 @@ function Add-ArtledBlock([string]$File) {
 
 function Copy-ArtledSkills([string]$Dest) {
   New-Item -ItemType Directory -Force $Dest | Out-Null
-  foreach ($name in "artled", "artled-copy", "artled-code") {
-    $to = Join-Path $Dest $name
+  foreach ($dir in Get-ChildItem (Join-Path $src "skills") -Directory) {
+    $to = Join-Path $Dest $dir.Name
     if (Test-Path $to) { Remove-Item -Recurse -Force $to }
-    Copy-Item -Recurse (Join-Path $src "skills\$name") $to
+    Copy-Item -Recurse $dir.FullName $to
   }
   Write-Output "  copied skills to $Dest"
 }

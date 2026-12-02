@@ -50,6 +50,7 @@ block() {
 ## artled (design, copy and code rules)
 For any website, landing page, pricing page, dashboard, app screen or user-facing copy, follow
 $ref_main and its RULES.md, and write every word by $ref_copy. Write and review code by $ref_code.
+Load $ref_anti (the antislop core) and its matching antislop skill alongside; the stricter rule wins.
 Apply these rules on every matching request, without waiting to be asked.
 artled style: $style
 (Change the style to painted, woodblock, gouache, poster or auto. A style named in a prompt still
@@ -70,8 +71,9 @@ append_block() {
 
 copy_skills() {
   dest="$1"; mkdir -p "$dest"
-  rm -rf "$dest/artled" "$dest/artled-copy" "$dest/artled-code"
-  cp -R "$src/skills/artled" "$src/skills/artled-copy" "$src/skills/artled-code" "$dest/"
+  for d in "$src"/skills/*/; do
+    name="$(basename "$d")"; rm -rf "$dest/$name"; cp -R "$d" "$dest/$name"
+  done
   echo "  copied skills to $dest"
 }
 
@@ -79,8 +81,8 @@ base=".artled"
 if [ "$global" = 1 ]; then
   case "$target" in codex|agents|gemini) base="$HOME/.artled" ;; *) echo "--global works with codex and gemini; claude is already global, and other agents keep rules per project" >&2; exit 2 ;; esac
 fi
-ref_main="\`$base/artled/SKILL.md\`"; ref_copy="\`$base/artled-copy/SKILL.md\`"; ref_code="\`$base/artled-code/SKILL.md\`"
-case "$target" in claude|claude-project) ref_main="the artled skill"; ref_copy="the artled-copy skill"; ref_code="the artled-code skill" ;; esac
+ref_main="\`$base/artled/SKILL.md\`"; ref_copy="\`$base/artled-copy/SKILL.md\`"; ref_code="\`$base/artled-code/SKILL.md\`"; ref_anti="\`$base/antislop/SKILL.md\`"
+case "$target" in claude|claude-project) ref_main="the artled skill"; ref_copy="the artled-copy skill"; ref_code="the artled-code skill"; ref_anti="the antislop skill" ;; esac
 echo "Installing artled ($target, style: $style)"
 case "$target" in
   claude)

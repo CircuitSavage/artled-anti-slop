@@ -16,6 +16,26 @@ needs it. Every word on the page follows the `artled-copy` skill.
 Before the first edit, say once: `artled active: <style>, rules during, gate at the end.`
 For an existing site the user wants reviewed rather than rebuilt, use audit mode (RULES.md).
 
+## antislop, loaded alongside
+
+This package bundles the antislop skills unchanged. artled builds on them, so load them with it:
+the `antislop` core (its `antislop.md` sits beside its `SKILL.md`) on every task, plus the one that
+matches the work.
+
+| Work | Load with artled |
+|---|---|
+| Any interface: colour, layout, components, motion, performance | `antislop-ui` |
+| Text of any kind | `antislop-copywriting`, with `artled-copy` |
+| Contrast, keyboard, focus, states | `antislop-human` |
+| Layouts from phone to desktop | `antislop-layoutmobile` |
+| Code comments | `antislop-code`, with `artled-code` |
+| Generated images or video | `antislop-media`, with the style's Media Lock |
+
+Where the two rule sets differ, the stricter reading wins. artled sets the antislop mode to `during`
+(rules apply while you work, its Delivery Gate runs before delivery alongside the artled Gate), so
+do not stop to ask for a mode. Where antislop asks for the `design-direction` skill or a DESIGN.md,
+workflow steps 1 to 3 below write that DESIGN.md.
+
 ## The four styles
 
 All four share one structure: a full-bleed artwork of what the product means, one huge headline in the
@@ -115,3 +135,4 @@ delivered.
   checklist, accessibility, WCAG, Core Web Vitals, production baseline
 - `scripts/audit.mjs`, `scripts/contrast-check.py`: machine checks
 - `templates/`: DESIGN.md and build prompt templates, starter HTML, CSS and JS
+- `../antislop*/`: the bundled antislop skills (core, UI, copywriting, human, layout, code, media)
